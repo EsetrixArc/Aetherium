@@ -1,0 +1,1401 @@
+{
+  "categories": [
+    {
+      "id": "guide",
+      "title": "Guide",
+      "entries": [
+        {
+          "id": "start",
+          "name": "Getting started",
+          "text": "Make an Apprentice Wand, then find or craft Manuscript Pages. Decipher a page at a Deciphering Desk while holding an ink sac in your off hand to learn a spell. Hold R to choose it on the spell wheel and right click to cast.\n\nPress K to open this compendium, or hover an Atherium item in any inventory and press K to jump to its page.",
+          "source": "",
+          "icon": "atherium:research_journal"
+        },
+        {
+          "id": "mana",
+          "name": "Mana",
+          "text": "Spells spend mana, which refills on its own. The bar shows what you have. A mana shield spends it to absorb damage. A Mana Flask restores 40.",
+          "source": "",
+          "icon": "atherium:mana_flask"
+        },
+        {
+          "id": "casting",
+          "name": "Casting",
+          "text": "Right click with a wand, staff or sceptre to cast the selected spell. Hold R for the spell wheel and scroll for more pages. Hold V to overcast: cast without enough mana, and pay for it in Entropy.",
+          "source": "",
+          "icon": "atherium:apprentice_wand"
+        },
+        {
+          "id": "entropy",
+          "name": "Aether and Entropy",
+          "text": "Each region holds Aether, which spells and rituals draw on. Careless casting leaves Entropy on the land and in you. High personal Entropy causes wild surges, scars and finally Collapse. Grounding Rods, Entropy Sinks and time all help.",
+          "source": "",
+          "icon": "atherium:grounding_rod"
+        },
+        {
+          "id": "foci",
+          "name": "Wands, staffs and sceptres",
+          "text": "A focus is built from parts. Craft a focus together with a crystal, attachment or frame to fit it; the old part comes back. A crystal's colour decides which Residue your spells leave.",
+          "source": "",
+          "icon": "atherium:arcane_staff"
+        },
+        {
+          "id": "residues",
+          "name": "Residues and reactions",
+          "text": "Elemental hits leave a Residue on a target: Blaze, Current, Freeze, Entropy, Dereference or Bloom. A second kind of Residue sets off a reaction. Blaze stacks raise your crit chance, up to 95%.",
+          "source": "",
+          "icon": "atherium:focus_crystal"
+        },
+        {
+          "id": "rituals",
+          "name": "Rituals",
+          "text": "Place a Ritual Focus, draw chalk around it, put each offering on its own Pedestal within 3 blocks, and use the focus. With a Witness Candle nearby, a failed ritual says why.",
+          "source": "",
+          "icon": "atherium:ritual_focus"
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk circles",
+          "text": "Use Chalk on the top of a block to draw a stroke. Strokes join up with their neighbours, corners included. A stroke on its own lies the way you were facing.",
+          "source": "",
+          "icon": "atherium:chalk"
+        },
+        {
+          "id": "runes",
+          "name": "Rune arrays",
+          "text": "Runes that touch form an array. It only works with a Source rune and Aether in the region. Sensor runes give redstone near monsters, Effect runes feed crops and Sink runes clear Entropy. Redstone into any rune switches the array off.",
+          "source": "",
+          "icon": "atherium:source_rune"
+        },
+        {
+          "id": "blade",
+          "name": "The Ninefold Blade",
+          "text": "Use it to call nine swords: eight hang about you and one carries you, and you can fly. Keeping them up drains mana. Use it again to put them away.\n\nAttack while holding it. Tap: Flying Slash. Tap tap: Cross Cut. Hold: Twin Fall. Tap tap hold: Heaven Shears. Tap tap tap: Sword Rain. Hold then tap: Ring of Blades.\n\nG, Sword Dance: six swords become wings and your spell damage is half as high again for 15 seconds. They fly at your enemies when it ends or when you use another skill.\nH, Heavenly Array: the swords wheel overhead and loose fifty more over ten seconds. You are set down to fight as normal; call the swords back with the blade afterwards.\nZ, Heavenfall: six great swords drop from the clouds on the thickest crowds.\nX, Myriad Return: a ring of planted swords that enemies cannot leave, ending in a single great sword on the strongest.\n\nThe seeking swords leave other players alone unless you are already fighting them. The keys can be changed in Controls.",
+          "source": "",
+          "icon": "atherium:ninefold_blade"
+        },
+        {
+          "id": "realms",
+          "name": "Realm Collapse",
+          "text": "The Twin Realm Astrolabe keeps two skies, day and night. Use it to take the form: you fly, you are harder to hurt, and it costs a little mana to keep.\n\nAttack while holding it. Tap: Gilded Lance. Tap tap: Rising Crescent. Tap tap tap: Convergence. Tap tap hold: Pincer of Worlds. Tap hold: Falling Firmament. Hold: Horizon Slash. Hold tap: Moon Tide. Hold hold: Seam Burst.\n\nG, Inversion: gravity turns over, then comes back all at once.\nH, Heaven's Gate: a seal overhead rains beams for seven seconds.\nZ, Dual Ascension: twenty seconds in which every move strikes twice and costs nothing.\nX, Realm Collapse: the two skies close over the battlefield and crush it.\nB, Zero Hour: time stops, a great hand sweeps what is before you, and the hour strikes.\n\nThese leave other players alone unless you are already fighting them. The keys can be changed in Controls.",
+          "source": "",
+          "icon": "atherium:twin_astrolabe"
+        },
+        {
+          "id": "cataclysm",
+          "name": "Cataclysm, the Falling Star",
+          "text": "Hold use with the Cataclysm Staff and look where the star should fall: the rings show how far it reaches. Let go to call it. Let go at once to hold back.\n\nIt takes nine seconds to arrive. It spares you and your animals and nothing else, players included where players may be hurt.\n\nIt leaves a crater. It will not break chests or other blocks that hold things, unbreakable blocks, or protected spawn, and a server can turn the digging off altogether (terrainDamage in the cataclysm section of the server config).",
+          "source": "",
+          "icon": "atherium:starfall_staff"
+        },
+        {
+          "id": "king",
+          "name": "The Hollow King",
+          "text": "He sits in the tree at the King's Seat in the Hollow Wood. Walk in and the ward closes. His court rises from the eight graves; he cannot be hurt while they stand, and he needs 1:30 after they fall to call more. An ender pearl is the only way out. He returns ten minutes after he dies.",
+          "source": "",
+          "icon": "atherium:hollow_crown_core"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "title": "Items",
+      "entries": [
+        {
+          "id": "ninefold_blade",
+          "name": "item.atherium.ninefold_blade",
+          "text": "The hilt nine flying swords answer to. See the Ninefold Blade in the Guide.",
+          "source": "",
+          "item": "atherium:ninefold_blade",
+          "icon": "atherium:ninefold_blade"
+        },
+        {
+          "id": "twin_astrolabe",
+          "name": "item.atherium.twin_astrolabe",
+          "text": "The hinge between two worlds. See Realm Collapse in the Guide.",
+          "source": "",
+          "item": "atherium:twin_astrolabe",
+          "icon": "atherium:twin_astrolabe"
+        },
+        {
+          "id": "starfall_staff",
+          "name": "item.atherium.starfall_staff",
+          "text": "It calls down a star. See Cataclysm in the Guide.",
+          "source": "",
+          "item": "atherium:starfall_staff",
+          "icon": "atherium:starfall_staff"
+        },
+        {
+          "id": "apprentice_wand",
+          "name": "item.atherium.apprentice_wand",
+          "text": "The first focus. Holds one crystal, one attachment and the prong frame.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:apprentice_wand",
+          "icon": "atherium:apprentice_wand"
+        },
+        {
+          "id": "arcane_staff",
+          "name": "item.atherium.arcane_staff",
+          "text": "A two-handed focus that takes staff frames.",
+          "source": "",
+          "item": "atherium:arcane_staff",
+          "icon": "atherium:arcane_staff"
+        },
+        {
+          "id": "necrotic_sceptre",
+          "name": "item.atherium.necrotic_sceptre",
+          "text": "A focus that counts the souls of what it kills and glows with them. Soul spells are not made yet.",
+          "source": "",
+          "item": "atherium:necrotic_sceptre",
+          "icon": "atherium:necrotic_sceptre"
+        },
+        {
+          "id": "focus_crystal",
+          "name": "item.atherium.focus_crystal",
+          "text": "The heart of a focus. Six colours, six shapes. Craft it with a focus to fit it.",
+          "source": "Break a fully grown Seed Crystal.",
+          "item": "atherium:focus_crystal",
+          "icon": "atherium:focus_crystal"
+        },
+        {
+          "id": "focus_attachment",
+          "name": "item.atherium.focus_attachment",
+          "text": "An extra for a focus. Side Blade and Cloth Wraps have effects; the rest change the look.",
+          "source": "",
+          "item": "atherium:focus_attachment",
+          "icon": "atherium:focus_attachment"
+        },
+        {
+          "id": "focus_frame",
+          "name": "item.atherium.focus_frame",
+          "text": "Changes the head of a staff or sceptre. Craft it with a focus to fit it.",
+          "source": "",
+          "item": "atherium:focus_frame",
+          "icon": "atherium:focus_frame"
+        },
+        {
+          "id": "manuscript_page",
+          "name": "item.atherium.manuscript_page",
+          "text": "A torn page of spellcraft. Decipher it at a desk with ink in your off hand.",
+          "source": "Dropped by bosses; sold by the Wandering Scholar. Found in Catacomb, the Catacomb's ossuary, Frozen Clocktower, the King's Seat graves, Failed Laboratory, Sunken Library, the Sunken Library's vault, Mirage Palace, Ruined Observatory, Standing Stones, the Wizard's Tower study.",
+          "item": "atherium:manuscript_page",
+          "icon": "atherium:manuscript_page"
+        },
+        {
+          "id": "research_journal",
+          "name": "item.atherium.research_journal",
+          "text": "What you know: Entropy, scars, schools and investigations. Use it or press J.",
+          "source": "Found in the Sunken Library's vault.",
+          "item": "atherium:research_journal",
+          "icon": "atherium:research_journal"
+        },
+        {
+          "id": "spell_scroll",
+          "name": "item.atherium.spell_scroll",
+          "text": "One use of a spell matrix. Written by command for now.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:spell_scroll",
+          "icon": "atherium:spell_scroll"
+        },
+        {
+          "id": "grimoire",
+          "name": "item.atherium.grimoire",
+          "text": "Holds one spell. Look straight down and use it to store your selected spell, then use it to cast.",
+          "source": "Found in the Sunken Library's vault.",
+          "item": "atherium:grimoire",
+          "icon": "atherium:grimoire"
+        },
+        {
+          "id": "aether_lens",
+          "name": "item.atherium.aether_lens",
+          "text": "Hold it to read the Aether of the region.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:aether_lens",
+          "icon": "atherium:aether_lens"
+        },
+        {
+          "id": "soul_jar",
+          "name": "item.atherium.soul_jar",
+          "text": "Will store souls. Does nothing yet.",
+          "source": "Found in the Catacomb's ossuary.",
+          "item": "atherium:soul_jar",
+          "icon": "atherium:soul_jar"
+        },
+        {
+          "id": "chalk",
+          "name": "item.atherium.chalk",
+          "text": "Draws chalk strokes for ritual circles and runes. 64 strokes to a stick.",
+          "source": "Found in Standing Stones, the Wizard's Tower.",
+          "item": "atherium:chalk",
+          "icon": "atherium:chalk"
+        },
+        {
+          "id": "mana_flask",
+          "name": "item.atherium.mana_flask",
+          "text": "Drink for 40 mana.",
+          "source": "Found in the top of the Frozen Clocktower, the heart of the Overgrown Greenhouse, Standing Stones, the Wizard's Tower study.",
+          "item": "atherium:mana_flask",
+          "icon": "atherium:mana_flask"
+        },
+        {
+          "id": "recall_stone",
+          "name": "item.atherium.recall_stone",
+          "text": "Returns you to your respawn point for 30 mana.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:recall_stone",
+          "icon": "atherium:recall_stone"
+        },
+        {
+          "id": "familiar_whistle",
+          "name": "item.atherium.familiar_whistle",
+          "text": "Calls your familiars to you.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:familiar_whistle",
+          "icon": "atherium:familiar_whistle"
+        },
+        {
+          "id": "star_compass",
+          "name": "item.atherium.star_compass",
+          "text": "Reads the phase of the moon.",
+          "source": "Found in Ruined Observatory.",
+          "item": "atherium:star_compass",
+          "icon": "atherium:star_compass"
+        },
+        {
+          "id": "enchanted_satchel",
+          "name": "item.atherium.enchanted_satchel",
+          "text": "Opens your ender chest. It has no storage of its own yet.",
+          "source": "Found in the Mirage Palace's hidden hoard.",
+          "item": "atherium:enchanted_satchel",
+          "icon": "atherium:enchanted_satchel"
+        },
+        {
+          "id": "grounding_charm",
+          "name": "item.atherium.grounding_charm",
+          "text": "While carried, your Entropy fades three times as fast.",
+          "source": "Found in Failed Laboratory.",
+          "item": "atherium:grounding_charm",
+          "icon": "atherium:grounding_charm"
+        },
+        {
+          "id": "echo_ring",
+          "name": "item.atherium.echo_ring",
+          "text": "While carried, every fifth spell repeats itself.",
+          "source": "Forged by ritual. Found in the top of the Frozen Clocktower, the Mirage Palace's hidden hoard.",
+          "item": "atherium:echo_ring",
+          "icon": "atherium:echo_ring"
+        },
+        {
+          "id": "moonstone_pendant",
+          "name": "item.atherium.moonstone_pendant",
+          "text": "While carried, mana returns faster at night.",
+          "source": "Found in Mirage Palace.",
+          "item": "atherium:moonstone_pendant",
+          "icon": "atherium:moonstone_pendant"
+        },
+        {
+          "id": "soul_locket",
+          "name": "item.atherium.soul_locket",
+          "text": "While carried, saves you from one death and is used up.",
+          "source": "Found in the Catacomb's ossuary.",
+          "item": "atherium:soul_locket",
+          "icon": "atherium:soul_locket"
+        },
+        {
+          "id": "ritual_dagger",
+          "name": "item.atherium.ritual_dagger",
+          "text": "Cut yourself: pay 4 health for 20 mana. It never wears out.",
+          "source": "Found in the Catacomb's ossuary.",
+          "item": "atherium:ritual_dagger",
+          "icon": "atherium:ritual_dagger"
+        },
+        {
+          "id": "spell_gauntlet",
+          "name": "item.atherium.spell_gauntlet",
+          "text": "For casting in melee. Does nothing yet.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:spell_gauntlet",
+          "icon": "atherium:spell_gauntlet"
+        },
+        {
+          "id": "floating_tome",
+          "name": "item.atherium.floating_tome",
+          "text": "A book that will cast from its own pages. Does nothing yet.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:floating_tome",
+          "icon": "atherium:floating_tome"
+        },
+        {
+          "id": "cracked_mana_cell",
+          "name": "item.atherium.cracked_mana_cell",
+          "text": "Slowly fills while your mana is full. Use it to drink the charge back.",
+          "source": "Found in Failed Laboratory, the Wizard's Tower study.",
+          "item": "atherium:cracked_mana_cell",
+          "icon": "atherium:cracked_mana_cell"
+        },
+        {
+          "id": "debt_hourglass",
+          "name": "item.atherium.debt_hourglass",
+          "text": "Casts your selected spell now and takes the mana over the next 20 seconds.",
+          "source": "Found in the top of the Frozen Clocktower.",
+          "item": "atherium:debt_hourglass",
+          "icon": "atherium:debt_hourglass"
+        },
+        {
+          "id": "tuning_fork",
+          "name": "item.atherium.tuning_fork",
+          "text": "Sounds out what the region remembers: its Imprint.",
+          "source": "Found in Failed Laboratory.",
+          "item": "atherium:tuning_fork",
+          "icon": "atherium:tuning_fork"
+        },
+        {
+          "id": "memory_salt",
+          "name": "item.atherium.memory_salt",
+          "text": "Scatter it to erase the region's Imprint.",
+          "source": "Found in the Catacomb's ossuary.",
+          "item": "atherium:memory_salt",
+          "icon": "atherium:memory_salt"
+        },
+        {
+          "id": "echo_phial",
+          "name": "item.atherium.echo_phial",
+          "text": "Bottles a region's Imprint and pours it somewhere else.",
+          "source": "Found in the Sunken Library's vault.",
+          "item": "atherium:echo_phial",
+          "icon": "atherium:echo_phial"
+        },
+        {
+          "id": "hollow_kings_blade",
+          "name": "item.atherium.hollow_kings_blade",
+          "text": "The King's greatsword. Its cuts leave Residue; Entropy.",
+          "source": "Draw it from the ground where the Hollow King fell.",
+          "item": "atherium:hollow_kings_blade",
+          "icon": "atherium:hollow_kings_blade"
+        },
+        {
+          "id": "apprentice_hood",
+          "name": "item.atherium.apprentice_hood",
+          "text": "Starter cloth armour, as tough as leather.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:apprentice_hood",
+          "icon": "atherium:apprentice_hood"
+        },
+        {
+          "id": "apprentice_robe",
+          "name": "item.atherium.apprentice_robe",
+          "text": "Starter cloth armour, as tough as leather.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:apprentice_robe",
+          "icon": "atherium:apprentice_robe"
+        },
+        {
+          "id": "apprentice_trousers",
+          "name": "item.atherium.apprentice_trousers",
+          "text": "Starter cloth armour, as tough as leather.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:apprentice_trousers",
+          "icon": "atherium:apprentice_trousers"
+        },
+        {
+          "id": "apprentice_slippers",
+          "name": "item.atherium.apprentice_slippers",
+          "text": "Starter cloth armour, as tough as leather.",
+          "source": "Found in the Wizard's Tower study.",
+          "item": "atherium:apprentice_slippers",
+          "icon": "atherium:apprentice_slippers"
+        },
+        {
+          "id": "mirror_ward",
+          "name": "item.atherium.mirror_ward",
+          "text": "A shield. It blocks like any shield.",
+          "source": "Found in Mirage Palace.",
+          "item": "atherium:mirror_ward",
+          "icon": "atherium:mirror_ward"
+        },
+        {
+          "id": "rune_bulwark",
+          "name": "item.atherium.rune_bulwark",
+          "text": "A shield. Its own power is not made yet.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:rune_bulwark",
+          "icon": "atherium:rune_bulwark"
+        },
+        {
+          "id": "living_bark_shield",
+          "name": "item.atherium.living_bark_shield",
+          "text": "A shield. Its own power is not made yet.",
+          "source": "Found in the heart of the Overgrown Greenhouse.",
+          "item": "atherium:living_bark_shield",
+          "icon": "atherium:living_bark_shield"
+        },
+        {
+          "id": "suture_thread",
+          "name": "item.atherium.suture_thread",
+          "text": "Will treat a Scar. Does nothing yet.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:suture_thread",
+          "icon": "atherium:suture_thread"
+        },
+        {
+          "id": "quiet_bell",
+          "name": "item.atherium.quiet_bell",
+          "text": "Will warn of a wild surge. Does nothing yet.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:quiet_bell",
+          "icon": "atherium:quiet_bell"
+        },
+        {
+          "id": "hollow_crown_core",
+          "name": "item.atherium.hollow_crown_core",
+          "text": "What is left of the Hollow King's crown. No use yet.",
+          "source": "Dropped by the Hollow King.",
+          "item": "atherium:hollow_crown_core",
+          "icon": "atherium:hollow_crown_core"
+        },
+        {
+          "id": "rewind_core",
+          "name": "item.atherium.rewind_core",
+          "text": "A core of the One Beyond. No use yet.",
+          "source": "Dropped by the One Beyond. Found in the top of the Frozen Clocktower.",
+          "item": "atherium:rewind_core",
+          "icon": "atherium:rewind_core"
+        },
+        {
+          "id": "folding_staff_part",
+          "name": "item.atherium.folding_staff_part",
+          "text": "A part from the Pale Architect. No use yet.",
+          "source": "Dropped by the Pale Architect.",
+          "item": "atherium:folding_staff_part",
+          "icon": "atherium:folding_staff_part"
+        },
+        {
+          "id": "dreamstone",
+          "name": "item.atherium.dreamstone",
+          "text": "Taken from the Sleeper Below. Offered in the Call Meteor ritual.",
+          "source": "Dropped by the Sleeper Below.",
+          "item": "atherium:dreamstone",
+          "icon": "atherium:dreamstone"
+        },
+        {
+          "id": "symbiote_gear",
+          "name": "item.atherium.symbiote_gear",
+          "text": "A living part from the Starless Mother. No use yet.",
+          "source": "Dropped by the Starless Mother.",
+          "item": "atherium:symbiote_gear",
+          "icon": "atherium:symbiote_gear"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": "Blocks",
+      "entries": [
+        {
+          "id": "deciphering_desk",
+          "name": "block.atherium.deciphering_desk",
+          "text": "Use it holding a Manuscript Page, with an ink sac in your off hand, to learn from the page.",
+          "source": "",
+          "item": "atherium:deciphering_desk",
+          "icon": "atherium:deciphering_desk"
+        },
+        {
+          "id": "ritual_focus",
+          "name": "block.atherium.ritual_focus",
+          "text": "The centre of a ritual. Use it once the chalk and offerings are ready.",
+          "source": "",
+          "item": "atherium:ritual_focus",
+          "icon": "atherium:ritual_focus"
+        },
+        {
+          "id": "ritual_pillar",
+          "name": "block.atherium.ritual_pillar",
+          "text": "A carved column. Stacked pillars join into one. Decoration for ritual sites.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:ritual_pillar",
+          "icon": "atherium:ritual_pillar"
+        },
+        {
+          "id": "pedestal",
+          "name": "block.atherium.pedestal",
+          "text": "Holds one ritual offering. Right click to place or take it.",
+          "source": "Found in the Wizard's Tower.",
+          "item": "atherium:pedestal",
+          "icon": "atherium:pedestal"
+        },
+        {
+          "id": "witness_candle",
+          "name": "block.atherium.witness_candle",
+          "text": "Gives light, and near a ritual tells you why it failed.",
+          "source": "Found in the Wizard's Tower.",
+          "item": "atherium:witness_candle",
+          "icon": "atherium:witness_candle"
+        },
+        {
+          "id": "chalk_line",
+          "name": "block.atherium.chalk_line",
+          "text": "A chalk stroke. Joins its neighbours and breaks at a touch.",
+          "source": "Draw it with Chalk.",
+          "item": "atherium:chalk_line",
+          "icon": "atherium:chalk_line"
+        },
+        {
+          "id": "grounding_rod",
+          "name": "block.atherium.grounding_rod",
+          "text": "Draws Entropy out of the region and out of players nearby.",
+          "source": "Found in Failed Laboratory.",
+          "item": "atherium:grounding_rod",
+          "icon": "atherium:grounding_rod"
+        },
+        {
+          "id": "entropy_sink",
+          "name": "block.atherium.entropy_sink",
+          "text": "Soaks up the region's Entropy until full.",
+          "source": "",
+          "item": "atherium:entropy_sink",
+          "icon": "atherium:entropy_sink"
+        },
+        {
+          "id": "aether_bloom",
+          "name": "block.atherium.aether_bloom",
+          "text": "A flower that slowly restores the region's Aether.",
+          "source": "Found in Overgrown Greenhouse, the heart of the Overgrown Greenhouse.",
+          "item": "atherium:aether_bloom",
+          "icon": "atherium:aether_bloom"
+        },
+        {
+          "id": "aether_conduit",
+          "name": "block.atherium.aether_conduit",
+          "text": "Will carry Aether between regions. Decoration for now.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:aether_conduit",
+          "icon": "atherium:aether_conduit"
+        },
+        {
+          "id": "resonance_pylon",
+          "name": "block.atherium.resonance_pylon",
+          "text": "Decoration for now.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:resonance_pylon",
+          "icon": "atherium:resonance_pylon"
+        },
+        {
+          "id": "source_rune",
+          "name": "block.atherium.source_rune",
+          "text": "Powers a rune array.",
+          "source": "Found in the Wizard's Tower.",
+          "item": "atherium:source_rune",
+          "icon": "atherium:source_rune"
+        },
+        {
+          "id": "sensor_rune",
+          "name": "block.atherium.sensor_rune",
+          "text": "Gives redstone when its array sees a monster within 5 blocks.",
+          "source": "Found in the Wizard's Tower.",
+          "item": "atherium:sensor_rune",
+          "icon": "atherium:sensor_rune"
+        },
+        {
+          "id": "logic_rune",
+          "name": "block.atherium.logic_rune",
+          "text": "Will make logic gates. Only fills space in an array for now.",
+          "source": "Found in the Wizard's Tower.",
+          "item": "atherium:logic_rune",
+          "icon": "atherium:logic_rune"
+        },
+        {
+          "id": "effect_rune",
+          "name": "block.atherium.effect_rune",
+          "text": "Feeds the crops around it.",
+          "source": "",
+          "item": "atherium:effect_rune",
+          "icon": "atherium:effect_rune"
+        },
+        {
+          "id": "sink_rune",
+          "name": "block.atherium.sink_rune",
+          "text": "Clears Entropy from the region.",
+          "source": "",
+          "item": "atherium:sink_rune",
+          "icon": "atherium:sink_rune"
+        },
+        {
+          "id": "telescope",
+          "name": "block.atherium.telescope",
+          "text": "Use it to read the sky.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:telescope",
+          "icon": "atherium:telescope"
+        },
+        {
+          "id": "orrery",
+          "name": "block.atherium.orrery",
+          "text": "A model of the heavens. Decoration for now.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:orrery",
+          "icon": "atherium:orrery"
+        },
+        {
+          "id": "standing_stone",
+          "name": "block.atherium.standing_stone",
+          "text": "Use it to hear how much Aether the land holds.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:standing_stone",
+          "icon": "atherium:standing_stone"
+        },
+        {
+          "id": "seed_crystal",
+          "name": "block.atherium.seed_crystal",
+          "text": "Grows into a focus crystal by drinking Aether. Its colour depends on the climate and depth.",
+          "source": "Found in the heart of the Overgrown Greenhouse.",
+          "item": "atherium:seed_crystal",
+          "icon": "atherium:seed_crystal"
+        },
+        {
+          "id": "withered_wood",
+          "name": "block.atherium.withered_wood",
+          "text": "The dead wood of the Hollow Wood.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:withered_wood",
+          "icon": "atherium:withered_wood"
+        },
+        {
+          "id": "talking_skull",
+          "name": "block.atherium.talking_skull",
+          "text": "Use it and it talks.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:talking_skull",
+          "icon": "atherium:talking_skull"
+        },
+        {
+          "id": "stilled_hourglass",
+          "name": "block.atherium.stilled_hourglass",
+          "text": "Everything near it moves slowly.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:stilled_hourglass",
+          "icon": "atherium:stilled_hourglass"
+        },
+        {
+          "id": "racing_hourglass",
+          "name": "block.atherium.racing_hourglass",
+          "text": "Everything near it moves quickly.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:racing_hourglass",
+          "icon": "atherium:racing_hourglass"
+        },
+        {
+          "id": "mirage_sandstone",
+          "name": "block.atherium.mirage_sandstone",
+          "text": "Looks like stone and is not there.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:mirage_sandstone",
+          "icon": "atherium:mirage_sandstone"
+        },
+        {
+          "id": "broken_reactor",
+          "name": "block.atherium.broken_reactor",
+          "text": "Leaks Entropy into the region.",
+          "source": "No way to get this in survival yet.",
+          "item": "atherium:broken_reactor",
+          "icon": "atherium:broken_reactor"
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "title": "Spells",
+      "entries": [
+        {
+          "id": "arcane_bolt",
+          "name": "spell.atherium.arcane_bolt",
+          "text": "Fire a bolt of raw magic.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/arcane_bolt.png"
+        },
+        {
+          "id": "blink",
+          "name": "spell.atherium.blink",
+          "text": "Jump a short way where you look.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/blink.png"
+        },
+        {
+          "id": "mana_shield",
+          "name": "spell.atherium.mana_shield",
+          "text": "Raise or drop a shield that spends mana to absorb damage.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/mana_shield.png"
+        },
+        {
+          "id": "telekinesis",
+          "name": "spell.atherium.telekinesis",
+          "text": "Move creatures and items from a distance.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/telekinesis.png"
+        },
+        {
+          "id": "counterspell",
+          "name": "spell.atherium.counterspell",
+          "text": "Cancel magic aimed at you.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/counterspell.png"
+        },
+        {
+          "id": "fire_lash",
+          "name": "spell.atherium.fire_lash",
+          "text": "Strike with a whip of flame.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/fire_lash.png"
+        },
+        {
+          "id": "frost_burst",
+          "name": "spell.atherium.frost_burst",
+          "text": "Freeze what is around you.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/frost_burst.png"
+        },
+        {
+          "id": "ice_bridge",
+          "name": "spell.atherium.ice_bridge",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/ice_bridge.png"
+        },
+        {
+          "id": "stone_pillar",
+          "name": "spell.atherium.stone_pillar",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/stone_pillar.png"
+        },
+        {
+          "id": "root_snare",
+          "name": "spell.atherium.root_snare",
+          "text": "Hold a target in place with roots.",
+          "source": "School: Verdancy.",
+          "texture": "atherium:textures/gui/spell/root_snare.png"
+        },
+        {
+          "id": "overgrowth",
+          "name": "spell.atherium.overgrowth",
+          "text": "Make plants grow.",
+          "source": "School: Verdancy.",
+          "texture": "atherium:textures/gui/spell/overgrowth.png"
+        },
+        {
+          "id": "bloom_heal",
+          "name": "spell.atherium.bloom_heal",
+          "text": "Heal with living magic.",
+          "source": "School: Verdancy.",
+          "texture": "atherium:textures/gui/spell/bloom_heal.png"
+        },
+        {
+          "id": "spore_cloud",
+          "name": "spell.atherium.spore_cloud",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Verdancy.",
+          "texture": "atherium:textures/gui/spell/spore_cloud.png"
+        },
+        {
+          "id": "vine_swing",
+          "name": "spell.atherium.vine_swing",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Verdancy.",
+          "texture": "atherium:textures/gui/spell/vine_swing.png"
+        },
+        {
+          "id": "lifedrain",
+          "name": "spell.atherium.lifedrain",
+          "text": "Take health from a target.",
+          "source": "School: Necromancy.",
+          "texture": "atherium:textures/gui/spell/lifedrain.png"
+        },
+        {
+          "id": "raise_dead",
+          "name": "spell.atherium.raise_dead",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Necromancy.",
+          "texture": "atherium:textures/gui/spell/raise_dead.png"
+        },
+        {
+          "id": "spectral_step",
+          "name": "spell.atherium.spectral_step",
+          "text": "Move as a ghost for a moment.",
+          "source": "School: Necromancy.",
+          "texture": "atherium:textures/gui/spell/spectral_step.png"
+        },
+        {
+          "id": "speak_with_dead",
+          "name": "spell.atherium.speak_with_dead",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Necromancy.",
+          "texture": "atherium:textures/gui/spell/speak_with_dead.png"
+        },
+        {
+          "id": "haste",
+          "name": "spell.atherium.haste",
+          "text": "Move and work faster.",
+          "source": "School: Chronomancy.",
+          "texture": "atherium:textures/gui/spell/haste.png"
+        },
+        {
+          "id": "stasis_bubble",
+          "name": "spell.atherium.stasis_bubble",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Chronomancy.",
+          "texture": "atherium:textures/gui/spell/stasis_bubble.png"
+        },
+        {
+          "id": "rewind",
+          "name": "spell.atherium.rewind",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Chronomancy.",
+          "texture": "atherium:textures/gui/spell/rewind.png"
+        },
+        {
+          "id": "time_echo",
+          "name": "spell.atherium.time_echo",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Chronomancy.",
+          "texture": "atherium:textures/gui/spell/time_echo.png"
+        },
+        {
+          "id": "gravity_well",
+          "name": "spell.atherium.gravity_well",
+          "text": "Drag creatures into one place.",
+          "source": "School: Astral.",
+          "texture": "atherium:textures/gui/spell/gravity_well.png"
+        },
+        {
+          "id": "weightlessness",
+          "name": "spell.atherium.weightlessness",
+          "text": "Float.",
+          "source": "School: Astral.",
+          "texture": "atherium:textures/gui/spell/weightlessness.png"
+        },
+        {
+          "id": "meteor",
+          "name": "spell.atherium.meteor",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Astral.",
+          "texture": "atherium:textures/gui/spell/meteor.png"
+        },
+        {
+          "id": "astral_projection",
+          "name": "spell.atherium.astral_projection",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Astral.",
+          "texture": "atherium:textures/gui/spell/astral_projection.png"
+        },
+        {
+          "id": "invisibility",
+          "name": "spell.atherium.invisibility",
+          "text": "Vanish from sight.",
+          "source": "School: Illusion.",
+          "texture": "atherium:textures/gui/spell/invisibility.png"
+        },
+        {
+          "id": "decoy",
+          "name": "spell.atherium.decoy",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Illusion.",
+          "texture": "atherium:textures/gui/spell/decoy.png"
+        },
+        {
+          "id": "false_sound",
+          "name": "spell.atherium.false_sound",
+          "text": "Make a noise somewhere else.",
+          "source": "School: Illusion.",
+          "texture": "atherium:textures/gui/spell/false_sound.png"
+        },
+        {
+          "id": "phantom_bridge",
+          "name": "spell.atherium.phantom_bridge",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Illusion.",
+          "texture": "atherium:textures/gui/spell/phantom_bridge.png"
+        },
+        {
+          "id": "repair",
+          "name": "spell.atherium.repair",
+          "text": "Mend the item you hold.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/repair.png"
+        },
+        {
+          "id": "animate_tool",
+          "name": "spell.atherium.animate_tool",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/animate_tool.png"
+        },
+        {
+          "id": "link_chests",
+          "name": "spell.atherium.link_chests",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/link_chests.png"
+        },
+        {
+          "id": "ward_area",
+          "name": "spell.atherium.ward_area",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/ward_area.png"
+        },
+        {
+          "id": "tentacle_grasp",
+          "name": "spell.atherium.tentacle_grasp",
+          "text": "Seize a target.",
+          "source": "School: Occult.",
+          "texture": "atherium:textures/gui/spell/tentacle_grasp.png"
+        },
+        {
+          "id": "void_door",
+          "name": "spell.atherium.void_door",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Occult.",
+          "texture": "atherium:textures/gui/spell/void_door.png"
+        },
+        {
+          "id": "sight_beyond",
+          "name": "spell.atherium.sight_beyond",
+          "text": "See creatures through walls.",
+          "source": "School: Occult.",
+          "texture": "atherium:textures/gui/spell/sight_beyond.png"
+        },
+        {
+          "id": "borrowed_form",
+          "name": "spell.atherium.borrowed_form",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Occult.",
+          "texture": "atherium:textures/gui/spell/borrowed_form.png"
+        },
+        {
+          "id": "light_orb",
+          "name": "spell.atherium.light_orb",
+          "text": "Leave a light where you look.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/light_orb.png"
+        },
+        {
+          "id": "feather_fall",
+          "name": "spell.atherium.feather_fall",
+          "text": "Take no harm from a fall.",
+          "source": "School: Astral.",
+          "texture": "atherium:textures/gui/spell/feather_fall.png"
+        },
+        {
+          "id": "water_breathing",
+          "name": "spell.atherium.water_breathing",
+          "text": "Breathe underwater.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/water_breathing.png"
+        },
+        {
+          "id": "fetch_item",
+          "name": "spell.atherium.fetch_item",
+          "text": "Pull dropped items to you.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/fetch_item.png"
+        },
+        {
+          "id": "mark_and_recall",
+          "name": "spell.atherium.mark_and_recall",
+          "text": "Mark a place and return to it.",
+          "source": "School: Arcana.",
+          "texture": "atherium:textures/gui/spell/mark_and_recall.png"
+        },
+        {
+          "id": "summon_rain",
+          "name": "spell.atherium.summon_rain",
+          "text": "Call the rain.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/summon_rain.png"
+        },
+        {
+          "id": "mend_tool",
+          "name": "spell.atherium.mend_tool",
+          "text": "Repair a tool.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/mend_tool.png"
+        },
+        {
+          "id": "smelt_in_hand",
+          "name": "spell.atherium.smelt_in_hand",
+          "text": "Smelt the stack you hold.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/smelt_in_hand.png"
+        },
+        {
+          "id": "ore_whisper",
+          "name": "spell.atherium.ore_whisper",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/ore_whisper.png"
+        },
+        {
+          "id": "pocket_crafting",
+          "name": "spell.atherium.pocket_crafting",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/pocket_crafting.png"
+        },
+        {
+          "id": "sort_chest",
+          "name": "spell.atherium.sort_chest",
+          "text": "Not made yet: casting it does nothing.",
+          "source": "School: Thaumaturgy.",
+          "texture": "atherium:textures/gui/spell/sort_chest.png"
+        }
+      ]
+    },
+    {
+      "id": "creatures",
+      "title": "Creatures",
+      "entries": [
+        {
+          "id": "aether_wisp",
+          "name": "entity.atherium.aether_wisp",
+          "text": "Passive. Grows where Aether is rich and drifts towards richer land.",
+          "source": "",
+          "icon": "atherium:aether_wisp_spawn_egg"
+        },
+        {
+          "id": "mana_moth",
+          "name": "entity.atherium.mana_moth",
+          "text": "Passive. Circles those who carry a focus or a full well of mana.",
+          "source": "",
+          "icon": "atherium:mana_moth_spawn_egg"
+        },
+        {
+          "id": "moss_tortoise",
+          "name": "entity.atherium.moss_tortoise",
+          "text": "Passive. Hides when hit and grows the plants around it.",
+          "source": "",
+          "icon": "atherium:moss_tortoise_spawn_egg"
+        },
+        {
+          "id": "star_jelly",
+          "name": "entity.atherium.star_jelly",
+          "text": "Passive. Rises at night; touching it lets you fall slowly.",
+          "source": "",
+          "icon": "atherium:star_jelly_spawn_egg"
+        },
+        {
+          "id": "wandering_scholar",
+          "name": "entity.atherium.wandering_scholar",
+          "text": "Sells a Manuscript Page for an emerald. Flees from monsters.",
+          "source": "",
+          "icon": "atherium:wandering_scholar_spawn_egg"
+        },
+        {
+          "id": "golem_guardian",
+          "name": "entity.atherium.golem_guardian",
+          "text": "Guards its spot and slams groups of monsters.",
+          "source": "",
+          "icon": "atherium:golem_guardian_spawn_egg"
+        },
+        {
+          "id": "crystal_stag",
+          "name": "entity.atherium.crystal_stag",
+          "text": "Shy unless you sneak. Restores Aether.",
+          "source": "",
+          "icon": "atherium:crystal_stag_spawn_egg"
+        },
+        {
+          "id": "familiar_stray",
+          "name": "entity.atherium.familiar_stray",
+          "text": "Tame it with cod or salmon.",
+          "source": "",
+          "icon": "atherium:familiar_stray_spawn_egg"
+        },
+        {
+          "id": "entropy_husk",
+          "name": "entity.atherium.entropy_husk",
+          "text": "Hostile. Stronger on poisoned land, and spreads Entropy.",
+          "source": "",
+          "icon": "atherium:entropy_husk_spawn_egg"
+        },
+        {
+          "id": "spell_eater",
+          "name": "entity.atherium.spell_eater",
+          "text": "Hostile. Feeds on magic and grows. Use steel.",
+          "source": "",
+          "icon": "atherium:spell_eater_spawn_egg"
+        },
+        {
+          "id": "mimic_grimoire",
+          "name": "entity.atherium.mimic_grimoire",
+          "text": "Hostile. A book that plays dead until you are close.",
+          "source": "",
+          "icon": "atherium:mimic_grimoire_spawn_egg"
+        },
+        {
+          "id": "hollow_choir",
+          "name": "entity.atherium.hollow_choir",
+          "text": "Hostile. Its song slows, weakens and drains mana.",
+          "source": "",
+          "icon": "atherium:hollow_choir_spawn_egg"
+        },
+        {
+          "id": "rune_crawler",
+          "name": "entity.atherium.rune_crawler",
+          "text": "Hostile. Climbs, and eats runes.",
+          "source": "",
+          "icon": "atherium:rune_crawler_spawn_egg"
+        },
+        {
+          "id": "mage_echo",
+          "name": "entity.atherium.mage_echo",
+          "text": "Hostile. Casts your most used spell back at you.",
+          "source": "",
+          "icon": "atherium:mage_echo_spawn_egg"
+        },
+        {
+          "id": "ley_devourer",
+          "name": "entity.atherium.ley_devourer",
+          "text": "Field boss. Drains the land to heal; weak where Aether is low.",
+          "source": "",
+          "icon": "atherium:ley_devourer_spawn_egg"
+        },
+        {
+          "id": "storm_stag",
+          "name": "entity.atherium.storm_stag",
+          "text": "Field boss. Charges, and calls lightning on marked ground.",
+          "source": "",
+          "icon": "atherium:storm_stag_spawn_egg"
+        },
+        {
+          "id": "bone_caravan",
+          "name": "entity.atherium.bone_caravan",
+          "text": "Field boss. Calls skeletons and stomps.",
+          "source": "",
+          "icon": "atherium:bone_caravan_spawn_egg"
+        },
+        {
+          "id": "failed_apprentice",
+          "name": "entity.atherium.failed_apprentice",
+          "text": "Mini boss. Random spells that sometimes misfire.",
+          "source": "",
+          "icon": "atherium:failed_apprentice_spawn_egg"
+        },
+        {
+          "id": "living_library",
+          "name": "entity.atherium.living_library",
+          "text": "Mini boss. Throws pages and releases mimics.",
+          "source": "",
+          "icon": "atherium:living_library_spawn_egg"
+        },
+        {
+          "id": "rune_colossus",
+          "name": "entity.atherium.rune_colossus",
+          "text": "Mini boss. Shrugs off harm until its slabs fall.",
+          "source": "",
+          "icon": "atherium:rune_colossus_spawn_egg"
+        },
+        {
+          "id": "hollow_king",
+          "name": "entity.atherium.hollow_king",
+          "text": "Boss. Protected by his court. See the guide page about him.",
+          "source": "",
+          "icon": "atherium:hollow_king_spawn_egg"
+        },
+        {
+          "id": "one_beyond",
+          "name": "entity.atherium.one_beyond",
+          "text": "Boss. Strikes where you were before you see why.",
+          "source": "",
+          "icon": "atherium:one_beyond_spawn_egg"
+        },
+        {
+          "id": "pale_architect",
+          "name": "entity.atherium.pale_architect",
+          "text": "Boss. Turns you around it and throws shards.",
+          "source": "",
+          "icon": "atherium:pale_architect_spawn_egg"
+        },
+        {
+          "id": "sleeper_below",
+          "name": "entity.atherium.sleeper_below",
+          "text": "Boss. Sleeps until noise or harm wakes it.",
+          "source": "",
+          "icon": "atherium:sleeper_below_spawn_egg"
+        },
+        {
+          "id": "starless_mother",
+          "name": "entity.atherium.starless_mother",
+          "text": "Boss. Resists whatever hurts her most.",
+          "source": "",
+          "icon": "atherium:starless_mother_spawn_egg"
+        },
+        {
+          "id": "cat",
+          "name": "entity.atherium.cat",
+          "text": "Familiar. Warns you of danger.",
+          "source": "",
+          "icon": "atherium:cat_spawn_egg"
+        },
+        {
+          "id": "raven",
+          "name": "entity.atherium.raven",
+          "text": "Familiar. Fetches things.",
+          "source": "",
+          "icon": "atherium:raven_spawn_egg"
+        },
+        {
+          "id": "imp",
+          "name": "entity.atherium.imp",
+          "text": "Familiar. Burns your foes.",
+          "source": "",
+          "icon": "atherium:imp_spawn_egg"
+        },
+        {
+          "id": "spore_sprite",
+          "name": "entity.atherium.spore_sprite",
+          "text": "Familiar. Heals you.",
+          "source": "",
+          "icon": "atherium:spore_sprite_spawn_egg"
+        },
+        {
+          "id": "clockwork_owl",
+          "name": "entity.atherium.clockwork_owl",
+          "text": "Familiar. Reveals creatures.",
+          "source": "",
+          "icon": "atherium:clockwork_owl_spawn_egg"
+        },
+        {
+          "id": "void_thing",
+          "name": "entity.atherium.void_thing",
+          "text": "Familiar. Eats projectiles.",
+          "source": "",
+          "icon": "atherium:void_thing_spawn_egg"
+        }
+      ]
+    },
+    {
+      "id": "rituals",
+      "title": "Rituals",
+      "entries": [
+        {
+          "id": "call_meteor",
+          "name": "Call Meteor",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "text": "Calls a strike from above.\n\nOfferings, one to a pedestal: Fire Charge, Iron Block, Dreamstone.\nChalk strokes needed: 8."
+        },
+        {
+          "id": "clear_weather",
+          "name": "Clear Weather",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "text": "Clears the sky.\n\nOfferings, one to a pedestal: Sunflower, Feather.\nChalk strokes needed: 8."
+        },
+        {
+          "id": "forge_echo_ring",
+          "name": "Forge Echo Ring",
+          "icon": "atherium:echo_ring",
+          "source": "",
+          "text": "Forges an Echo Ring.\n\nOfferings, one to a pedestal: Gold Ingot, Echo Shard.\nChalk strokes needed: 8."
+        },
+        {
+          "id": "forgetting",
+          "name": "Forgetting",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "text": "Clears your Forbidden Knowledge.\n\nOfferings, one to a pedestal: Milk Bucket, Manuscript Page.\nChalk strokes needed: 8."
+        },
+        {
+          "id": "sanctify",
+          "name": "Sanctify",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "text": "Clears the region's Entropy and Imprint.\n\nOfferings, one to a pedestal: Glowstone Dust, Quartz.\nChalk strokes needed: 8."
+        },
+        {
+          "id": "storm",
+          "name": "Storm",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "text": "Calls a thunderstorm.\n\nOfferings, one to a pedestal: Copper Ingot, Water Bucket.\nChalk strokes needed: 8."
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Places",
+      "entries": [
+        {
+          "id": "kings_seat",
+          "name": "King's Seat",
+          "text": "The Hollow King's graveyard and tree, in the Hollow Wood. A chest lies under each of the eight graves.",
+          "source": "",
+          "icon": "atherium:hollow_kings_blade"
+        },
+        {
+          "id": "ruined_observatory",
+          "name": "Ruined Observatory",
+          "text": "A broken dome with a telescope.",
+          "source": "",
+          "icon": "atherium:telescope"
+        },
+        {
+          "id": "sunken_library",
+          "name": "Sunken Library",
+          "text": "Flooded stacks underground. A keeper hid the way into the vault.",
+          "source": "",
+          "icon": "atherium:grimoire"
+        },
+        {
+          "id": "wizard_tower",
+          "name": "Wizard's Tower",
+          "text": "Four floors of trials with the study at the top.",
+          "source": "",
+          "icon": "atherium:arcane_staff"
+        },
+        {
+          "id": "overgrown_greenhouse",
+          "name": "Overgrown Greenhouse",
+          "text": "A glasshouse gone wild.",
+          "source": "",
+          "icon": "atherium:aether_bloom"
+        },
+        {
+          "id": "catacomb",
+          "name": "Catacomb",
+          "text": "A buried crypt where a skull has opinions.",
+          "source": "",
+          "icon": "atherium:talking_skull"
+        },
+        {
+          "id": "frozen_clocktower",
+          "name": "Frozen Clocktower",
+          "text": "A tower where time runs at different speeds.",
+          "source": "",
+          "icon": "atherium:debt_hourglass"
+        },
+        {
+          "id": "mirage_palace",
+          "name": "Mirage Palace",
+          "text": "A palace whose walls are not all there.",
+          "source": "",
+          "icon": "atherium:mirage_sandstone"
+        },
+        {
+          "id": "failed_laboratory",
+          "name": "Failed Laboratory",
+          "text": "A wrecked workshop with a leaking reactor.",
+          "source": "",
+          "icon": "atherium:broken_reactor"
+        },
+        {
+          "id": "standing_stones",
+          "name": "Standing Stones",
+          "text": "A ring of old stones.",
+          "source": "",
+          "icon": "atherium:standing_stone"
+        }
+      ]
+    }
+  ]
+}

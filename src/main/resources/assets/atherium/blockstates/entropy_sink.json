@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "atherium:block/entropy_sink"
+    },
+    "fill=1": {
+      "model": "atherium:block/entropy_sink_1"
+    },
+    "fill=2": {
+      "model": "atherium:block/entropy_sink_2"
+    },
+    "fill=3": {
+      "model": "atherium:block/entropy_sink_3"
+    },
+    "fill=4": {
+      "model": "atherium:block/entropy_sink_4"
+    }
+  }
+}

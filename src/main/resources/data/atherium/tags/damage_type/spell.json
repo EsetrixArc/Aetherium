@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "atherium:arcane_spell",
+    "atherium:flying_blade",
+    "atherium:realm",
+    "atherium:cataclysm"
+  ]
+}

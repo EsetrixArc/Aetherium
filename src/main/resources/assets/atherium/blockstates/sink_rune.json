@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "atherium:block/sink_rune"
+    },
+    "powered=true": {
+      "model": "atherium:block/sink_rune"
+    }
+  }
+}

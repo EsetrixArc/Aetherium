@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "standing_stones",
+  "biomes": "#atherium:has_structure/standing_stones",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

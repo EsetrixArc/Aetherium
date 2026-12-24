@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BK",
+    " BB",
+    "B  "
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "atherium:necrotic_sceptre",
+    "count": 1
+  }
+}

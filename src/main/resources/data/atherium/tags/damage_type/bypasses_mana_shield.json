@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#minecraft:bypasses_invulnerability",
+    "minecraft:starve",
+    "minecraft:drown",
+    "minecraft:in_wall"
+  ]
+}

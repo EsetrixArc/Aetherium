@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "atherium:kings_seat",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 9,
+    "salt": 71830
+  }
+}

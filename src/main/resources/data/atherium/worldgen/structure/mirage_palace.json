@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "mirage_palace",
+  "biomes": "#atherium:has_structure/mirage_palace",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

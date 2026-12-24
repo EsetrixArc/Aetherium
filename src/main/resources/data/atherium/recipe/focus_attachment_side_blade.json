@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:iron_sword"
+    }
+  ],
+  "result": {
+    "id": "atherium:focus_attachment",
+    "count": 1,
+    "components": {
+      "atherium:parts": {
+        "color": "arcane",
+        "shape": "shard",
+        "attachment": "side_blade"
+      }
+    }
+  }
+}

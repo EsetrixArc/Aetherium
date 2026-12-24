@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "atherium:block/effect_rune"
+    },
+    "powered=true": {
+      "model": "atherium:block/effect_rune"
+    }
+  }
+}

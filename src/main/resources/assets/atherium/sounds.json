@@ -1,0 +1,281 @@
+{
+  "bolt_cast": {
+    "subtitle": "subtitles.atherium.bolt_cast",
+    "sounds": [
+      {
+        "name": "atherium:bolt_cast",
+        "stream": false
+      }
+    ]
+  },
+  "bolt_hit": {
+    "subtitle": "subtitles.atherium.bolt_hit",
+    "sounds": [
+      {
+        "name": "atherium:bolt_hit",
+        "stream": false
+      }
+    ]
+  },
+  "blink": {
+    "subtitle": "subtitles.atherium.blink",
+    "sounds": [
+      {
+        "name": "atherium:blink",
+        "stream": false
+      }
+    ]
+  },
+  "shield_on": {
+    "subtitle": "subtitles.atherium.shield_on",
+    "sounds": [
+      {
+        "name": "atherium:shield_on",
+        "stream": false
+      }
+    ]
+  },
+  "shield_off": {
+    "subtitle": "subtitles.atherium.shield_off",
+    "sounds": [
+      {
+        "name": "atherium:shield_off",
+        "stream": false
+      }
+    ]
+  },
+  "shield_hit": {
+    "subtitle": "subtitles.atherium.shield_hit",
+    "sounds": [
+      {
+        "name": "atherium:shield_hit",
+        "stream": false
+      }
+    ]
+  },
+  "fizzle": {
+    "subtitle": "subtitles.atherium.fizzle",
+    "sounds": [
+      {
+        "name": "atherium:fizzle",
+        "stream": false
+      }
+    ]
+  },
+  "nexus_ambient": {
+    "subtitle": "subtitles.atherium.nexus_ambient",
+    "sounds": [
+      {
+        "name": "atherium:nexus_ambient",
+        "stream": true
+      }
+    ]
+  },
+  "boss_theme": {
+    "subtitle": "subtitles.atherium.boss_theme",
+    "sounds": [
+      {
+        "name": "atherium:boss_theme",
+        "stream": true
+      }
+    ]
+  },
+  "sword_summon": {
+    "subtitle": "subtitles.atherium.sword_summon",
+    "sounds": [
+      {
+        "name": "atherium:sword_summon",
+        "stream": false
+      }
+    ]
+  },
+  "sword_swing": {
+    "subtitle": "subtitles.atherium.sword_swing",
+    "sounds": [
+      {
+        "name": "atherium:sword_swing",
+        "stream": false
+      }
+    ]
+  },
+  "sword_heavy": {
+    "subtitle": "subtitles.atherium.sword_heavy",
+    "sounds": [
+      {
+        "name": "atherium:sword_heavy",
+        "stream": false
+      }
+    ]
+  },
+  "sword_hit": {
+    "subtitle": "subtitles.atherium.sword_hit",
+    "sounds": [
+      {
+        "name": "atherium:sword_hit",
+        "stream": false
+      }
+    ]
+  },
+  "sword_shot": {
+    "subtitle": "subtitles.atherium.sword_shot",
+    "sounds": [
+      {
+        "name": "atherium:sword_shot",
+        "stream": false
+      }
+    ]
+  },
+  "array_cast": {
+    "subtitle": "subtitles.atherium.array_cast",
+    "sounds": [
+      {
+        "name": "atherium:array_cast",
+        "stream": false
+      }
+    ]
+  },
+  "heavenfall_charge": {
+    "subtitle": "subtitles.atherium.heavenfall_charge",
+    "sounds": [
+      {
+        "name": "atherium:heavenfall_charge",
+        "stream": false
+      }
+    ]
+  },
+  "heavenfall_impact": {
+    "subtitle": "subtitles.atherium.heavenfall_impact",
+    "sounds": [
+      {
+        "name": "atherium:heavenfall_impact",
+        "stream": false
+      }
+    ]
+  },
+  "myriad_domain": {
+    "subtitle": "subtitles.atherium.myriad_domain",
+    "sounds": [
+      {
+        "name": "atherium:myriad_domain",
+        "stream": false
+      }
+    ]
+  },
+  "realm_form": {
+    "subtitle": "subtitles.atherium.realm_form",
+    "sounds": [
+      {
+        "name": "atherium:realm_form",
+        "stream": false
+      }
+    ]
+  },
+  "realm_strike": {
+    "subtitle": "subtitles.atherium.realm_strike",
+    "sounds": [
+      {
+        "name": "atherium:realm_strike",
+        "stream": false
+      }
+    ]
+  },
+  "realm_great": {
+    "subtitle": "subtitles.atherium.realm_great",
+    "sounds": [
+      {
+        "name": "atherium:realm_great",
+        "stream": false
+      }
+    ]
+  },
+  "realm_invert": {
+    "subtitle": "subtitles.atherium.realm_invert",
+    "sounds": [
+      {
+        "name": "atherium:realm_invert",
+        "stream": false
+      }
+    ]
+  },
+  "realm_gate": {
+    "subtitle": "subtitles.atherium.realm_gate",
+    "sounds": [
+      {
+        "name": "atherium:realm_gate",
+        "stream": false
+      }
+    ]
+  },
+  "realm_ascend": {
+    "subtitle": "subtitles.atherium.realm_ascend",
+    "sounds": [
+      {
+        "name": "atherium:realm_ascend",
+        "stream": false
+      }
+    ]
+  },
+  "realm_collapse": {
+    "subtitle": "subtitles.atherium.realm_collapse",
+    "sounds": [
+      {
+        "name": "atherium:realm_collapse",
+        "stream": false
+      }
+    ]
+  },
+  "realm_shatter": {
+    "subtitle": "subtitles.atherium.realm_shatter",
+    "sounds": [
+      {
+        "name": "atherium:realm_shatter",
+        "stream": false
+      }
+    ]
+  },
+  "realm_zero": {
+    "subtitle": "subtitles.atherium.realm_zero",
+    "sounds": [
+      {
+        "name": "atherium:realm_zero",
+        "stream": false
+      }
+    ]
+  },
+  "star_call": {
+    "subtitle": "subtitles.atherium.star_call",
+    "sounds": [
+      {
+        "name": "atherium:star_call",
+        "stream": false
+      }
+    ]
+  },
+  "star_fall": {
+    "subtitle": "subtitles.atherium.star_fall",
+    "sounds": [
+      {
+        "name": "atherium:star_fall",
+        "stream": false
+      }
+    ]
+  },
+  "star_impact": {
+    "subtitle": "subtitles.atherium.star_impact",
+    "sounds": [
+      {
+        "name": "atherium:star_impact",
+        "stream": false
+      }
+    ]
+  },
+  "star_fragment": {
+    "subtitle": "subtitles.atherium.star_fragment",
+    "sounds": [
+      {
+        "name": "atherium:star_fragment",
+        "stream": false
+      }
+    ]
+  }
+}

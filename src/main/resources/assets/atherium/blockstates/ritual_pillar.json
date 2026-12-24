@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "atherium:block/ritual_pillar"
+    },
+    "down=true,up=false": {
+      "model": "atherium:block/ritual_pillar_top"
+    },
+    "down=false,up=true": {
+      "model": "atherium:block/ritual_pillar_bottom"
+    },
+    "down=true,up=true": {
+      "model": "atherium:block/ritual_pillar_middle"
+    }
+  }
+}

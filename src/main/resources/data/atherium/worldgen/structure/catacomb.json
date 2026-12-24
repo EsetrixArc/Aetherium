@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "catacomb",
+  "biomes": "#atherium:has_structure/catacomb",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

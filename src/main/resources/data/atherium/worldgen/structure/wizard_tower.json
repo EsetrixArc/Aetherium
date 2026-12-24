@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "wizard_tower",
+  "biomes": "#atherium:has_structure/wizard_tower",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

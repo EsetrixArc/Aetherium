@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "atherium:failed_laboratory",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 18,
+    "salt": 71838
+  }
+}

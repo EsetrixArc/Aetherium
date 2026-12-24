@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "frozen_clocktower",
+  "biomes": "#atherium:has_structure/frozen_clocktower",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

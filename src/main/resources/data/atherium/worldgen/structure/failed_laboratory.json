@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "failed_laboratory",
+  "biomes": "#atherium:has_structure/failed_laboratory",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

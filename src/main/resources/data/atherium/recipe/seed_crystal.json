@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "atherium:mana_flask"
+    }
+  ],
+  "result": {
+    "id": "atherium:seed_crystal",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atherium:block/deciphering_desk",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "atherium:block/deciphering_desk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atherium:block/deciphering_desk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atherium:block/deciphering_desk",
+      "y": 270
+    }
+  }
+}

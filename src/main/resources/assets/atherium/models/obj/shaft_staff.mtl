@@ -1,0 +1,597 @@
+newmtl ce3dfeb
+Kd 0.8902 0.8745 0.9216
+map_Kd #white
+newmtl cddd9e4
+Kd 0.8667 0.8510 0.8941
+map_Kd #white
+newmtl ce4e0ec
+Kd 0.8941 0.8784 0.9255
+map_Kd #white
+newmtl cefebf7
+Kd 0.9373 0.9216 0.9686
+map_Kd #white
+newmtl cefeaf7
+Kd 0.9373 0.9176 0.9686
+map_Kd #white
+newmtl cdedae6
+Kd 0.8706 0.8549 0.9020
+map_Kd #white
+newmtl cefebf8
+Kd 0.9373 0.9216 0.9725
+map_Kd #white
+newmtl cdbd7e3
+Kd 0.8588 0.8431 0.8902
+map_Kd #white
+newmtl cdad7e2
+Kd 0.8549 0.8431 0.8863
+map_Kd #white
+newmtl ce1dde9
+Kd 0.8824 0.8667 0.9137
+map_Kd #white
+newmtl cdddae5
+Kd 0.8667 0.8549 0.8980
+map_Kd #white
+newmtl ce7e3ef
+Kd 0.9059 0.8902 0.9373
+map_Kd #white
+newmtl cdcd8e4
+Kd 0.8627 0.8471 0.8941
+map_Kd #white
+newmtl cd6d2de
+Kd 0.8392 0.8235 0.8706
+map_Kd #white
+newmtl ce4e0eb
+Kd 0.8941 0.8784 0.9216
+map_Kd #white
+newmtl cdbd7e2
+Kd 0.8588 0.8431 0.8863
+map_Kd #white
+newmtl ce6e2ee
+Kd 0.9020 0.8863 0.9333
+map_Kd #white
+newmtl cf1edfa
+Kd 0.9451 0.9294 0.9804
+map_Kd #white
+newmtl cddd9e5
+Kd 0.8667 0.8510 0.8980
+map_Kd #white
+newmtl ce9e5f1
+Kd 0.9137 0.8980 0.9451
+map_Kd #white
+newmtl ce2deea
+Kd 0.8863 0.8706 0.9176
+map_Kd #white
+newmtl cf0ecf8
+Kd 0.9412 0.9255 0.9725
+map_Kd #white
+newmtl cd8d5e0
+Kd 0.8471 0.8353 0.8784
+map_Kd #white
+newmtl ceeeaf6
+Kd 0.9333 0.9176 0.9647
+map_Kd #white
+newmtl cd7d3de
+Kd 0.8431 0.8275 0.8706
+map_Kd #white
+newmtl cede9f5
+Kd 0.9294 0.9137 0.9608
+map_Kd #white
+newmtl cd9d5e0
+Kd 0.8510 0.8353 0.8784
+map_Kd #white
+newmtl ce3dfea
+Kd 0.8902 0.8745 0.9176
+map_Kd #white
+newmtl ce0dce8
+Kd 0.8784 0.8627 0.9098
+map_Kd #white
+newmtl ce8e4f0
+Kd 0.9098 0.8941 0.9412
+map_Kd #white
+newmtl ceae6f2
+Kd 0.9176 0.9020 0.9490
+map_Kd #white
+newmtl ce2dfea
+Kd 0.8863 0.8745 0.9176
+map_Kd #white
+newmtl cf1edf9
+Kd 0.9451 0.9294 0.9765
+map_Kd #white
+newmtl cf0ebf8
+Kd 0.9412 0.9216 0.9725
+map_Kd #white
+newmtl cdfdbe7
+Kd 0.8745 0.8588 0.9059
+map_Kd #white
+newmtl cf3eefb
+Kd 0.9529 0.9333 0.9843
+map_Kd #white
+newmtl cf2eefb
+Kd 0.9490 0.9333 0.9843
+map_Kd #white
+newmtl cece8f4
+Kd 0.9255 0.9098 0.9569
+map_Kd #white
+newmtl cf5f1fe
+Kd 0.9608 0.9451 0.9961
+map_Kd #white
+newmtl cd8d4e0
+Kd 0.8471 0.8314 0.8784
+map_Kd #white
+newmtl cdedbe6
+Kd 0.8706 0.8588 0.9020
+map_Kd #white
+newmtl ceeeaf7
+Kd 0.9333 0.9176 0.9686
+map_Kd #white
+newmtl cdcb664
+Kd 0.8627 0.7137 0.3922
+map_Kd #white
+newmtl cf8cd71
+Kd 0.9725 0.8039 0.4431
+map_Kd #white
+newmtl ce3bc68
+Kd 0.8902 0.7373 0.4078
+map_Kd #white
+newmtl cefc66d
+Kd 0.9373 0.7765 0.4275
+map_Kd #white
+newmtl ce4bd68
+Kd 0.8941 0.7412 0.4078
+map_Kd #white
+newmtl cdab463
+Kd 0.8549 0.7059 0.3882
+map_Kd #white
+newmtl ce1ba67
+Kd 0.8824 0.7294 0.4039
+map_Kd #white
+newmtl cdeb865
+Kd 0.8706 0.7216 0.3961
+map_Kd #white
+newmtl cefc56d
+Kd 0.9373 0.7725 0.4275
+map_Kd #white
+newmtl ce4bc68
+Kd 0.8941 0.7373 0.4078
+map_Kd #white
+newmtl ce0b966
+Kd 0.8784 0.7255 0.4000
+map_Kd #white
+newmtl ce5be69
+Kd 0.8980 0.7451 0.4118
+map_Kd #white
+newmtl cddb765
+Kd 0.8667 0.7176 0.3961
+map_Kd #white
+newmtl cedc46c
+Kd 0.9294 0.7686 0.4235
+map_Kd #white
+newmtl cf2c86e
+Kd 0.9490 0.7843 0.4314
+map_Kd #white
+newmtl cf3c96f
+Kd 0.9529 0.7882 0.4353
+map_Kd #white
+newmtl cf6cc70
+Kd 0.9647 0.8000 0.4392
+map_Kd #white
+newmtl ce9c16a
+Kd 0.9137 0.7569 0.4157
+map_Kd #white
+newmtl cd9b463
+Kd 0.8510 0.7059 0.3882
+map_Kd #white
+newmtl cf0c76e
+Kd 0.9412 0.7804 0.4314
+map_Kd #white
+newmtl cdfb865
+Kd 0.8745 0.7216 0.3961
+map_Kd #white
+newmtl ceec56d
+Kd 0.9333 0.7725 0.4275
+map_Kd #white
+newmtl ce6be69
+Kd 0.9020 0.7451 0.4118
+map_Kd #white
+newmtl cecc36b
+Kd 0.9255 0.7647 0.4196
+map_Kd #white
+newmtl cd7b262
+Kd 0.8431 0.6980 0.3843
+map_Kd #white
+newmtl ce1ba66
+Kd 0.8824 0.7294 0.4000
+map_Kd #white
+newmtl cd8b363
+Kd 0.8471 0.7020 0.3882
+map_Kd #white
+newmtl cd8b362
+Kd 0.8471 0.7020 0.3843
+map_Kd #white
+newmtl cf5cb70
+Kd 0.9608 0.7961 0.4392
+map_Kd #white
+newmtl cf5ca6f
+Kd 0.9608 0.7922 0.4353
+map_Kd #white
+newmtl cf6cb70
+Kd 0.9647 0.7961 0.4392
+map_Kd #white
+newmtl ce8c06a
+Kd 0.9098 0.7529 0.4157
+map_Kd #white
+newmtl ce7bf69
+Kd 0.9059 0.7490 0.4118
+map_Kd #white
+newmtl ce0ba66
+Kd 0.8784 0.7294 0.4000
+map_Kd #white
+newmtl ce2bb67
+Kd 0.8863 0.7333 0.4039
+map_Kd #white
+newmtl cdbb564
+Kd 0.8588 0.7098 0.3922
+map_Kd #white
+newmtl cebc36b
+Kd 0.9216 0.7647 0.4196
+map_Kd #white
+newmtl cf1c86e
+Kd 0.9451 0.7843 0.4314
+map_Kd #white
+newmtl ceac26b
+Kd 0.9176 0.7608 0.4196
+map_Kd #white
+newmtl cdfb966
+Kd 0.8745 0.7255 0.4000
+map_Kd #white
+newmtl cf4ca6f
+Kd 0.9569 0.7922 0.4353
+map_Kd #white
+newmtl ce5bd68
+Kd 0.8980 0.7412 0.4078
+map_Kd #white
+newmtl cf1c76e
+Kd 0.9451 0.7804 0.4314
+map_Kd #white
+newmtl ceec56c
+Kd 0.9333 0.7725 0.4235
+map_Kd #white
+newmtl cf0c66d
+Kd 0.9412 0.7765 0.4275
+map_Kd #white
+newmtl cf7cd71
+Kd 0.9686 0.8039 0.4431
+map_Kd #white
+newmtl ce3bc67
+Kd 0.8902 0.7373 0.4039
+map_Kd #white
+newmtl ce5be68
+Kd 0.8980 0.7451 0.4078
+map_Kd #white
+newmtl cdfb866
+Kd 0.8745 0.7216 0.4000
+map_Kd #white
+newmtl cf0c76d
+Kd 0.9412 0.7804 0.4275
+map_Kd #white
+newmtl cf7cc71
+Kd 0.9686 0.8000 0.4431
+map_Kd #white
+newmtl cd9b363
+Kd 0.8510 0.7020 0.3882
+map_Kd #white
+newmtl cf7cc70
+Kd 0.9686 0.8000 0.4392
+map_Kd #white
+newmtl ceac16b
+Kd 0.9176 0.7569 0.4196
+map_Kd #white
+newmtl cecc36c
+Kd 0.9255 0.7647 0.4235
+map_Kd #white
+newmtl cd8b262
+Kd 0.8471 0.6980 0.3843
+map_Kd #white
+newmtl ce9c06a
+Kd 0.9137 0.7529 0.4157
+map_Kd #white
+newmtl cebc26b
+Kd 0.9216 0.7608 0.4196
+map_Kd #white
+newmtl ce6bf69
+Kd 0.9020 0.7490 0.4118
+map_Kd #white
+newmtl cdeb765
+Kd 0.8706 0.7176 0.3961
+map_Kd #white
+newmtl cddb665
+Kd 0.8667 0.7137 0.3961
+map_Kd #white
+newmtl cdbb664
+Kd 0.8588 0.7137 0.3922
+map_Kd #white
+newmtl ceec46c
+Kd 0.9333 0.7686 0.4235
+map_Kd #white
+newmtl ce3bb67
+Kd 0.8902 0.7333 0.4039
+map_Kd #white
+newmtl cf5ca70
+Kd 0.9608 0.7922 0.4392
+map_Kd #white
+newmtl cddb664
+Kd 0.8667 0.7137 0.3922
+map_Kd #white
+newmtl cf2c96e
+Kd 0.9490 0.7882 0.4314
+map_Kd #white
+newmtl c242944
+Kd 0.1412 0.1608 0.2667
+map_Kd #white
+newmtl c222740
+Kd 0.1333 0.1529 0.2510
+map_Kd #white
+newmtl c232741
+Kd 0.1373 0.1529 0.2549
+map_Kd #white
+newmtl c232842
+Kd 0.1373 0.1569 0.2588
+map_Kd #white
+newmtl c252a46
+Kd 0.1451 0.1647 0.2745
+map_Kd #white
+newmtl c252b46
+Kd 0.1451 0.1686 0.2745
+map_Kd #white
+newmtl c252a45
+Kd 0.1451 0.1647 0.2706
+map_Kd #white
+newmtl c262b47
+Kd 0.1490 0.1686 0.2784
+map_Kd #white
+newmtl c232841
+Kd 0.1373 0.1569 0.2549
+map_Kd #white
+newmtl c262c48
+Kd 0.1490 0.1725 0.2824
+map_Kd #white
+newmtl c262b46
+Kd 0.1490 0.1686 0.2745
+map_Kd #white
+newmtl c15192c
+Kd 0.0824 0.0980 0.1725
+map_Kd #white
+newmtl c171b30
+Kd 0.0902 0.1059 0.1882
+map_Kd #white
+newmtl c161b2f
+Kd 0.0863 0.1059 0.1843
+map_Kd #white
+newmtl c161a2f
+Kd 0.0863 0.1020 0.1843
+map_Kd #white
+newmtl c14182b
+Kd 0.0784 0.0941 0.1686
+map_Kd #white
+newmtl c15182c
+Kd 0.0824 0.0941 0.1725
+map_Kd #white
+newmtl c161a2e
+Kd 0.0863 0.1020 0.1804
+map_Kd #white
+newmtl c15192d
+Kd 0.0824 0.0980 0.1765
+map_Kd #white
+newmtl c161b30
+Kd 0.0863 0.1059 0.1882
+map_Kd #white
+newmtl c171b31
+Kd 0.0902 0.1059 0.1922
+map_Kd #white
+newmtl c14182a
+Kd 0.0784 0.0941 0.1647
+map_Kd #white
+newmtl c15182b
+Kd 0.0824 0.0941 0.1686
+map_Kd #white
+newmtl cdab563
+Kd 0.8549 0.7098 0.3882
+map_Kd #white
+newmtl cf4c96f
+Kd 0.9569 0.7882 0.4353
+map_Kd #white
+newmtl ce1edff
+Kd 0.8824 0.9294 1.0000
+map_Kd #white
+newmtl cdde8f9
+Kd 0.8667 0.9098 0.9765
+map_Kd #white
+newmtl ce0ebfc
+Kd 0.8784 0.9216 0.9882
+map_Kd #white
+newmtl ccbd6e6
+Kd 0.7961 0.8392 0.9020
+map_Kd #white
+newmtl cdee9fa
+Kd 0.8706 0.9137 0.9804
+map_Kd #white
+newmtl ccdd7e8
+Kd 0.8039 0.8431 0.9098
+map_Kd #white
+newmtl ce4efff
+Kd 0.8941 0.9373 1.0000
+map_Kd #white
+newmtl cd3ddee
+Kd 0.8275 0.8667 0.9333
+map_Kd #white
+newmtl ce6f2ff
+Kd 0.9020 0.9490 1.0000
+map_Kd #white
+newmtl ce2eeff
+Kd 0.8863 0.9333 1.0000
+map_Kd #white
+newmtl ccdd7e7
+Kd 0.8039 0.8431 0.9059
+map_Kd #white
+newmtl ce7f3ff
+Kd 0.9059 0.9529 1.0000
+map_Kd #white
+newmtl cced9e9
+Kd 0.8078 0.8510 0.9137
+map_Kd #white
+newmtl cd9e4f5
+Kd 0.8510 0.8941 0.9608
+map_Kd #white
+newmtl cd7e2f3
+Kd 0.8431 0.8863 0.9529
+map_Kd #white
+newmtl ccbd5e5
+Kd 0.7961 0.8353 0.8980
+map_Kd #white
+newmtl cdde9fa
+Kd 0.8667 0.9137 0.9804
+map_Kd #white
+newmtl c3a4164
+Kd 0.2275 0.2549 0.3922
+map_Kd #white
+newmtl c3f486e
+Kd 0.2471 0.2824 0.4314
+map_Kd #white
+newmtl c383f61
+Kd 0.2196 0.2471 0.3804
+map_Kd #white
+newmtl c3c4468
+Kd 0.2353 0.2667 0.4078
+map_Kd #white
+newmtl c3f476d
+Kd 0.2471 0.2784 0.4275
+map_Kd #white
+newmtl c3b4367
+Kd 0.2314 0.2627 0.4039
+map_Kd #white
+newmtl c3c4469
+Kd 0.2353 0.2667 0.4118
+map_Kd #white
+newmtl c40486e
+Kd 0.2510 0.2824 0.4314
+map_Kd #white
+newmtl c3e466b
+Kd 0.2431 0.2745 0.4196
+map_Kd #white
+newmtl c394062
+Kd 0.2235 0.2510 0.3843
+map_Kd #white
+newmtl c3b4366
+Kd 0.2314 0.2627 0.4000
+map_Kd #white
+newmtl c3d466b
+Kd 0.2392 0.2745 0.4196
+map_Kd #white
+newmtl c9e7934
+Kd 0.6196 0.4745 0.2039
+map_Kd #white
+newmtl ca68037
+Kd 0.6510 0.5020 0.2157
+map_Kd #white
+newmtl cb48a3b
+Kd 0.7059 0.5412 0.2314
+map_Kd #white
+newmtl c9d7934
+Kd 0.6157 0.4745 0.2039
+map_Kd #white
+newmtl cb2893b
+Kd 0.6980 0.5373 0.2314
+map_Kd #white
+newmtl cae8639
+Kd 0.6824 0.5255 0.2235
+map_Kd #white
+newmtl ca37d36
+Kd 0.6392 0.4902 0.2118
+map_Kd #white
+newmtl caf873a
+Kd 0.6863 0.5294 0.2275
+map_Kd #white
+newmtl ca88137
+Kd 0.6588 0.5059 0.2157
+map_Kd #white
+newmtl c9f7a34
+Kd 0.6235 0.4784 0.2039
+map_Kd #white
+newmtl caf863a
+Kd 0.6863 0.5255 0.2275
+map_Kd #white
+newmtl ca47e36
+Kd 0.6431 0.4941 0.2118
+map_Kd #white
+newmtl ca98238
+Kd 0.6627 0.5098 0.2196
+map_Kd #white
+newmtl cac8439
+Kd 0.6745 0.5176 0.2235
+map_Kd #white
+newmtl cb38a3b
+Kd 0.7020 0.5412 0.2314
+map_Kd #white
+newmtl ca78037
+Kd 0.6549 0.5020 0.2157
+map_Kd #white
+newmtl ca07b35
+Kd 0.6275 0.4824 0.2078
+map_Kd #white
+newmtl caa8338
+Kd 0.6667 0.5137 0.2196
+map_Kd #white
+newmtl c9e7a34
+Kd 0.6196 0.4784 0.2039
+map_Kd #white
+newmtl cae8539
+Kd 0.6824 0.5216 0.2235
+map_Kd #white
+newmtl ca17b35
+Kd 0.6314 0.4824 0.2078
+map_Kd #white
+newmtl c9f7b34
+Kd 0.6235 0.4824 0.2039
+map_Kd #white
+newmtl cb0883a
+Kd 0.6902 0.5333 0.2275
+map_Kd #white
+newmtl cb3893b
+Kd 0.7020 0.5373 0.2314
+map_Kd #white
+newmtl c70b6ff
+Kd 0.4392 0.7137 1.0000
+map_Kd #white
+newmtl c7dcbff
+Kd 0.4902 0.7961 1.0000
+map_Kd #white
+newmtl c65a4e8
+Kd 0.3961 0.6431 0.9098
+map_Kd #white
+newmtl c74bcff
+Kd 0.4549 0.7373 1.0000
+map_Kd #white
+newmtl c6badf6
+Kd 0.4196 0.6784 0.9647
+map_Kd #white
+newmtl c6cb0f9
+Kd 0.4235 0.6902 0.9765
+map_Kd #white
+newmtl c64a3e7
+Kd 0.3922 0.6392 0.9059
+map_Kd #white
+newmtl c63a0e3
+Kd 0.3882 0.6275 0.8902
+map_Kd #white
+newmtl c6eb3fd
+Kd 0.4314 0.7020 0.9922
+map_Kd #white
+newmtl c77c1ff
+Kd 0.4667 0.7569 1.0000
+map_Kd #white
+newmtl c75bfff
+Kd 0.4588 0.7490 1.0000
+map_Kd #white
+newmtl c68aaf1
+Kd 0.4078 0.6667 0.9451
+map_Kd #white

@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "sunken_library",
+  "biomes": "#atherium:has_structure/sunken_library",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

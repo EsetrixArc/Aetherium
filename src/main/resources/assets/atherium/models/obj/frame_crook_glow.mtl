@@ -1,0 +1,57 @@
+newmtl cffffff
+Kd 1.0000 1.0000 1.0000
+map_Kd #white
+newmtl cfbfbfb
+Kd 0.9843 0.9843 0.9843
+map_Kd #white
+newmtl cfdfdfd
+Kd 0.9922 0.9922 0.9922
+map_Kd #white
+newmtl cfafafa
+Kd 0.9804 0.9804 0.9804
+map_Kd #white
+newmtl cefefef
+Kd 0.9373 0.9373 0.9373
+map_Kd #white
+newmtl cfefefe
+Kd 0.9961 0.9961 0.9961
+map_Kd #white
+newmtl cf4f4f4
+Kd 0.9569 0.9569 0.9569
+map_Kd #white
+newmtl cf0f0f0
+Kd 0.9412 0.9412 0.9412
+map_Kd #white
+newmtl cf3f3f3
+Kd 0.9529 0.9529 0.9529
+map_Kd #white
+newmtl cf9f9f9
+Kd 0.9765 0.9765 0.9765
+map_Kd #white
+newmtl cf7f7f7
+Kd 0.9686 0.9686 0.9686
+map_Kd #white
+newmtl cf1f1f1
+Kd 0.9451 0.9451 0.9451
+map_Kd #white
+newmtl cf6f6f6
+Kd 0.9647 0.9647 0.9647
+map_Kd #white
+newmtl cededed
+Kd 0.9294 0.9294 0.9294
+map_Kd #white
+newmtl cf2f2f2
+Kd 0.9490 0.9490 0.9490
+map_Kd #white
+newmtl cf5f5f5
+Kd 0.9608 0.9608 0.9608
+map_Kd #white
+newmtl ce5e5e5
+Kd 0.8980 0.8980 0.8980
+map_Kd #white
+newmtl ce2e2e2
+Kd 0.8863 0.8863 0.8863
+map_Kd #white
+newmtl ce1e1e1
+Kd 0.8824 0.8824 0.8824
+map_Kd #white

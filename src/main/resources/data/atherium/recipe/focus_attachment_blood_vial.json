@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "atherium:focus_attachment",
+    "count": 1,
+    "components": {
+      "atherium:parts": {
+        "color": "arcane",
+        "shape": "shard",
+        "attachment": "blood_vial"
+      }
+    }
+  }
+}

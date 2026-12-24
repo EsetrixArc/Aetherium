@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "APA",
+    "PSP",
+    "AMA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "P": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "S": {
+      "item": "minecraft:diamond_sword"
+    },
+    "M": {
+      "item": "atherium:manuscript_page"
+    }
+  },
+  "result": {
+    "id": "atherium:ninefold_blade",
+    "count": 1
+  }
+}

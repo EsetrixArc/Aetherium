@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "result": {
+    "id": "atherium:focus_frame",
+    "count": 1,
+    "components": {
+      "atherium:parts": {
+        "color": "arcane",
+        "shape": "shard",
+        "frame": "black_fork"
+      }
+    }
+  }
+}

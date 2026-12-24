@@ -1,0 +1,113 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "atherium:block/chalk_dot"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true"
+          },
+          {
+            "north": "false",
+            "south": "true",
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "facing": "north|south"
+          }
+        ]
+      },
+      "apply": {
+        "model": "atherium:block/chalk_arm",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true"
+          },
+          {
+            "east": "false",
+            "west": "true",
+            "south": "false",
+            "north": "false"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "facing": "east|west"
+          }
+        ]
+      },
+      "apply": {
+        "model": "atherium:block/chalk_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true"
+          },
+          {
+            "south": "false",
+            "north": "true",
+            "west": "false",
+            "east": "false"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "facing": "south|north"
+          }
+        ]
+      },
+      "apply": {
+        "model": "atherium:block/chalk_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true"
+          },
+          {
+            "west": "false",
+            "east": "true",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false",
+            "facing": "west|east"
+          }
+        ]
+      },
+      "apply": {
+        "model": "atherium:block/chalk_arm",
+        "y": 270
+      }
+    }
+  ]
+}

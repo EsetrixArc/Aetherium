@@ -1,0 +1,7 @@
+{
+  "offerings": [
+    "minecraft:gold_ingot",
+    "minecraft:echo_shard"
+  ],
+  "result": "item:atherium:echo_ring"
+}

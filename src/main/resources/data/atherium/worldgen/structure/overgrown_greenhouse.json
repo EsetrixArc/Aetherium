@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "overgrown_greenhouse",
+  "biomes": "#atherium:has_structure/overgrown_greenhouse",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -1,0 +1,27 @@
+# File produced by Open Asset Import Library (https://www.assimp.org)
+# (assimp v6.0.0)
+
+newmtl rgb_e8dcc8
+Kd 0.909803927 0.862745106 0.784313738
+map_Kd #white
+Ke 0 0 0
+illum 1
+
+newmtl rgb_241a20
+Kd 0.141176477 0.101960786 0.125490203
+map_Kd #white
+Ke 0 0 0
+illum 1
+
+newmtl rgb_c41e34
+Kd 0.768627465 0.117647059 0.203921571
+map_Kd #white
+Ke 0 0 0
+illum 1
+
+newmtl rgb_8c1024
+Kd 0.549019635 0.0627451017 0.141176477
+map_Kd #white
+Ke 0 0 0
+illum 1
+

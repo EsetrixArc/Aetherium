@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "kings_seat",
+  "biomes": "#atherium:has_structure/kings_seat",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

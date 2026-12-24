@@ -1,0 +1,11 @@
+{
+  "type": "atherium:astral_sea",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:floating_islands",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "atherium:astral"
+    }
+  }
+}

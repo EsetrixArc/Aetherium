@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "atherium:models/obj/shaft_staff_glow.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "textures": {
+    "white": "atherium:item/white",
+    "particle": "atherium:item/white"
+  }
+}
