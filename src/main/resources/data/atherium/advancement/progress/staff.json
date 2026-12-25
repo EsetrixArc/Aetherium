@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_practice",
+  "display": {
+    "icon": {
+      "id": "atherium:arcane_staff"
+    },
+    "title": {
+      "translate": "milestone.atherium.staff"
+    },
+    "description": {
+      "translate": "milestone.atherium.staff.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

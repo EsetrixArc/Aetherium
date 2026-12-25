@@ -3,23 +3,14 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The layout of the Hollow King's seat (structure model E), measured from the middle of the graveyard:
- * x to the right, y up from the graveyard floor, z back towards the tree. Server logic, the client's
- * cutscenes and the structure builder all read it.
- */
 public record Arena(BlockPos centre, Direction back) {
-    /** The ward stands on the ring of blocks between these distances from the centre. */
     public static final double WARD_INNER = 10, WARD_OUTER = 11;
     public static final int WARD_HEIGHT = 12;
     public static final int TREE_Z = 29;
     public static final int THRONE_Y = 5, THRONE_Z = 34;
-
-    /** One of the court, and where they lie: x and z of the marker, the headstone behind it. */
-    public record Grave(String id, String name, String role, int x, int z) {}
-
     public static final Grave[] COURT = {
             new Grave("aldric", "Sir Aldric", "the Shield", -4, -8), new Grave("maud", "Maud Vey", "the Arrow", 4, -8),
             new Grave("tomas", "Old Tomas", "the Axe", -8, -4), new Grave("ysolde", "Lady Ysolde", "the Candle", 8, -4),
@@ -48,7 +39,6 @@ public record Arena(BlockPos centre, Direction back) {
         return Math.hypot(p.x, p.z);
     }
 
-    /** Where the player is told to turn back: the stairs and the threshold. */
     public boolean warns(Vec3 world) {
         Vec3 p = local(world);
         return Math.abs(p.x) <= 5 && p.z >= 12 && p.z <= 22 && p.y >= -1 && p.y <= 14 && !inTrunk(world);
@@ -59,10 +49,6 @@ public record Arena(BlockPos centre, Direction back) {
         return Math.hypot(p.x, p.z - TREE_Z) <= 8.2 && p.y >= 3 && p.y <= 15;
     }
 
-    /**
-     * The ward's shove. Whoever was inside is held in, whoever was outside is held out; something that
-     * teleports across (an ender pearl) arrives with its old position already on the far side.
-     */
     public void push(Entity entity) {
         Vec3 now = local(entity.position());
         if (now.y < -3 || now.y > 20) {
@@ -84,6 +70,9 @@ public record Arena(BlockPos centre, Direction back) {
             velocity = velocity.subtract(out.scale(velocity.dot(out)));
         }
         entity.setDeltaMovement(velocity.add(out.scale(inside ? -0.06 : 0.09)));
-        entity.hurtMarked = !(entity instanceof net.minecraft.world.entity.player.Player);
+        entity.hurtMarked = !(entity instanceof Player);
+    }
+
+    public record Grave(String id, String name, String role, int x, int z) {
     }
 }

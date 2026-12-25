@@ -1,6 +1,5 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.block;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -19,7 +18,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Holds one ritual offering. */
 public class PedestalBlock extends BaseEntityBlock {
     public static final MapCodec<PedestalBlock> CODEC = simpleCodec(PedestalBlock::new);
 
@@ -49,11 +47,11 @@ public class PedestalBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-            Player player, InteractionHand hand, BlockHitResult hit) {
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof PedestalEntity pedestal)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide && pedestal.channel() == null) {
             if (!pedestal.item().isEmpty()) {
                 ItemStack old = pedestal.item();
                 pedestal.setItem(ItemStack.EMPTY);

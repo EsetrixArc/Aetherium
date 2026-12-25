@@ -21,6 +21,16 @@
       ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "atherium:surveyors_folio",
+          "weight": 1
+        }
+      ]
+    },
+    {
       "rolls": {
         "min": 3,
         "max": 5

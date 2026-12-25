@@ -1,43 +1,21 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.client.sword;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Body;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ClientKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.*;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.sword.SwordStrike;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
 
-/** One move being played: the flight of each sword in it, its trails and its burst. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
 final class StrikeVisual implements Effect {
-    /** The owner's own swords, for flights that leave from them and come back. */
-    interface Home {
-        Xform slot(int i);
-
-        Xform wing(int i);
-
-        Body body();
-    }
-
-    interface Path {
-        /** The sword at this age, or null when there is nothing to draw. */
-        Xform at(float age, Home home);
-    }
-
-    /**
-     * @param slot  the hovering sword this one is, hidden there until {@code until}; -1 for a new one
-     * @param trail ages between which the point leaves a streak of light
-     */
-    private record Flight(int slot, float until, Path path, float trailFrom, float trailTo) {}
-
     final int owner;
     final SwordStrike kind;
     final float start;
@@ -47,7 +25,6 @@ final class StrikeVisual implements Effect {
     private final List<Flight> flights = new ArrayList<>();
     private int burst;
 
-    /** From a strike cue: origin is where it starts, then what it is aimed at and the level way there. */
     StrikeVisual(Cue cue, float start) {
         this.owner = cue.caster();
         this.kind = SwordStrike.values()[cue.value()];
@@ -59,19 +36,18 @@ final class StrikeVisual implements Effect {
         build(cue.origin());
     }
 
+    private static Vec3 live(int id, Vec3 otherwise, float partial) {
+        return ClientKit.tracked(id, otherwise, partial);
+    }
+
     @Override
     public boolean finished(float time) {
         return time - start > Math.max(kind.length, travel) + 14;
     }
 
-    /** Whether this strike has that hovering sword out. */
     boolean borrows(int slot, float time) {
         float age = time - start;
         return flights.stream().anyMatch(f -> f.slot == slot && age < f.until);
-    }
-
-    private static Vec3 live(int id, Vec3 otherwise, float partial) {
-        return ClientKit.tracked(id, otherwise, partial);
     }
 
     private void add(int slot, float until, Path path, float trailFrom, float trailTo) {
@@ -94,11 +70,10 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** "/": one great sword sweeps from low left to high right across the target. */
     private void slash(Vec3 f, Vec3 r, Vec3 u) {
         Vec3 motion = r.add(u).normalize();
         Vec3 pivot = point.subtract(f.scale(3.2)).subtract(u.scale(0.2));
-        java.util.function.Function<Float, Xform> arc = q -> {
+        Function<Float, Xform> arc = q -> {
             Vec3 tip = point.add(motion.scale(Mth.lerp(q, -3.1F, 3.1F))).add(f.scale(Mth.sin(q * Mth.PI) * 0.9 - 0.3));
             Vec3 along = tip.subtract(pivot);
             return Xform.tip(tip, along, motion.cross(along).scale(0.6).subtract(f.scale(0.6)), 3.6);
@@ -109,14 +84,13 @@ final class StrikeVisual implements Effect {
                 : age < 16 ? arc.apply(1.06F).mix(home.slot(5), Xform.ease((age - 10) / 6)) : null, 3, 9);
     }
 
-    /** Four swords take the corners of an X and dash through its middle. */
     private void cross(Vec3 f, Vec3 r, Vec3 u) {
         int[][] corners = {{-1, 1, 4}, {-1, -1, 1}, {1, 1, 5}, {1, -1, 8}};
         for (int[] corner : corners) {
             Vec3 off = r.scale(corner[0] * 2.9).add(u.scale(corner[1] * 2.2));
             Vec3 begin = point.add(off).subtract(f.scale(1.2)), end = point.subtract(off).add(f.scale(0.8));
             Vec3 along = end.subtract(begin).normalize();
-            java.util.function.Function<Vec3, Xform> at = tip -> Xform.tip(tip, along, f.scale(-1), 2.7);
+            Function<Vec3, Xform> at = tip -> Xform.tip(tip, along, f.scale(-1), 2.7);
             int slot = corner[2];
             add(slot, 18, (age, home) -> age < 4 ? home.slot(slot).mix(at.apply(begin), Xform.ease(age / 4))
                     : age < 5 ? at.apply(begin.subtract(along.scale(0.3 * (age - 4))))
@@ -126,18 +100,17 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** Two swords come down from overhead in parallel, straight as the strokes of an L. */
     private void fall(Vec3 from, Vec3 f, Vec3 r, Vec3 u) {
-        for (int side : new int[] {-1, 1}) {
+        for (int side : new int[]{-1, 1}) {
             int slot = side < 0 ? 4 : 5;
             Vec3 lane = r.scale(side * 1.1);
             Vec3 ground = new Vec3(point.x, point.y - 0.9, point.z).add(lane);
             Vec3 pivot = from.add(f.scale(0.8)).add(u.scale(2.4)).add(lane);
             double length = Mth.clamp(pivot.distanceTo(ground), 3.8, 15);
             Vec3 raised = u.subtract(f.scale(0.35)).normalize(), struck = ground.subtract(pivot).normalize();
-            java.util.function.Function<Float, Xform> chop = q -> {
-                var turn = new org.joml.Quaternionf().rotationTo(raised.toVector3f(), struck.toVector3f());
-                var along = new Vec3(new org.joml.Quaternionf().slerp(turn, q).transform(raised.toVector3f()));
+            Function<Float, Xform> chop = q -> {
+                var turn = new Quaternionf().rotationTo(raised.toVector3f(), struck.toVector3f());
+                var along = new Vec3(new Quaternionf().slerp(turn, q).transform(raised.toVector3f()));
                 return Xform.of(pivot.add(along.scale(length / 2 + 0.2)), along, f.scale(-0.7).add(u.scale(0.7)), length);
             };
             add(slot, 22, (age, home) -> age < 4 ? home.slot(slot).mix(chop.apply(0F), Xform.ease(age / 4))
@@ -147,12 +120,11 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** Two great swords close on the target from either side, flat, like shears. */
     private void scissor(Vec3 f, Vec3 r, Vec3 u) {
-        for (int side : new int[] {-1, 1}) {
+        for (int side : new int[]{-1, 1}) {
             int slot = side < 0 ? 2 : 7;
             Vec3 pivot = point.subtract(f.scale(4.2)).add(r.scale(side * 1.3));
-            java.util.function.Function<Float, Xform> blade = q -> {
+            Function<Float, Xform> blade = q -> {
                 double angle = Math.toRadians(Mth.lerp(q, side * 68F, -side * 22F));
                 Vec3 along = f.scale(Math.cos(angle)).add(r.scale(Math.sin(angle)));
                 return Xform.of(pivot.add(along.scale(3.4)), along, u, 6);
@@ -165,7 +137,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** All eight ring up before the caster and drive in one after another. */
     private void lance(Vec3 from, Vec3 f, Vec3 r, Vec3 u) {
         Random random = new Random(Double.hashCode(point.x + point.z * 31));
         for (int i = 0; i < 8; i++) {
@@ -195,12 +166,11 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** The eight spread into a ring and sweep once right round. */
     private void whirl(Vec3 u) {
         for (int i = 0; i < 8; i++) {
             double base = Math.PI / 4 * i;
             int slot = i + 1;
-            java.util.function.BiFunction<Float, Home, Xform> ring = (q, home) -> {
+            BiFunction<Float, Home, Xform> ring = (q, home) -> {
                 Body body = home.body();
                 double angle = base + q * Math.PI * 2;
                 Vec3 out = body.right().scale(Math.cos(angle)).add(body.ahead().scale(Math.sin(angle)));
@@ -213,7 +183,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** The wing swords peel away, each in a wide curve to its own mark, and come home. */
     private void release(Vec3 u, Vec3 r, Vec3 f) {
         int[] slots = {1, 2, 3, 5, 6, 7};
         for (int i = 0; i < slots.length; i++) {
@@ -238,7 +207,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** One of the array's swords: out and round from the rim, then down on its mark. */
     private void shot(Vec3 rim, Vec3 u) {
         add(-1, 0, (age, home) -> {
             ArrayVisual array = SwordClient.KIT.effects.get("array", owner);
@@ -254,7 +222,6 @@ final class StrikeVisual implements Effect {
         }, 0, travel + 0.5F);
     }
 
-    /** A planted sword of the domain rises, cuts through the target and goes back. */
     private void cut(Vec3 u) {
         DomainVisual domain = SwordClient.KIT.effects.get("domain", owner);
         if (domain == null) {
@@ -281,7 +248,6 @@ final class StrikeVisual implements Effect {
         }, 3, 6.5F);
     }
 
-    /** The domain's swords have gathered: one colossal blade, straight down. */
     private void execute(Vec3 f, Vec3 u) {
         DomainVisual domain = SwordClient.KIT.effects.get("domain", owner);
         if (domain != null) {
@@ -320,7 +286,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** A ribbon from the point of the blade to near its middle, along where it has just been. */
     private void trail(Canvas canvas, Home home, Flight flight, float age) {
         if (age < flight.trailFrom || age > flight.trailTo + 5) {
             return;
@@ -338,7 +303,6 @@ final class StrikeVisual implements Effect {
                 break;
             }
             float near = fade * (1 - (i - 1) / 16F), far = fade * (1 - i / 16F);
-            // A blue body out to the middle of the blade, and a thin bright line where the point went.
             canvas.veil(last.at(0.5F), last.at(0.02F), x.at(0.02F), x.at(0.5F), Canvas.colour(0x74C2FF, 0.55F * near),
                     Canvas.colour(0x3A7CF0, 0), Canvas.colour(0x3A7CF0, 0), Canvas.colour(0x74C2FF, 0.55F * far));
             canvas.quad(last.at(0.5F), last.at(0.4F), x.at(0.4F), x.at(0.5F), Canvas.colour(Canvas.PALE, 0.5F * near),
@@ -374,7 +338,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** The two lines the falling swords cut along the ground. */
     private void furrows(Canvas canvas, float age) {
         if (age < 8 || age > 22) {
             return;
@@ -382,7 +345,7 @@ final class StrikeVisual implements Effect {
         float grow = Xform.out((age - 8) / 4), fade = 1 - Xform.ramp(age, 12, 22);
         Vec3 side = new Vec3(-way.z, 0, way.x);
         Vec3 near = new Vec3(point.x, point.y - 0.82, point.z).subtract(way.scale(2.5));
-        for (int s : new int[] {-1, 1}) {
+        for (int s : new int[]{-1, 1}) {
             Vec3 a = near.add(side.scale(s * 1.1)), b = a.add(way.scale(5.5 * grow + 0.5));
             Vec3 w = side.scale(0.45);
             canvas.quad(a, a.add(w), b.add(w), b, Canvas.colour(Canvas.ICE, 0.1F * fade), Canvas.colour(Canvas.ICE, 0),
@@ -394,7 +357,6 @@ final class StrikeVisual implements Effect {
         }
     }
 
-    /** Sparks, once per blow. Called each client tick. */
     @Override
     public void tick(ClientLevel level, float time) {
         float age = time - start;
@@ -434,5 +396,20 @@ final class StrikeVisual implements Effect {
                 ScreenFx.shake(at, 3.5F);
             }
         }
+    }
+
+    interface Home {
+        Xform slot(int i);
+
+        Xform wing(int i);
+
+        Body body();
+    }
+
+    interface Path {
+        Xform at(float age, Home home);
+    }
+
+    private record Flight(int slot, float until, Path path, float trailFrom, float trailTo) {
     }
 }

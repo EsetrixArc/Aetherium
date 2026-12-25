@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/root",
+  "display": {
+    "icon": {
+      "id": "atherium:manuscript_page"
+    },
+    "title": {
+      "translate": "milestone.atherium.torn_page"
+    },
+    "description": {
+      "translate": "milestone.atherium.torn_page.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -3,13 +3,16 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Mesh;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
-/** The colours of the two realms and the shapes their moves share. */
 final class Fx {
     static final int GOLD = 0xFFD27A, PALE_GOLD = 0xFFF2C8, DEEP_GOLD = 0xC87A06, VIOLET = 0xB58CFF,
             PALE_VIOLET = 0xE6D8FF, DEEP_VIOLET = 0x4A1FB0, NIGHT = 0x14082E, WHITE = 0xFFFFFF;
+
+    private Fx() {
+    }
 
     static int colour(boolean gold) {
         return gold ? GOLD : VIOLET;
@@ -23,25 +26,14 @@ final class Fx {
         return gold ? DEEP_GOLD : DEEP_VIOLET;
     }
 
-    /** A mesh standing at {@code at}, turned by {@code yaw} radians, {@code scale} times its built size. */
     static Xform stand(Vec3 at, float yaw, float scale, float alpha) {
         return new Xform(at, new Quaternionf().rotationY(yaw), scale, alpha);
     }
 
-    /** The same, hung upside down. */
-    static Xform hang(Vec3 at, float yaw, float scale, float alpha) {
-        return new Xform(at, new Quaternionf().rotationY(yaw).rotateX((float) Math.PI), scale, alpha);
-    }
-
-    /** A tumbling piece. */
     static Xform tumble(Vec3 at, float spinX, float spinY, float spinZ, float scale, float alpha) {
         return new Xform(at, new Quaternionf().rotationXYZ(spinX, spinY, spinZ), scale, alpha);
     }
 
-    /**
-     * A column of light from one point to another: a white heart, the realm's colour round it and its deep
-     * shade laid under so that it reads against a bright sky.
-     */
     static void pillar(Canvas canvas, Vec3 from, Vec3 to, float width, boolean gold, float alpha) {
         if (alpha <= 0.01F) {
             return;
@@ -51,7 +43,6 @@ final class Fx {
         canvas.beam(from, to, width * 0.65F, Canvas.colour(WHITE, alpha));
     }
 
-    /** A flat strip between two points, turned to the camera, soft at its edges. */
     static void ribbon(Canvas canvas, Vec3 from, Vec3 to, float width, int rgb, float alpha, boolean veil) {
         Vec3 side = to.subtract(from).cross(canvas.eye().subtract(from));
         if (side.lengthSqr() < 1e-6) {
@@ -59,7 +50,7 @@ final class Fx {
         }
         side = side.normalize().scale(width / 2);
         int solid = Canvas.colour(rgb, alpha), clear = Canvas.colour(rgb, 0);
-        for (Vec3 edge : new Vec3[] {side, side.scale(-1)}) {
+        for (Vec3 edge : new Vec3[]{side, side.scale(-1)}) {
             if (veil) {
                 canvas.veil(from, from.add(edge), to.add(edge), to, solid, clear, clear, solid);
             } else {
@@ -68,7 +59,6 @@ final class Fx {
         }
     }
 
-    /** Little lights flying out from a point and falling: {@code age} ticks since they burst. */
     static void sparks(Canvas canvas, Vec3 at, int seed, int count, float age, float life, float speed, int rgb) {
         if (age < 0 || age >= life) {
             return;
@@ -85,9 +75,8 @@ final class Fx {
         }
     }
 
-    /** A burst of shards of tower thrown outward, tumbling. */
     static void rubble(Canvas canvas, Mesh mesh, Vec3 at, int seed, int count, float age, float life, float speed,
-            float size) {
+                       float size) {
         if (age < 0 || age >= life) {
             return;
         }
@@ -99,13 +88,10 @@ final class Fx {
                     Math.sin(turn) * reach * age);
             float spin = age * (0.12F + (i % 5) * 0.05F);
             float big = size * (0.6F + (i % 4) * 0.25F);
-            // A piece about to fill the lens fades out of the way.
-            float clear = (float) net.minecraft.util.Mth.clamp((canvas.eye().distanceTo(p) - big * 1.5) / (big * 2), 0,
+            float clear = (float) Mth.clamp((canvas.eye().distanceTo(p) - big * 1.5) / (big * 2), 0,
                     1);
             canvas.solid(mesh, tumble(p, spin + i, spin * 0.7F, i * 1.7F, big, left * clear),
                     Canvas.colour(WHITE, 1) & 0xFFFFFF, 0.55F);
         }
     }
-
-    private Fx() {}
 }

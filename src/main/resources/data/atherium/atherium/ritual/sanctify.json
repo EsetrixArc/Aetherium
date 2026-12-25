@@ -3,5 +3,8 @@
     "minecraft:glowstone_dust",
     "minecraft:quartz"
   ],
-  "result": "sanctify"
+  "tier": "lesser",
+  "result": "sanctify",
+  "needs": [],
+  "stage": "study"
 }

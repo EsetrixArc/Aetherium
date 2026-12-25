@@ -3,28 +3,25 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellNet;
-import java.util.ArrayList;
-import java.util.List;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Stasis;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** Every client kit, and all the client events they share. */
+import java.util.ArrayList;
+import java.util.List;
+
 public final class ClientKits implements SpellNet.Receiver {
     private static final List<ClientKit> KITS = new ArrayList<>();
     private static ClientLevel seen;
 
-    /** Once, while the client mod is being built. */
     public static void init(IEventBus modBus) {
         SpellNet.receiver = new ClientKits();
         modBus.addListener(SpellKeys::register);
@@ -37,6 +34,8 @@ public final class ClientKits implements SpellNet.Receiver {
         NeoForge.EVENT_BUS.addListener(Cutscene::hideHud);
         NeoForge.EVENT_BUS.addListener(Cutscene::lockMouse);
         NeoForge.EVENT_BUS.addListener(Cutscene::ignoreClicks);
+        NeoForge.EVENT_BUS.addListener(Cutscene::lens);
+        NeoForge.EVENT_BUS.addListener(Cutscene::tilt);
         NeoForge.EVENT_BUS.addListener(ScreenFx::angles);
         NeoForge.EVENT_BUS.addListener(ScreenFx::fogColour);
     }
@@ -53,24 +52,8 @@ public final class ClientKits implements SpellNet.Receiver {
         KITS.forEach(kit -> kit.refused(player));
     }
 
-    private static ClientKit of(net.minecraft.resources.ResourceLocation id) {
+    private static ClientKit of(ResourceLocation id) {
         return KITS.stream().filter(kit -> kit.kit.id().equals(id)).findFirst().orElse(null);
-    }
-
-    @Override
-    public void cue(Cue cue) {
-        ClientKit kit = of(cue.kit());
-        if (kit != null) {
-            kit.cue(cue);
-        }
-    }
-
-    @Override
-    public void status(SpellNet.Status status) {
-        ClientKit kit = of(status.kit());
-        if (kit != null) {
-            kit.statusArrived(status);
-        }
     }
 
     private static void tick(ClientTickEvent.Post event) {
@@ -159,5 +142,22 @@ public final class ClientKits implements SpellNet.Receiver {
         Cutscene.clear();
         ScreenFx.clear();
         ClientFlight.stayDown();
+        Stasis.clear(true);
+    }
+
+    @Override
+    public void cue(Cue cue) {
+        ClientKit kit = of(cue.kit());
+        if (kit != null) {
+            kit.cue(cue);
+        }
+    }
+
+    @Override
+    public void status(SpellNet.Status status) {
+        ClientKit kit = of(status.kit());
+        if (kit != null) {
+            kit.statusArrived(status);
+        }
     }
 }

@@ -1,7 +1,5 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.item;
 
-import java.util.List;
-import java.util.function.BiFunction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,10 +11,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-/**
- * A simple item. With a use action it does something server-side; without one it is either passive
- * (handled by events) or a stub. The tooltip says which.
- */
+import java.util.List;
+import java.util.function.BiFunction;
+
 public class UtilityItem extends Item {
     private final BiFunction<ServerPlayer, ItemStack, Boolean> action;
 

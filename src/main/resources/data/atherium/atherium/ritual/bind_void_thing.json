@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:ender_pearl",
+    "minecraft:gold_ingot"
+  ],
+  "tier": "lesser",
+  "result": "familiar:void_thing",
+  "needs": [],
+  "stage": "practice"
+}

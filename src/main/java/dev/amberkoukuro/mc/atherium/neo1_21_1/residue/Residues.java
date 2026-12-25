@@ -1,7 +1,8 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.residue;
 
-import java.util.ArrayList;
-import java.util.List;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Creature;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.Servants;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -16,11 +17,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.Tags;
 
-/** Applies Residues, their one-off effects and their reactions. */
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public final class Residues {
     static final String CURRENT_DAMAGE = "atherium:currentDamage";
     private static final String REACTED_AT = "atherium:reactedAt";
     private static final String ENTROPY_UNTIL = "atherium:entropyBlockedUntil";
+
+    private Residues() {
+    }
 
     public static int stacks(LivingEntity target, Residue residue) {
         MobEffectInstance instance = target.getEffect(residue.effect());
@@ -30,9 +37,9 @@ public final class Residues {
         return instance == null ? 0 : instance.getAmplifier() + 1;
     }
 
-    /** @param damage the damage of the hit that carried the Residue */
     public static void apply(LivingEntity target, Residue residue, ServerPlayer attacker, float damage) {
-        if (!target.isAlive() || target == attacker || (target instanceof Player p && !attacker.canHarmPlayer(p))) {
+        if (!target.isAlive() || target == attacker || (target instanceof Player p && !attacker.canHarmPlayer(p))
+                || Servants.serves(target, attacker.getUUID())) {
             return;
         }
         long now = target.level().getGameTime();
@@ -40,7 +47,7 @@ public final class Residues {
             Reaction reaction = other == residue ? null : Reaction.of(residue, other);
             if (reaction != null && stacks(target, other) > 0
                     && (!target.getPersistentData().contains(REACTED_AT)
-                            || now - target.getPersistentData().getLong(REACTED_AT) >= 60)) {
+                    || now - target.getPersistentData().getLong(REACTED_AT) >= 60)) {
                 target.getPersistentData().putLong(REACTED_AT, now);
                 react(target, reaction, stacks(target, other) + 1, attacker);
                 remove(target, other);
@@ -68,7 +75,6 @@ public final class Residues {
         }
     }
 
-    /** Lasts 5 seconds; once it has worn off the target is immune for 10. */
     private static void applyEntropy(LivingEntity target) {
         long now = target.level().getGameTime();
         int current = stacks(target, Residue.ENTROPY);
@@ -85,16 +91,15 @@ public final class Residues {
         target.setHealth(Math.min(target.getHealth(), target.getMaxHealth()));
     }
 
-    /** Jumps to up to five nearby enemies, stunning them and dealing 10% of the hit per second. */
     private static void chain(LivingEntity first, ServerPlayer attacker, float damage) {
         List<LivingEntity> targets = new ArrayList<>();
         targets.add(first);
         first.level().getEntitiesOfClass(LivingEntity.class, first.getBoundingBox().inflate(8),
                         e -> e != first && e != attacker && e.isAlive()
-                                && (e instanceof Enemy || (e instanceof Player p && attacker.canHarmPlayer(p)
-                                        && p.getLastHurtByMob() == attacker)))
+                                && !Servants.serves(e, attacker.getUUID()) && (e instanceof Enemy || (e instanceof Player p && attacker.canHarmPlayer(p)
+                                && p.getLastHurtByMob() == attacker)))
                 .stream()
-                .sorted(java.util.Comparator.comparingDouble(first::distanceToSqr))
+                .sorted(Comparator.comparingDouble(first::distanceToSqr))
                 .limit(4)
                 .forEach(targets::add);
         for (LivingEntity target : targets) {
@@ -104,7 +109,6 @@ public final class Residues {
         }
     }
 
-    /** Strips buffs and swaps each one for a random debuff. */
     private static void dereference(LivingEntity target) {
         var buffs = target.getActiveEffects().stream()
                 .map(MobEffectInstance::getEffect)
@@ -136,9 +140,13 @@ public final class Residues {
             case STILLNESS -> target.getPersistentData().putLong("atherium:noHealUntil",
                     level.getGameTime() + (long) (120 * half));
             case SUSPEND -> {
-                if (target instanceof Mob mob) {
+                boolean great = target instanceof Creature creature
+                        && creature.creature().showsBossBar();
+                if (target instanceof Mob mob && !great && !mob.isNoAi()) {
                     mob.setNoAi(true);
                     mob.getPersistentData().putLong("atherium:suspendedUntil", level.getGameTime() + (long) (100 * half));
+                } else {
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) (100 * half), 1));
                 }
             }
             case SHORT -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) (80 * half), 3));
@@ -157,18 +165,14 @@ public final class Residues {
                     }
                 });
             }
-            // TODO Cinder rot (permanent max health loss), Superconduct (frozen-only chain) and
-            // Null (remove a mob ability) need their own mechanics; for now they only deal damage.
             case CINDER_ROT, SUPERCONDUCT, NULL -> target.hurt(burst, 2 * stacks * half);
         }
     }
 
-    private static void particles(LivingEntity target, net.minecraft.core.particles.ParticleOptions type) {
+    private static void particles(LivingEntity target, ParticleOptions type) {
         if (target.level() instanceof ServerLevel level) {
             level.sendParticles(type, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
                     type == ParticleTypes.FLASH ? 1 : 12, 0.3, 0.3, 0.3, 0.05);
         }
     }
-
-    private Residues() {}
 }

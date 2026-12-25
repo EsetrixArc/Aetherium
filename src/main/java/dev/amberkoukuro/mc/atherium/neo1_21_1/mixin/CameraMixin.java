@@ -13,10 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Places the cutscene camera every frame. The player stays the camera entity, so their movement is
- * still sent to the server while they are walked along.
- */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
     @Shadow
@@ -30,7 +26,7 @@ public abstract class CameraMixin {
 
     @Inject(method = "setup", at = @At("TAIL"))
     private void atherium$cutscene(BlockGetter level, Entity entity, boolean thirdPerson, boolean mirrored,
-            float partialTick, CallbackInfo info) {
+                                   float partialTick, CallbackInfo info) {
         CameraView view = KingScene.view(partialTick);
         if (view == null) {
             view = Cutscene.view(partialTick);
@@ -38,7 +34,6 @@ public abstract class CameraMixin {
         if (view != null) {
             setRotation(view.yaw(), view.pitch());
             setPosition(view.position());
-            // A path that ends back in the player's eyes would otherwise show the inside of their head.
             if (view.position().distanceToSqr(entity.getEyePosition(partialTick)) < 1.2 * 1.2) {
                 detached = false;
             }

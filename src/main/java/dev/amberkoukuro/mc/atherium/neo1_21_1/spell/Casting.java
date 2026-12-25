@@ -3,21 +3,43 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.spell;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.aether.Entropy;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.aether.RegionData;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.CrystalColor;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.CrystalShape;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusAttachment;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusFrame;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusParts;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.*;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.item.FocusItem;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.Magic;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.MagicData;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.School;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.mana.Mana;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Milestone;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Progress;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 
-/** The one path every cast takes: knowledge, cost, overcasting, effect, then the consequences. */
 public final class Casting {
+    public static final String STEP_KEY = "atherium:stepReady";
     private static final String OVERCAST_KEY = "atherium:overcastHeld";
+    private static final String READY_KEY = "atherium:castReady";
+
+    private Casting() {
+    }
+
+    public static boolean waiting(ServerPlayer player) {
+        return player.level().getGameTime() < player.getPersistentData().getLong(READY_KEY);
+    }
+
+    public static void startWait(ServerPlayer player, int ticks) {
+        long now = player.level().getGameTime();
+        player.getPersistentData().putLong(READY_KEY, now + ticks);
+        int step = (int) (player.getPersistentData().getLong(STEP_KEY) - now);
+        for (var entry : ModItems.ITEMS.getEntries()) {
+            Item item = entry.get();
+            if (item instanceof FocusItem || item == ModItems.stack("spell_gauntlet").getItem()
+                    || item == ModItems.stack("grimoire").getItem()) {
+                boolean folding = item == ModItems.stack("folding_staff").getItem();
+                player.getCooldowns().addCooldown(item, folding ? Math.max(ticks, step) : ticks);
+            }
+        }
+    }
 
     public static void setOvercasting(ServerPlayer player, boolean held) {
         player.getPersistentData().putBoolean(OVERCAST_KEY, held);
@@ -27,7 +49,6 @@ public final class Casting {
         return player.getPersistentData().getBoolean(OVERCAST_KEY);
     }
 
-    /** Cost after biome-independent modifiers: crystal, frame, attunement and Land Imprint. */
     public static float cost(ServerPlayer player, Spell spell, FocusParts focus) {
         float cost = spell.cost();
         if (focus.color() == CrystalColor.ARCANE) {
@@ -51,12 +72,15 @@ public final class Casting {
         return cost;
     }
 
+    public static boolean foldStep(ServerPlayer player, int reach) {
+        return GrantedEffects.foldStep(player, reach);
+    }
+
     public static CastResult cast(ServerPlayer player, Spell spell, FocusParts focus) {
         MagicData data = Magic.get(player);
         if (!data.known.contains(spell.id()) || !spell.implemented()) {
             return CastResult.UNAVAILABLE;
         }
-        // Dropping the shield is always free.
         if (spell == Spell.MANA_SHIELD && Mana.get(player).shield()) {
             Mana.setShield(player, false);
             return CastResult.SUCCESS;
@@ -84,10 +108,10 @@ public final class Casting {
             Mana.tryConsume(player, cost);
         }
         aftermath(player, spell, focus, power);
+        Progress.complete(player, Milestone.FIRST_CAST);
         return CastResult.SUCCESS;
     }
 
-    /** Pulls raw Aether through the body. Each overcast in a short window costs more Entropy. */
     private static void overcast(ServerPlayer player, Spell spell, float shortfall, FocusParts focus) {
         MagicData data = Magic.get(player);
         int now = (int) (player.level().getGameTime() / 20);
@@ -104,7 +128,7 @@ public final class Casting {
     private static void aftermath(ServerPlayer player, Spell spell, FocusParts focus, float power) {
         var level = player.serverLevel();
         MagicData data = Magic.get(player);
-        data.increment("mastery." + spell.id()); // TODO spell mastery: pick upgrades at milestones.
+        data.increment("mastery." + spell.id());
         RegionData.of(level).addImprint(level, player.blockPosition(), spell.school, 1);
         if (spell.school == School.OCCULT) {
             data.forbidden++;
@@ -112,7 +136,6 @@ public final class Casting {
         if (focus.color() == CrystalColor.VOID) {
             addEntropy(player, 1, spell.school, focus);
         }
-        // Echo ring repeats every 5th spell, the star crystal every 4th.
         boolean echo = data.increment("casts") % 5 == 0
                 && ModItems.has(player, "echo_ring");
         boolean star = focus.shape() == CrystalShape.STAR && data.count("casts") % 4 == 0;
@@ -143,6 +166,4 @@ public final class Casting {
             case THAUMATURGY -> School.VERDANCY;
         };
     }
-
-    private Casting() {}
 }

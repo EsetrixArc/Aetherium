@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:bone_block",
+    "minecraft:bone_block",
+    "minecraft:lantern"
+  ],
+  "tier": "greater",
+  "result": "summon:bone_caravan",
+  "needs": [
+    "night"
+  ],
+  "stage": "practice"
+}

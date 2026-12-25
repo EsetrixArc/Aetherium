@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_study",
+  "display": {
+    "icon": {
+      "id": "atherium:deciphering_desk"
+    },
+    "title": {
+      "translate": "milestone.atherium.decipher"
+    },
+    "description": {
+      "translate": "milestone.atherium.decipher.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

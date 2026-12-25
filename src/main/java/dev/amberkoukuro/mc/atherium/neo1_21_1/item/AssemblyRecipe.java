@@ -14,13 +14,10 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
-/** Focus + part = focus with that part; the part it replaces is handed back. */
 public class AssemblyRecipe extends CustomRecipe {
     public AssemblyRecipe(CraftingBookCategory category) {
         super(category);
     }
-
-    private record Match(ItemStack focus, int partSlot, PartItem part, FocusParts incoming) {}
 
     private static Match find(CraftingInput input) {
         ItemStack focus = null;
@@ -98,5 +95,8 @@ public class AssemblyRecipe extends CustomRecipe {
     @Override
     public RecipeSerializer<?> getSerializer() {
         return ModItems.ASSEMBLY.get();
+    }
+
+    private record Match(ItemStack focus, int partSlot, PartItem part, FocusParts incoming) {
     }
 }

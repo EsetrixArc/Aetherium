@@ -6,7 +6,6 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.sword.Swords;
-import java.util.List;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -15,7 +14,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** Heavenfall: the eight rise, the sky darkens, and six great swords come down through the cloud. */
+import java.util.List;
+
 final class HeavenfallVisual implements Effect {
     private static final float LENGTH = 18, CLOUD = 29;
     private static final Vec3 UP = new Vec3(0, 1, 0);
@@ -27,7 +27,6 @@ final class HeavenfallVisual implements Effect {
     private final Xform[] from;
     private int hits;
 
-    /** From the scene cue: origin is the caster's feet, the points are where the great swords land. */
     HeavenfallVisual(Cue cue, float start, Xform[] from) {
         this.caster = cue.caster();
         this.anchor = cue.origin();
@@ -60,7 +59,6 @@ final class HeavenfallVisual implements Effect {
         }
     }
 
-    /** The caster's own swords spiral up and hold a ring above them until it is over. */
     private void eight(Canvas canvas, StrikeVisual.Home home, float age) {
         for (int i = 0; i < 8; i++) {
             float k = Xform.ramp(age - i * 1.3F, 3, 36);
@@ -83,7 +81,6 @@ final class HeavenfallVisual implements Effect {
         }
     }
 
-    /** The golden seal under the caster. */
     private void sigil(Canvas canvas, float age) {
         float alpha = Xform.ramp(age, 12, 24) * (1 - Xform.ramp(age, 158, 174));
         if (alpha <= 0.01F) {
@@ -112,7 +109,6 @@ final class HeavenfallVisual implements Effect {
             canvas.flat(Canvas.CLOUD, cloud.add(0, i * 0.03, 0), 9.5F, turn, Canvas.colour(0xC6D4FF, 0.9F * sky), false);
             canvas.sprite(cloud.add(0, -0.6, 0), 7, Canvas.colour(Canvas.ICE, 0.45F * sky));
         }
-        // A shaft of light picks out the ground before the blade comes.
         float omen = Xform.ramp(age, 50 + i * 3, 70 + i * 3) * (1 - Xform.ramp(age, hit - 6, hit));
         if (omen > 0.01F) {
             canvas.beam(point, cloud, 2.6F, Canvas.colour(Canvas.ICE, 0.22F * omen));
@@ -180,7 +176,6 @@ final class HeavenfallVisual implements Effect {
             ScreenFx.shake(at, 4);
             hits++;
         }
-        // The great swords break up into light.
         if (age > 164 && age < Swords.FALL_LENGTH) {
             for (Vec3 at : points) {
                 for (int i = 0; i < 4; i++) {

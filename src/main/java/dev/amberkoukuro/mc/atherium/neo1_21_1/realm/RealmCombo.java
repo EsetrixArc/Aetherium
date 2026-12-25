@@ -1,14 +1,11 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.realm;
 
-/** Which move a tap or a hold becomes, given what came before it. */
 public final class RealmCombo {
-    public enum Press { TAP, HOLD }
-
     public static final int START = 0, LANCED = 1, RISEN = 2, SLASHED = 3;
-    /** Ticks after a move's lockout in which the chain can still go on. */
     public static final int WINDOW = 24;
 
-    public record Step(RealmMove move, int next) {}
+    private RealmCombo() {
+    }
 
     public static Step next(int state, Press press) {
         boolean tap = press == Press.TAP;
@@ -20,5 +17,8 @@ public final class RealmCombo {
         };
     }
 
-    private RealmCombo() {}
+    public enum Press {TAP, HOLD}
+
+    public record Step(RealmMove move, int next) {
+    }
 }

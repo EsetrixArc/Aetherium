@@ -1,10 +1,10 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.aether;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.School;
-import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
-/** Lasting marks from surviving Collapse: one boon and one flaw each. */
+import java.util.Locale;
+
 public enum Scar {
     EMBER_VEINS, RIME_SKIN, STATIC_PULSE, BARK_HAND, GRAVE_SIGHT, HOLLOW_EYE;
 

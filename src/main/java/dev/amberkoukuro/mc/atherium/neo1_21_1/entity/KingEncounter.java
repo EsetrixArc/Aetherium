@@ -2,9 +2,6 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.entity;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,28 +14,31 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The set piece around the Hollow King's seat: he waits on his throne, rises when someone walks into
- * the tree, leads them down to the graves, raises the ward and fights. If the last challenger falls
- * he finishes them himself.
- */
-public final class KingEncounter {
-    /** NONE is a King from a spawn egg, who behaves like any other creature. */
-    public enum Stage { NONE, DORMANT, RISING, WALKING, FIGHT, EXECUTION }
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
 
+public final class KingEncounter {
     public static final int RISE_TICKS = 80;
     public static final int STRIKE_TICK = 55, KILL_TICK = 80;
-    /** Set on a player whose death is being played out, so that quitting does not save them. */
     public static final String DOOMED = "atherium:doomed";
-
     private static final double WALK_SPEED = 0.11;
-    /** The height of his route at this distance back from the middle of the graves. */
+    private static final double[][] PATH = {
+            {Arena.THRONE_Z, 5.5}, {32, 5}, {31.4, 4}, {18.5, 4}, {14.5, 0}, {0, 0}};
+    private final Set<UUID> fighters = new HashSet<>();
+    private UUID focus;
+    private int time;
+    private double walked;
+    private int calm;
+    private Vec3 executionFrom;
+    private boolean restoring;
+
     public static double pathHeight(double z) {
         for (int i = 1; i < PATH.length; i++) {
             if (z >= PATH[i][0]) {
@@ -49,29 +49,59 @@ public final class KingEncounter {
         return 0;
     }
 
-    /** The way from the throne to the graves as (z, y), straight down the middle. */
-    private static final double[][] PATH = {
-            {Arena.THRONE_Z, 5.5}, {32, 5}, {31.4, 4}, {18.5, 4}, {14.5, 0}, {0, 0}};
+    private static float yaw(Direction direction) {
+        return direction.toYRot();
+    }
 
-    private final Set<UUID> fighters = new HashSet<>();
-    private UUID focus;
-    private int time;
-    private double walked;
-    private int calm;
-    private Vec3 executionFrom;
-    private boolean restoring;
+    private static void place(Creature king, Vec3 at, float yaw) {
+        king.getNavigation().stop();
+        king.setDeltaMovement(Vec3.ZERO);
+        king.setPos(at.x, at.y, at.z);
+        king.setYRot(yaw);
+        king.setXRot(0);
+        king.yBodyRot = yaw;
+        king.yHeadRot = yaw;
+    }
 
-    /** Seats the King on the throne of a freshly built arena. */
+    private static void face(ServerPlayer player, Vec3 at, float yaw) {
+        player.connection.teleport(at.x, at.y, at.z, yaw, -10);
+    }
+
+    public static void raiseWard(ServerLevel level, Arena arena) {
+        forRing(arena, pos -> {
+            if (level.getBlockState(pos).isAir()) {
+                level.setBlock(pos, ModBlocks.WARD.get().defaultBlockState(), 2);
+            }
+        });
+    }
+
+    public static void lowerWard(ServerLevel level, Arena arena) {
+        forRing(arena, pos -> {
+            if (level.getBlockState(pos).is(ModBlocks.WARD.get())) {
+                level.removeBlock(pos, false);
+            }
+        });
+    }
+
+    private static void forRing(Arena arena, Consumer<BlockPos> action) {
+        for (int x = -12; x <= 12; x++) {
+            for (int z = -12; z <= 12; z++) {
+                double r = Math.hypot(x, z);
+                if (r > Arena.WARD_INNER && r <= Arena.WARD_OUTER) {
+                    for (int y = 0; y < Arena.WARD_HEIGHT; y++) {
+                        action.accept(arena.centre().offset(x, y, z));
+                    }
+                }
+            }
+        }
+    }
+
     public void begin(Creature king, Arena arena) {
         king.setArena(arena);
         king.setPersistenceRequired();
         reset(king, (ServerLevel) king.level());
     }
 
-    /**
-     * As {@link #begin} for a King being written into a chunk that is still generating: nothing in the
-     * world is touched until he first ticks.
-     */
     public void seat(Creature king, Arena arena) {
         king.setArena(arena);
         king.setPersistenceRequired();
@@ -86,7 +116,6 @@ public final class KingEncounter {
         return fighters.contains(player.getUUID()) || player.getUUID().equals(focus);
     }
 
-    /** A challenger left by ender pearl, which is the one way out. */
     public void fled(ServerPlayer player) {
         fighters.remove(player.getUUID());
     }
@@ -125,7 +154,6 @@ public final class KingEncounter {
                 focus = player.getUUID();
                 player.stopRiding();
                 king.setFocus(player.getId());
-                // Feet on the floor before the camera takes over.
                 Vec3 at = arena.local(player.position());
                 face(player, arena.at(at.x, at.z >= 32.5 ? 5 : 4, at.z), arena.back().toYRot());
                 enter(king, Stage.RISING);
@@ -160,7 +188,6 @@ public final class KingEncounter {
                 double t = left / length;
                 place(king, arena.at(0, PATH[i - 1][1] + (PATH[i][1] - PATH[i - 1][1]) * t, PATH[i - 1][0] - length * t),
                         yaw(arena.back().getOpposite()));
-                // One per footfall.
                 if (time % 20 == 0) {
                     Moves.sound(king, SoundEvents.ARMOR_EQUIP_NETHERITE.value(), 0.5F);
                     Moves.sound(king, SoundEvents.IRON_GOLEM_STEP, 0.6F);
@@ -170,7 +197,6 @@ public final class KingEncounter {
             }
             left -= length;
         }
-        // Arrived. Turn to face the challenger and give them a moment to catch up.
         place(king, arena.at(0, 0, 0), yaw(arena.back()));
         calm++;
         boolean here = arena.radius(player.position()) <= 7 && arena.local(player.position()).z > 1.5;
@@ -204,7 +230,6 @@ public final class KingEncounter {
             if (!(level.getPlayerByUUID(id) instanceof ServerPlayer player) || !player.isAlive()) {
                 continue;
             }
-            // Blink, chorus fruit and the like do not get you out.
             if (arena.radius(player.position()) > Arena.WARD_INNER + 1.1) {
                 face(player, arena.at(0, 0, 2), player.getYRot());
             }
@@ -226,7 +251,6 @@ public final class KingEncounter {
         }
     }
 
-    /** Holds everyone on their side of the ward. Players push themselves, on their own client. */
     private void ward(Creature king, ServerLevel level, Arena arena) {
         AABB around = new AABB(arena.centre()).inflate(15, 20, 15);
         for (Entity entity : level.getEntities(king, around)) {
@@ -234,7 +258,6 @@ public final class KingEncounter {
                 continue;
             }
             if (entity instanceof Projectile projectile) {
-                // No help from outside.
                 Entity owner = projectile.getOwner();
                 if (owner != null && arena.radius(owner.position()) > Arena.WARD_INNER + 0.7
                         && arena.radius(projectile.position()) < Arena.WARD_INNER + 2) {
@@ -252,7 +275,6 @@ public final class KingEncounter {
         }
     }
 
-    /** The last challenger's death is taken over and played out. Returns false to let it happen as usual. */
     boolean execute(Creature king, ServerPlayer player) {
         if (king.stage() != Stage.FIGHT || !fighters.contains(player.getUUID())) {
             return false;
@@ -270,7 +292,7 @@ public final class KingEncounter {
         player.setDeltaMovement(Vec3.ZERO);
         BlockPos feet = player.blockPosition();
         for (int down = 0; down < 6 && level.getBlockState(feet.below()).getCollisionShape(level, feet.below()).isEmpty();
-                down++) {
+             down++) {
             feet = feet.below();
         }
         face(player, new Vec3(player.getX(), feet.getY(), player.getZ()), player.getYRot());
@@ -278,7 +300,6 @@ public final class KingEncounter {
         focus = player.getUUID();
         king.setFocus(player.getId());
         king.setTarget(null);
-        // The court withdraws: this one is his alone, and nothing should stand in front of the camera.
         Moves.minions(king, 32).forEach(m -> {
             level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 15, 0.3, 0.5, 0.3, 0.02);
             m.discard();
@@ -302,7 +323,6 @@ public final class KingEncounter {
         float towards = (float) Math.toDegrees(Math.atan2(away.x, -away.z));
         place(king, executionFrom.lerp(stand, t), towards);
         if (time == 2) {
-            // Kneel before him, whether you like it or not.
             face(player, player.position(), towards + 180);
         }
         if (time == 32) {
@@ -315,20 +335,17 @@ public final class KingEncounter {
             level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, player.getX(), player.getY() + 1.2, player.getZ(), 20,
                     0.2, 0.3, 0.2, 0.1);
         } else if (time >= KILL_TICK) {
-            player.getPersistentData().remove(DOOMED);
             focus = null;
             fighters.clear();
-            // Die outright. A huge hit would be worn off the armour, which with Unbreaking is rolled one
-            // point at a time: billions of rolls a piece, and the server stops for a minute.
             var blow = king.damageSources().mobAttack(king);
             player.getCombatTracker().recordDamage(blow, player.getHealth());
             player.setHealth(0);
             player.die(blow);
+            player.getPersistentData().remove(DOOMED);
             reset(king, level);
         }
     }
 
-    /** Back to the throne, as if nobody had come. */
     public void reset(Creature king, ServerLevel level) {
         fighters.clear();
         focus = null;
@@ -350,53 +367,6 @@ public final class KingEncounter {
                 ? player : null;
     }
 
-    private static float yaw(Direction direction) {
-        return direction.toYRot();
-    }
-
-    private static void place(Creature king, Vec3 at, float yaw) {
-        king.getNavigation().stop();
-        king.setDeltaMovement(Vec3.ZERO);
-        king.setPos(at.x, at.y, at.z);
-        king.setYRot(yaw);
-        king.setXRot(0);
-        king.yBodyRot = yaw;
-        king.yHeadRot = yaw;
-    }
-
-    private static void face(ServerPlayer player, Vec3 at, float yaw) {
-        player.connection.teleport(at.x, at.y, at.z, yaw, -10);
-    }
-
-    public static void raiseWard(ServerLevel level, Arena arena) {
-        forRing(arena, pos -> {
-            if (level.getBlockState(pos).isAir()) {
-                level.setBlock(pos, ModBlocks.WARD.get().defaultBlockState(), 2);
-            }
-        });
-    }
-
-    public static void lowerWard(ServerLevel level, Arena arena) {
-        forRing(arena, pos -> {
-            if (level.getBlockState(pos).is(ModBlocks.WARD.get())) {
-                level.removeBlock(pos, false);
-            }
-        });
-    }
-
-    private static void forRing(Arena arena, java.util.function.Consumer<BlockPos> action) {
-        for (int x = -12; x <= 12; x++) {
-            for (int z = -12; z <= 12; z++) {
-                double r = Math.hypot(x, z);
-                if (r > Arena.WARD_INNER && r <= Arena.WARD_OUTER) {
-                    for (int y = 0; y < Arena.WARD_HEIGHT; y++) {
-                        action.accept(arena.centre().offset(x, y, z));
-                    }
-                }
-            }
-        }
-    }
-
     void save(Creature king, CompoundTag tag) {
         if (king.stage() != Stage.NONE) {
             tag.put("arena_centre", NbtUtils.writeBlockPos(king.arena().centre()));
@@ -407,10 +377,11 @@ public final class KingEncounter {
     void load(Creature king, CompoundTag tag) {
         NbtUtils.readBlockPos(tag, "arena_centre").ifPresent(centre -> {
             king.setArena(new Arena(centre, Direction.from2DDataValue(tag.getInt("arena_back"))));
-            // Whatever was happening when the world closed starts over.
             king.setStage(Stage.DORMANT);
             king.setScripted(true);
             restoring = true;
         });
     }
+
+    public enum Stage {NONE, DORMANT, RISING, WALKING, FIGHT, EXECUTION}
 }

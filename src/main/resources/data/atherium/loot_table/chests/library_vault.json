@@ -40,6 +40,16 @@
       ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "atherium:drowned_diary",
+          "weight": 1
+        }
+      ]
+    },
+    {
       "rolls": {
         "min": 2,
         "max": 4

@@ -11,7 +11,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-/** The parts of the Hollow King's encounter that happen to players. */
 @EventBusSubscriber(modid = Atherium.MODID)
 final class EncounterEvents {
     private static Creature kingOf(ServerPlayer player) {
@@ -20,7 +19,6 @@ final class EncounterEvents {
                 .stream().findFirst().orElse(null);
     }
 
-    /** Nothing hurts you while a cutscene has your controls. */
     @SubscribeEvent
     static void protect(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer player
@@ -28,7 +26,7 @@ final class EncounterEvents {
             Creature king = kingOf(player);
             if (king != null && king.stage() != KingEncounter.Stage.FIGHT
                     && (king.stage() != KingEncounter.Stage.EXECUTION || event.getSource().getEntity() != king
-                            || player.getPersistentData().getBoolean(KingEncounter.DOOMED))) {
+                    || player.getPersistentData().getBoolean(KingEncounter.DOOMED))) {
                 event.setCanceled(true);
             }
         }
@@ -49,7 +47,7 @@ final class EncounterEvents {
     static void pearl(EntityTeleportEvent.EnderPearl event) {
         ServerPlayer player = event.getPlayer();
         Creature king = kingOf(player);
-        if (king != null && king.arena().radius(event.getTarget()) > 5.2) {
+        if (king != null && king.arena().radius(event.getTarget()) > Arena.WARD_OUTER) {
             king.encounter().fled(player);
         }
     }

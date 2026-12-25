@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.Shapes;
 
-/** The deciphering desk: faces whoever places it, with a candle and glyphs rising off the page. */
 public class DeskBlock extends InteractiveBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -47,7 +46,6 @@ public class DeskBlock extends InteractiveBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        // The candle stands at the back right of the desk, as seen from the front.
         Direction front = state.getValue(FACING);
         Direction right = front.getCounterClockWise();
         double x = pos.getX() + 0.5 + right.getStepX() * 0.3125 - front.getStepX() * 0.3125;
@@ -56,7 +54,6 @@ public class DeskBlock extends InteractiveBlock {
             level.addParticle(ParticleTypes.SMALL_FLAME, x, pos.getY() + 1.08, z, 0, 0, 0);
         }
         if (random.nextInt(4) == 0) {
-            // Enchant glyphs fly from the offset back to the given point: here, into the page.
             level.addParticle(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5,
                     random.nextDouble() - 0.5, random.nextDouble() * 0.4 - 0.5, random.nextDouble() - 0.5);
         }

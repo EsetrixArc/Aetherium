@@ -1,0 +1,11 @@
+{
+  "offerings": [
+    "atherium:manuscript_page",
+    "minecraft:book",
+    "minecraft:ink_sac"
+  ],
+  "tier": "greater",
+  "result": "summon:failed_apprentice",
+  "needs": [],
+  "stage": "practice"
+}

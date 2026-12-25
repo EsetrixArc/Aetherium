@@ -1,11 +1,10 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.spell;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
 import io.netty.buffer.ByteBuf;
-import java.util.Locale;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -14,14 +13,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 
-/** A spell built from parts. 4 forms x 4 elements x 4 modifiers to start; TRIGGER is still to do. */
+import java.util.Comparator;
+import java.util.Locale;
+
 public record SpellMatrix(Form form, Element element, Modifier modifier) {
-    public enum Form { BOLT, SELF, BURST, TOUCH }
-
-    public enum Element { BURN, FREEZE, GROW, SLOW }
-
-    public enum Modifier { NONE, AMPLIFY, LINGER, SPLIT }
-
     public static final Codec<SpellMatrix> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("form").forGetter(m -> m.form.name()),
             Codec.STRING.fieldOf("element").forGetter(m -> m.element.name()),
@@ -59,7 +54,8 @@ public record SpellMatrix(Form form, Element element, Modifier modifier) {
                 e -> e != player && (form == Form.BURST || (player.hasLineOfSight(e) && e.getBoundingBox().getCenter()
                         .subtract(player.getEyePosition()).normalize().dot(player.getLookAngle()) > 0.95)));
         int limit = form == Form.BURST ? 16 : modifier == Modifier.SPLIT ? 3 : 1;
-        targets.stream().limit(limit).forEach(target -> apply(player, target));
+        targets.stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(limit)
+                .forEach(target -> apply(player, target));
     }
 
     private void apply(ServerPlayer player, LivingEntity target) {
@@ -77,4 +73,10 @@ public record SpellMatrix(Form form, Element element, Modifier modifier) {
             target.hurt(player.damageSources().indirectMagic(player, player), 4 * power);
         }
     }
+
+    public enum Form {BOLT, SELF, BURST, TOUCH}
+
+    public enum Element {BURN, FREEZE, GROW, SLOW}
+
+    public enum Modifier {NONE, AMPLIFY, LINGER, SPLIT}
 }

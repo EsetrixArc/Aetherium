@@ -12,6 +12,16 @@
       ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "atherium:backwards_answer",
+          "weight": 1
+        }
+      ]
+    },
+    {
       "rolls": {
         "min": 3,
         "max": 4

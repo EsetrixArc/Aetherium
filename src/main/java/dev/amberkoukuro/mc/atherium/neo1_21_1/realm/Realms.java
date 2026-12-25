@@ -3,16 +3,8 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.realm;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Flight;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellDamage;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Targeting;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,20 +17,15 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Realm Collapse on the server: who has taken the form, and everything it does. */
+import java.util.*;
+
 public final class Realms extends SpellKit {
     public static final Realms KIT = new Realms();
-
-    /** In the order {@link SpellKit} sends them: attack first, then the ability keys. */
-    public enum Button { TAP, HOLD, INVERSION, HEAVENS_GATE, DUAL_ASCENSION, REALM_COLLAPSE, ZERO_HOUR }
-
     public static final String FORM_CUE = "form", MOVE_CUE = "move", INVERSION_CUE = "inversion", GATE_CUE = "gate",
             BEAM_CUE = "beam", ASCEND_CUE = "ascend", COLLAPSE_CUE = "collapse", ZERO_CUE = "zero",
             END_CUE = "end";
-    /** The value of a form cue. */
     public static final int NONE = 0, FORM = 1, ASCENDED = 2;
     public static final ResourceKey<DamageType> DAMAGE = SpellDamage.type("realm");
-
     public static final float TAKE_COST = 10;
     public static final int ASCENSION_TICKS = 400, ASCENSION_CAST = 50, ASCENSION_BURST = 22, ECHO_DELAY = 9;
     public static final float ECHO = 0.6F;
@@ -48,50 +35,64 @@ public final class Realms extends SpellKit {
     public static final int GATE_TICKS = 140, GATE_OPENS = 20, GATE_EVERY = 4;
     public static final double GATE_RADIUS = 11, GATE_HEIGHT = 15;
     public static final float GATE_DAMAGE = 10;
-    /** Realm Collapse: the globe of the two skies starts to shrink at CRUSH and bursts at IMPACT. */
     public static final int COLLAPSE_LENGTH = 270, COLLAPSE_IMPACT = 172, COLLAPSE_RISE = 56,
             COLLAPSE_CRUSH = 150;
     public static final double COLLAPSE_RADIUS = 30;
     public static final float COLLAPSE_DAMAGE = 180, COLLAPSE_SHARE = 0.25F;
-    /** Zero Hour: the clock shows itself at OPENS, the hand sweeps, and every mark goes off at CUT. */
     public static final int ZERO_LENGTH = 200, ZERO_OPENS = 46, ZERO_CUT = 128;
     public static final double ZERO_REACH = 44;
     public static final float ZERO_DAMAGE = 160, ZERO_SHARE = 0.35F;
     private static final double RANGE = 28, AUDIENCE = 64;
     private static final ResourceLocation FLIGHT = Atherium.id("realm_flight");
-
-    private static final class Seam {
-        boolean taken;
-        ResourceKey<Level> dimension;
-        long since, busyUntil, ascendedUntil, moveAt = -1000;
-        int combo;
-        RealmMove move = RealmMove.LANCE;
-        RealmCombo.Press buffered;
-        Inversion inversion;
-        Gate gate;
-    }
-
-    private static final class Inversion {
-        final Vec3 centre;
-        final long start;
-        /** Who was caught, and how high each is to be held. */
-        final Map<UUID, Double> lifted = new HashMap<>();
-
-        Inversion(Vec3 centre, long start) {
-            this.centre = centre;
-            this.start = start;
-        }
-    }
-
-    private record Gate(Vec3 centre, long start) {}
-
     private final Map<UUID, Seam> seams = new HashMap<>();
 
     private Realms() {
         super("realm");
     }
 
-    // --- what the kit is --------------------------------------------------------
+    public static int form(ServerPlayer player) {
+        Seam s = KIT.seams.get(player.getUUID());
+        return s == null || !s.taken ? NONE : s.ascendedUntil > now(player) ? ASCENDED : FORM;
+    }
+
+    public static void use(ServerPlayer player) {
+        KIT.toggle(player);
+    }
+
+    public static boolean formed(ServerPlayer player) {
+        Seam s = KIT.seams.get(player.getUUID());
+        return s != null && s.taken;
+    }
+
+    public static void press(ServerPlayer player, Button button) {
+        KIT.press(player, button.ordinal());
+    }
+
+    private static void shelter(ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1, false, false, true));
+    }
+
+    private static boolean holding(ServerPlayer player) {
+        return player.getMainHandItem().getItem() instanceof TwinAstrolabeItem;
+    }
+
+    private static List<LivingEntity> wedge(ServerPlayer owner, Vec3 from, Vec3 way, double reach, double spread,
+                                            double height) {
+        Vec3 side = new Vec3(-way.z, 0, way.x);
+        List<LivingEntity> found = Targeting.enemies(owner, from, reach * (1 + spread));
+        found.removeIf(e -> {
+            Vec3 to = e.position().subtract(from);
+            double along = to.dot(way), across = Math.abs(to.dot(side));
+            return along < -0.5 || along > reach || across > 3 + along * spread * 0.5 + e.getBbWidth() / 2
+                    || Math.abs(to.y) > height;
+        });
+        return found;
+    }
+
+    private static boolean carries(ServerPlayer player) {
+        return player.getInventory().contains(i -> i.getItem() instanceof TwinAstrolabeItem)
+                || player.containerMenu.getCarried().getItem() instanceof TwinAstrolabeItem;
+    }
 
     @Override
     public List<RealmAbility> abilities() {
@@ -116,25 +117,6 @@ public final class Realms extends SpellKit {
     @Override
     protected double cooldownMultiplier() {
         return Config.REALM_COOLDOWN.get();
-    }
-
-    // --- what other code and the tests may ask ------------------------------
-
-    /** {@link #NONE}, {@link #FORM} or {@link #ASCENDED}. */
-    public static int form(ServerPlayer player) {
-        Seam s = KIT.seams.get(player.getUUID());
-        return s == null || !s.taken ? NONE : s.ascendedUntil > now(player) ? ASCENDED : FORM;
-    }
-
-    // --- input ----------------------------------------------------------------
-
-    /** Right click with the astrolabe: take the form, or set it down. */
-    public static void use(ServerPlayer player) {
-        KIT.toggle(player);
-    }
-
-    public static void press(ServerPlayer player, Button button) {
-        KIT.press(player, button.ordinal());
     }
 
     private void toggle(ServerPlayer player) {
@@ -168,19 +150,10 @@ public final class Realms extends SpellKit {
         s.buffered = null;
         s.combo = RealmCombo.START;
         player.removeEffect(RealmEffects.ASCENSION);
-        player.removeEffect(MobEffects.DAMAGE_RESISTANCE);
         Flight.revoke(player, FLIGHT);
         broadcast(player, Cue.of(FORM_CUE).value(NONE));
         sound(player, player.position(), ModSounds.REALM_FORM.get(), 0.5F);
         sendHud(player, s);
-    }
-
-    private static void shelter(ServerPlayer player) {
-        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1, false, false, true));
-    }
-
-    private static boolean holding(ServerPlayer player) {
-        return player.getMainHandItem().getItem() instanceof TwinAstrolabeItem;
     }
 
     @Override
@@ -202,8 +175,6 @@ public final class Realms extends SpellKit {
         }
         cast(player, s, RealmAbility.values()[pressed - ABILITY]);
     }
-
-    // --- the moves --------------------------------------------------------------
 
     private void attack(ServerPlayer player, Seam s, RealmCombo.Press press) {
         long now = now(player);
@@ -250,15 +221,13 @@ public final class Realms extends SpellKit {
         int target = marked == null ? -1 : marked.getId();
         play(player, move, from, spots, target, false, 1);
         if (echoed) {
-            // The other realm answers a moment later.
             later(player, ECHO_DELAY, owner -> play(owner, move, from, spots, target, true, ECHO));
         }
         player.swing(InteractionHand.MAIN_HAND, true);
     }
 
-    /** Shows a move and schedules its blows. The first two spots are what it aims at and the way there. */
     private void play(ServerPlayer player, RealmMove move, Vec3 from, List<Vec3> spots, int target, boolean echo,
-            float strength) {
+                      float strength) {
         broadcast(player, Cue.of(MOVE_CUE).value(move.ordinal()).at(from).points(spots).entities(target)
                 .duration(echo ? 1 : 0));
         boolean great = move == RealmMove.CONVERGENCE || move == RealmMove.PINCER || move == RealmMove.BURST;
@@ -305,7 +274,6 @@ public final class Realms extends SpellKit {
         }
     }
 
-    /** Hurts every enemy round a point (and whoever was aimed at), tossing them up by {@code lift}. */
     private void blow(ServerPlayer owner, Vec3 at, double radius, float damage, double lift, LivingEntity marked) {
         for (LivingEntity e : Targeting.victims(owner, at, radius, marked)) {
             if (hurt(owner, e, damage, false) && lift > 0.2) {
@@ -313,22 +281,6 @@ public final class Realms extends SpellKit {
             }
         }
     }
-
-    /** Enemies ahead of a point: within {@code reach} along {@code way}, spreading by {@code spread}. */
-    private static List<LivingEntity> wedge(ServerPlayer owner, Vec3 from, Vec3 way, double reach, double spread,
-            double height) {
-        Vec3 side = new Vec3(-way.z, 0, way.x);
-        List<LivingEntity> found = Targeting.enemies(owner, from, reach * (1 + spread));
-        found.removeIf(e -> {
-            Vec3 to = e.position().subtract(from);
-            double along = to.dot(way), across = Math.abs(to.dot(side));
-            return along < -0.5 || along > reach || across > 3 + along * spread * 0.5 + e.getBbWidth() / 2
-                    || Math.abs(to.y) > height;
-        });
-        return found;
-    }
-
-    // --- skills and ultimates -------------------------------------------------
 
     private void cast(ServerPlayer player, Seam s, RealmAbility ability) {
         if (ability == RealmAbility.INVERSION && s.inversion != null || ability == RealmAbility.HEAVENS_GATE
@@ -355,7 +307,6 @@ public final class Realms extends SpellKit {
         for (int i = 0; i < ids.length; i++) {
             LivingEntity e = caught.get(i);
             ids[i] = e.getId();
-            // Staggered heights, so that a crowd hangs as a cloud of bodies.
             s.inversion.lifted.put(e.getUUID(), e.getY() + INVERSION_HEIGHT * (0.7 + 0.3 * ((i * 0.618) % 1)));
         }
         broadcast(player, Cue.of(INVERSION_CUE).at(centre).entities(ids));
@@ -370,7 +321,6 @@ public final class Realms extends SpellKit {
                 continue;
             }
             if (give(e) <= 0.5) {
-                // Too heavy to turn over; the slam still finds it.
                 continue;
             }
             if (age < INVERSION_SLAM) {
@@ -415,7 +365,7 @@ public final class Realms extends SpellKit {
             var random = player.getRandom();
             Vec3 spot = below.isEmpty()
                     ? gate.centre.add((random.nextDouble() - 0.5) * GATE_RADIUS * 1.6, 0,
-                            (random.nextDouble() - 0.5) * GATE_RADIUS * 1.6)
+                    (random.nextDouble() - 0.5) * GATE_RADIUS * 1.6)
                     : below.get(random.nextInt(below.size())).position();
             broadcast(player, Cue.of(BEAM_CUE).at(gate.centre).points(spot));
             if (age % 8 == 0) {
@@ -458,7 +408,6 @@ public final class Realms extends SpellKit {
         for (LivingEntity e : Targeting.enemies(player, centre, COLLAPSE_RADIUS)) {
             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, COLLAPSE_IMPACT, 4, false, false));
         }
-        // The caster rises about eleven blocks out of the world and hangs there until the two meet.
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
         for (int t = 1; t < COLLAPSE_IMPACT; t++) {
@@ -468,7 +417,6 @@ public final class Realms extends SpellKit {
                 owner.hurtMarked = true;
             });
         }
-        // The two skies' pull drags everything towards the middle.
         for (int t = 96; t < COLLAPSE_CRUSH; t += 4) {
             later(player, t, owner -> {
                 for (LivingEntity e : Targeting.enemies(owner, centre, COLLAPSE_RADIUS)) {
@@ -484,7 +432,6 @@ public final class Realms extends SpellKit {
                 }
             });
         }
-        // Then the globe shrinks, and everything in it goes with it.
         for (int t = COLLAPSE_CRUSH; t < COLLAPSE_IMPACT; t += 2) {
             later(player, t, owner -> {
                 for (LivingEntity e : Targeting.enemies(owner, centre, COLLAPSE_RADIUS)) {
@@ -514,13 +461,11 @@ public final class Realms extends SpellKit {
         Vec3 from = player.position();
         Vec3 way = Targeting.heading(player, player.getLookAngle());
         s.busyUntil = now(player) + ZERO_LENGTH - 30;
-        // Who the hour has found: the clients mark each one as the hand passes over it.
         List<LivingEntity> found = wedge(player, from, way, ZERO_REACH, 1.4, 18);
         film(player, AUDIENCE, ZERO_LENGTH, Cue.of(ZERO_CUE).at(from).points(way)
                 .entities(found.stream().mapToInt(LivingEntity::getId).toArray())
                 .yaw((float) Math.toDegrees(Math.atan2(-way.x, way.z))));
         sound(player, from, ModSounds.REALM_ZERO.get(), 4);
-        // Time stops: they hang where they are until the hour strikes.
         repeat(player, 1, ZERO_CUT - 1, 1, owner -> {
             for (LivingEntity e : found) {
                 if (e.isAlive() && give(e) > 0.5) {
@@ -548,8 +493,6 @@ public final class Realms extends SpellKit {
         });
     }
 
-    // --- upkeep and housekeeping ----------------------------------------------
-
     @Override
     public void tick(ServerPlayer player) {
         Seam s = seams.get(player.getUUID());
@@ -568,7 +511,7 @@ public final class Realms extends SpellKit {
                 drop(player, s);
             } else if (!ascended && s.busyUntil <= now && !upkeep(player, Config.REALM_UPKEEP.get())) {
                 player.displayClientMessage(
-                        net.minecraft.network.chat.Component.translatable("message.atherium.realm.spent"), true);
+                        Component.translatable("message.atherium.realm.spent"), true);
                 drop(player, s);
             } else {
                 if (s.ascendedUntil != 0 && !ascended) {
@@ -592,11 +535,6 @@ public final class Realms extends SpellKit {
         if (s.taken && now % 10 == 0) {
             sendHud(player, s);
         }
-    }
-
-    private static boolean carries(ServerPlayer player) {
-        return player.getInventory().contains(i -> i.getItem() instanceof TwinAstrolabeItem)
-                || player.containerMenu.getCarried().getItem() instanceof TwinAstrolabeItem;
     }
 
     @Override
@@ -638,5 +576,32 @@ public final class Realms extends SpellKit {
         long now = now(player);
         int window = (int) Math.max(0, s.moveAt + s.move.lockout + RealmCombo.WINDOW - now);
         status(player, (int) Math.max(0, s.ascendedUntil - now), window > 0 ? s.combo : RealmCombo.START, window);
+    }
+
+    public enum Button {TAP, HOLD, INVERSION, HEAVENS_GATE, DUAL_ASCENSION, REALM_COLLAPSE, ZERO_HOUR}
+
+    private static final class Seam {
+        boolean taken;
+        ResourceKey<Level> dimension;
+        long since, busyUntil, ascendedUntil, moveAt = -1000;
+        int combo;
+        RealmMove move = RealmMove.LANCE;
+        RealmCombo.Press buffered;
+        Inversion inversion;
+        Gate gate;
+    }
+
+    private static final class Inversion {
+        final Vec3 centre;
+        final long start;
+        final Map<UUID, Double> lifted = new HashMap<>();
+
+        Inversion(Vec3 centre, long start) {
+            this.centre = centre;
+            this.start = start;
+        }
+    }
+
+    private record Gate(Vec3 centre, long start) {
     }
 }

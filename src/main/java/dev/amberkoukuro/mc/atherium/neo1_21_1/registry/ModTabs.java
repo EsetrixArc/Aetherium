@@ -1,15 +1,7 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.registry;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.CrystalColor;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.CrystalShape;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusAttachment;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusFrame;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusParts;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -18,26 +10,32 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * The creative tabs. Each item sits in exactly one. An item or block that is not named here lands in
- * "Tools &amp; Relics" or "Building &amp; Devices", so something new is never missing from creative.
- */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 public final class ModTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Atherium.MODID);
-    /** In the order they are shown. */
     public static final List<DeferredHolder<CreativeModeTab, CreativeModeTab>> ALL = new ArrayList<>();
 
     private static final List<String> WEARABLES = List.of("apprentice_hood", "apprentice_robe",
             "apprentice_trousers", "apprentice_slippers", "grounding_charm", "echo_ring", "moonstone_pendant",
-            "soul_locket", "mirror_ward", "rune_bulwark", "living_bark_shield");
+            "soul_locket", "mirror_ward", "rune_bulwark", "living_bark_shield",
+            "causal_band", "dreamcatcher", "ley_heart_pendant", "hollow_crown", "symbiote_mantle");
     private static final List<String> MATERIALS = List.of("manuscript_page", "memory_salt", "suture_thread",
-            "hollow_crown_core", "rewind_core", "folding_staff_part", "dreamstone", "symbiote_gear");
+            "hollow_crown_core", "astral_core", "rewind_core", "folding_staff_part", "dreamstone", "symbiote_gear", "storm_antler",
+            "caravan_bell", "ley_heart", "drowned_diary", "backwards_answer", "surveyors_folio", "living_sample",
+            "crowned_tang", "fallen_ember", "twin_sky_heart", "stilled_instant", "thirteenth_cog", "unbroken_silver",
+            "lodestar_core", "fated_vellum");
     private static final List<String> RITUAL_BLOCKS = List.of("ritual_focus", "ritual_pillar", "pedestal",
             "witness_candle", "seed_crystal");
 
-    /** The ones that need a whole cutscene. */
-    private static final List<String> GRAND = List.of("ninefold_blade", "twin_astrolabe", "starfall_staff");
+    private static final List<String> GRAND = List.of("ninefold_blade", "twin_astrolabe", "starfall_staff",
+            "overlap_lens", "chronos_scepter", "abyssal_censer", "thirteenth_hour",
+            "hall_of_glass", "star_cartographer",
+            "fools_deck");
 
     static {
         add("wands", "Wands & Customization", () -> ModItems.APPRENTICE_WAND.get().getDefaultInstance(),
@@ -65,6 +63,9 @@ public final class ModTabs {
                 out -> ModEntities.eggs().forEach(egg -> out.accept(new ItemStack(egg))));
     }
 
+    private ModTabs() {
+    }
+
     private static boolean ritual(String block) {
         return block.endsWith("_rune") || block.equals("chalk_line") || RITUAL_BLOCKS.contains(block);
     }
@@ -89,8 +90,7 @@ public final class ModTabs {
     }
 
     private static void add(String name, String title, Supplier<ItemStack> icon,
-            Consumer<CreativeModeTab.Output> contents) {
-        // Without an explicit "after", NeoForge does not keep mod tabs in registration order.
+                            Consumer<CreativeModeTab.Output> contents) {
         var previous = ALL.isEmpty() ? CreativeModeTabs.SPAWN_EGGS : ALL.getLast().getKey();
         ALL.add(TABS.register(name, () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.atherium." + name))
@@ -99,6 +99,4 @@ public final class ModTabs {
                 .displayItems((params, output) -> contents.accept(output))
                 .build()));
     }
-
-    private ModTabs() {}
 }

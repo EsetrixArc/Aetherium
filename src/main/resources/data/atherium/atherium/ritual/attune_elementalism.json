@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:blaze_powder",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:elementalism",
+  "needs": [],
+  "stage": "practice"
+}

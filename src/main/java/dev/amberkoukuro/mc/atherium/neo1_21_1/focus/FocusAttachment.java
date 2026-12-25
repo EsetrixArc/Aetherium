@@ -1,12 +1,9 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.focus;
 
-import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
-/**
- * One attachment at a time. The first five go on wands and staffs, the last four on sceptres.
- * Only Cloth wraps and Side blade do anything yet; the rest are visual stubs.
- */
+import java.util.Locale;
+
 public enum FocusAttachment {
     NONE, WINGS, RUNE_HALO, CLOTH_WRAPS, SIDE_BLADE, LANTERN,
     CHAINED_SKULL, THORN_VINES, BLOOD_VIAL, TORN_BANNER;

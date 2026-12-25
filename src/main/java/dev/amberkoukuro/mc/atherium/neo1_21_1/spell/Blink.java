@@ -9,15 +9,16 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Short-range teleport along the line of sight that never goes through walls. */
 final class Blink {
     private static final double STEP = 0.5;
     private static final double[] LIFTS = {0, 0.5, 1};
 
+    private Blink() {
+    }
+
     static boolean blink(ServerPlayer player, double range) {
         Vec3 from = player.position();
         Vec3 look = player.getLookAngle();
-        // Try the furthest spot first and come closer until the player fits.
         for (double distance = range; distance >= 1; distance -= STEP) {
             for (double lift : LIFTS) {
                 Vec3 target = from.add(look.scale(distance)).add(0, lift, 0);
@@ -57,6 +58,4 @@ final class Blink {
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.BLINK.get(), SoundSource.PLAYERS, 0.8F, 1);
     }
-
-    private Blink() {}
 }

@@ -1,19 +1,15 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ClientKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Mesh;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.*;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.realm.RealmMove;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
-import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
 
-/** One attack of the form, from the moment it starts until its last light goes out. */
+import java.util.List;
+
 final class MoveVisual implements Effect {
     private final RealmMove move;
     private final Vec3 from, point, way, side;
@@ -39,7 +35,6 @@ final class MoveVisual implements Effect {
         this.aim = point;
     }
 
-    /** The echo of the other realm wears the other colours. */
     private boolean gold(boolean natural) {
         return natural != echo;
     }
@@ -58,7 +53,6 @@ final class MoveVisual implements Effect {
         ticked = age;
     }
 
-    /** Flashes, shakes and dust, at the tick a blow lands. */
     private void impacts(ClientLevel level, int t) {
         float strength = echo ? 0.45F : 1;
         if (move == RealmMove.RAIN || move == RealmMove.TIDE) {
@@ -97,7 +91,6 @@ final class MoveVisual implements Effect {
     @Override
     public void draw(Canvas canvas, float time, float partial) {
         float age = time - start;
-        // Follow the one aimed at until the blow lands.
         if (age < move.hit) {
             aim = ClientKit.tracked(target, point, partial);
         }
@@ -114,7 +107,6 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** A circle of the realm's script on the ground, which says where a blow is coming. */
     private void mark(Canvas canvas, Vec3 at, float radius, float age, boolean gold, float alpha) {
         float grow = Xform.out(age / 5);
         float fade = alpha * (1 - Xform.ramp(age, move.hit + 4, move.hit + 14));
@@ -123,7 +115,7 @@ final class MoveVisual implements Effect {
     }
 
     private Vec3 floor(Vec3 at) {
-        var level = net.minecraft.client.Minecraft.getInstance().level;
+        var level = Minecraft.getInstance().level;
         return new Vec3(at.x, Canvas.groundY(level, at.x, at.z, at.y), at.z);
     }
 
@@ -134,7 +126,6 @@ final class MoveVisual implements Effect {
         canvas.seal(Canvas.CIRCLE_OUTER, aim.add(0, 9, 0), 2.6F * Xform.out(age / 4), age * 0.2F, Fx.deep(gold),
                 Fx.colour(gold), strength * (1 - Xform.ramp(age, 8, 16)));
         if (age < move.hit) {
-            // A spear of the instrument's own metal, thrown point first.
             float k = Xform.in(age / move.hit);
             Vec3 at = aim.add(0, 14 * (1 - k) + 1, 0);
             canvas.solid(gold ? RealmMeshes.LANCE_GOLD : RealmMeshes.LANCE_VIOLET,
@@ -150,7 +141,6 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** A sickle of moonlight that comes up out of the ground under them and over. */
     private void crescent(Canvas canvas, float age, float strength) {
         boolean gold = gold(false);
         Vec3 ground = floor(aim);
@@ -170,24 +160,18 @@ final class MoveVisual implements Effect {
         Fx.sparks(canvas, ground.add(0, 1, 0), seed, 16, since, 14, 0.45F, Fx.pale(gold));
     }
 
-    /** Mostly across the line of fire, so that whoever cast it sees the shape of the blade and not its edge. */
     private Vec3 slant(int k) {
         return side.scale(k * 0.85).add(way.scale(0.52)).normalize();
     }
 
-    /**
-     * A crescent standing along {@code forward} and turned {@code lean} radians from upright towards it, about
-     * its own centre: with the centre near the ground, it rises out of the earth as the lean grows.
-     */
     private void sickle(Canvas canvas, Mesh mesh, Vec3 centre, Vec3 forward, double lean, float size, float alpha,
-            boolean gold) {
+                        boolean gold) {
         if (alpha <= 0.01F) {
             return;
         }
         Vec3 up = new Vec3(0, Math.cos(lean), 0).add(forward.scale(Math.sin(lean)));
         Vec3 face = forward.cross(new Vec3(0, 1, 0));
         canvas.solid(mesh, Xform.of(centre, up, face, size).fade(alpha), 0xFFFFFF, 0.85F);
-        // The light along its edge, where it has just been.
         for (int i = 0; i < 3; i++) {
             double a = lean - 0.18 * (i + 1);
             Vec3 tip = new Vec3(0, Math.cos(a), 0).add(forward.scale(Math.sin(a))).scale(size * 0.46);
@@ -196,7 +180,6 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** The sun comes down, the moon comes up, and where they meet there is an eclipse. */
     private void convergence(Canvas canvas, float age, float strength) {
         Vec3 ground = floor(aim);
         mark(canvas, ground, 6, age, gold(true), strength);
@@ -229,7 +212,6 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** Half a sun and half a moon clap together into one world, which breaks. */
     private void pincer(Canvas canvas, float age, float strength) {
         Vec3 ground = floor(aim);
         Vec3 middle = ground.add(0, 3.2, 0);
@@ -238,9 +220,8 @@ final class MoveVisual implements Effect {
         if (gone < 1) {
             float a = strength * (1 - gone) * Xform.ramp(age, 0, 4);
             double apart = 18 * (1 - k) + gone * 5;
-            for (int s : new int[] {1, -1}) {
+            for (int s : new int[]{1, -1}) {
                 boolean gold = gold(s > 0);
-                // Each half shows its cut face to the other.
                 Vec3 out = side.scale(s);
                 Vec3 at = middle.add(out.scale(apart + 0.05));
                 canvas.solid(gold ? RealmMeshes.SUN_HALF : RealmMeshes.MOON_HALF,
@@ -255,9 +236,9 @@ final class MoveVisual implements Effect {
             float size = Xform.out(since / 10);
             canvas.sphere(middle, 1.5F + 7 * size, Canvas.colour(Fx.WHITE, alpha * 0.06F),
                     Canvas.colour(Fx.GOLD, alpha * 0.55F));
-            canvas.groundRing(net.minecraft.client.Minecraft.getInstance().level, ground, 2 + 12 * size, 2.5F, 1.2F,
+            canvas.groundRing(Minecraft.getInstance().level, ground, 2 + 12 * size, 2.5F, 1.2F,
                     Fx.GOLD, alpha);
-            canvas.groundRing(net.minecraft.client.Minecraft.getInstance().level, ground, 1 + 9 * size, 2, 0.6F,
+            canvas.groundRing(Minecraft.getInstance().level, ground, 1 + 9 * size, 2, 0.6F,
                     Fx.VIOLET, alpha);
             canvas.sprite(middle, 18 * (1 - since / 26), Canvas.colour(Fx.WHITE, alpha));
             Fx.sparks(canvas, middle, seed, 60, since, 22, 1.0F, Fx.PALE_GOLD);
@@ -284,7 +265,6 @@ final class MoveVisual implements Effect {
             canvas.seal(Canvas.CIRCLE_INNER, at.add(0, 0.06, 0), 1.8F * Xform.out(t / 4), t * 0.12F, Fx.deep(gold),
                     Fx.colour(gold), strength * (1 - Xform.ramp(since, 2, 10)));
             if (since < 8) {
-                // A star falls slantwise, turning, with its tail behind it.
                 float k = Xform.in(t / move.hit);
                 Vec3 slant = way.scale(-6).add(side.scale(((i * 7) % 5 - 2) * 1.2)).add(0, 18, 0);
                 Vec3 p = at.add(slant.scale(1 - k)).add(0, 0.8, 0);
@@ -307,7 +287,6 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** A crescent of light that widens as it flies: gold along its top, violet along its foot. */
     private void slash(Canvas canvas, float age, float strength) {
         float since = age - move.hit + 2;
         if (since < 0) {
@@ -357,7 +336,6 @@ final class MoveVisual implements Effect {
         Fx.sparks(canvas, from.add(way.scale(3)), seed, 14, since - 2, 12, 0.6F, Fx.colour(gold(true)));
     }
 
-    /** Sickles breaking the ground one after another, like the fins of something under it. */
     private void tide(Canvas canvas, float age, float strength) {
         for (int i = 0; i < spots.size(); i++) {
             Vec3 at = spots.get(i);
@@ -366,7 +344,6 @@ final class MoveVisual implements Effect {
                 continue;
             }
             boolean gold = gold(false);
-            // A crack of light runs ahead of them.
             canvas.sprite(at.add(0, 0.2, 0), 2.4F, Canvas.colour(Fx.colour(gold),
                     strength * (1 - Xform.ramp(since, 0, 8)) * Xform.ramp(since, -5, -2)));
             if (since < 0) {
@@ -375,7 +352,6 @@ final class MoveVisual implements Effect {
             float left = strength * (1 - Xform.ramp(since, 14, 22));
             float size = 4.6F + i * 0.42F;
             Mesh mesh = gold ? RealmMeshes.CRESCENT_GOLD : RealmMeshes.CRESCENT_VIOLET;
-            // Each one surfaces, rolls over and goes back under, leaning the other way from the last.
             double lean = -1.9 + 3.6 * Xform.out(since / 16);
             int k = i % 2 == 0 ? 1 : -1;
             sickle(canvas, mesh, at.add(0, size * 0.06, 0), slant(k), lean, size, left, gold);
@@ -386,9 +362,8 @@ final class MoveVisual implements Effect {
         }
     }
 
-    /** Two rings burst from the seam the caster holds. */
     private void burst(Canvas canvas, float age, float strength) {
-        var level = net.minecraft.client.Minecraft.getInstance().level;
+        var level = Minecraft.getInstance().level;
         Vec3 ground = floor(from);
         float charge = age / move.hit;
         if (age < move.hit) {
@@ -410,7 +385,6 @@ final class MoveVisual implements Effect {
         float clear = Xform.ramp((float) canvas.eye().distanceTo(from), 2, 8);
         canvas.sprite(from, 10 * (1 - since / 24), Canvas.colour(Fx.WHITE, alpha * (0.12F + 0.68F * clear)));
         Fx.sparks(canvas, from, seed, 40, since, 18, 0.85F, Fx.PALE_GOLD);
-        // Little worlds flung out along the rings.
         for (int i = 0; i < 8; i++) {
             double a = i * Math.PI / 4 + since * 0.14;
             double reach = 1 + 10 * size;

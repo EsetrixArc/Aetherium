@@ -7,7 +7,7 @@
         {
           "id": "start",
           "name": "Getting started",
-          "text": "Make an Apprentice Wand, then find or craft Manuscript Pages. Decipher a page at a Deciphering Desk while holding an ink sac in your off hand to learn a spell. Hold R to choose it on the spell wheel and right click to cast.\n\nPress K to open this compendium, or hover an Atherium item in any inventory and press K to jump to its page.",
+          "text": "Make an Apprentice Wand, then find or craft Manuscript Pages. Decipher a page at a Deciphering Desk while holding an ink sac in your off hand to learn a spell. Hold R to choose it on the spell wheel and right click to cast.\n\nPress J for your research journal: The Path shows what to do next and what it opens.\n\nPress K to open this compendium, or hover an Atherium item in any inventory and press K to jump to its page.",
           "source": "",
           "icon": "atherium:research_journal"
         },
@@ -49,9 +49,16 @@
         {
           "id": "rituals",
           "name": "Rituals",
-          "text": "Place a Ritual Focus, draw chalk around it, put each offering on its own Pedestal within 3 blocks, and use the focus. With a Witness Candle nearby, a failed ritual says why.",
+          "text": "Set a Ritual Focus on the ground and draw a ring of chalk round it. Put one offering on each Pedestal inside the ring, then use the focus. Use an unfinished circle and what it still needs is shown; the journal can show any rite's circle.\n\nA rite takes time. Stay within 24 blocks, do not take the offerings, and keep what it draws out of the ring: every intruder wears at it. A Witness Candle halves that wear, and each other mage in the ring steadies it. If it fails, one offering burns and the rest are flung off. Sneak and use the focus in the first few seconds to let it go unharmed.\n\nLesser rites need only chalk. Greater rites add four pillars, grand rites eight.",
           "source": "",
           "icon": "atherium:ritual_focus"
+        },
+        {
+          "id": "progress",
+          "name": "Progression",
+          "text": "You grow through five stages: Awakening, Study, Practice, Mastery and Beyond. Each asks for a few deeds and opens new things. Press J to see where you stand and what to do next; The Path, on the left here, lists everything.",
+          "source": "",
+          "icon": "atherium:research_journal"
         },
         {
           "id": "chalk",
@@ -68,25 +75,102 @@
           "icon": "atherium:source_rune"
         },
         {
+          "id": "relics",
+          "name": "The great workings",
+          "text": "Each great working is more than a spell. Once your path lets you use it, then while it is in your main hand, or its form is on you, three things are so.\n\nIts Dominion is simply true. Sneak and use it for its Miracle. And when you would die its Defiance answers instead, and then must rest. /kill and the Hollow King's execution are not to be escaped.",
+          "source": "",
+          "icon": "atherium:twin_astrolabe"
+        },
+        {
           "id": "blade",
           "name": "The Ninefold Blade",
-          "text": "Use it to call nine swords: eight hang about you and one carries you, and you can fly. Keeping them up drains mana. Use it again to put them away.\n\nAttack while holding it. Tap: Flying Slash. Tap tap: Cross Cut. Hold: Twin Fall. Tap tap hold: Heaven Shears. Tap tap tap: Sword Rain. Hold then tap: Ring of Blades.\n\nG, Sword Dance: six swords become wings and your spell damage is half as high again for 15 seconds. They fly at your enemies when it ends or when you use another skill.\nH, Heavenly Array: the swords wheel overhead and loose fifty more over ten seconds. You are set down to fight as normal; call the swords back with the blade afterwards.\nZ, Heavenfall: six great swords drop from the clouds on the thickest crowds.\nX, Myriad Return: a ring of planted swords that enemies cannot leave, ending in a single great sword on the strongest.\n\nThe seeking swords leave other players alone unless you are already fighting them. The keys can be changed in Controls.",
+          "text": "Answers from the stage of Mastery. Use it to call nine swords: eight hang about you and one carries you, and you can fly. Keeping them up drains mana. Use it again to put them away.\n\nAttack while holding it. Tap: Flying Slash. Tap tap: Cross Cut. Hold: Twin Fall. Tap tap hold: Heaven Shears. Tap tap tap: Sword Rain. Hold then tap: Ring of Blades.\n\nG, Sword Dance: six swords become wings and your spell damage is half as high again for 15 seconds. They fly at your enemies when it ends or when you use another skill.\nH, Heavenly Array: the swords wheel overhead and loose fifty more over ten seconds. You are set down to fight as normal; call the swords back with the blade afterwards.\nZ, Heavenfall: six great swords drop from the clouds on the thickest crowds.\nX, Myriad Return: a ring of planted swords that enemies cannot leave, ending in a single great sword on the strongest.\n\nThe seeking swords leave other players alone unless you are already fighting them. The keys can be changed in Controls.\n\nDominion, Sword Ward: Shots fired at you are cut from the air, and whatever strikes you by hand is disarmed and thrown back.\n\nSneak and use, Parting Cut: Cuts a line forty blocks long. What stands in it is thrown aside and can barely move, shots vanish, and sea and lava part before closing again.\n\nOn death, Nine Lives: A blow that would kill you breaks one of your eight flying swords instead and leaves you whole. One is forged again each minute.",
           "source": "",
           "icon": "atherium:ninefold_blade"
         },
         {
           "id": "realms",
           "name": "Realm Collapse",
-          "text": "The Twin Realm Astrolabe keeps two skies, day and night. Use it to take the form: you fly, you are harder to hurt, and it costs a little mana to keep.\n\nAttack while holding it. Tap: Gilded Lance. Tap tap: Rising Crescent. Tap tap tap: Convergence. Tap tap hold: Pincer of Worlds. Tap hold: Falling Firmament. Hold: Horizon Slash. Hold tap: Moon Tide. Hold hold: Seam Burst.\n\nG, Inversion: gravity turns over, then comes back all at once.\nH, Heaven's Gate: a seal overhead rains beams for seven seconds.\nZ, Dual Ascension: twenty seconds in which every move strikes twice and costs nothing.\nX, Realm Collapse: the two skies close over the battlefield and crush it.\nB, Zero Hour: time stops, a great hand sweeps what is before you, and the hour strikes.\n\nThese leave other players alone unless you are already fighting them. The keys can be changed in Controls.",
+          "text": "Answers from the stage of Beyond. The Twin Realm Astrolabe keeps two skies, day and night. Use it to take the form: you fly, you are harder to hurt, and it costs a little mana to keep.\n\nAttack while holding it. Tap: Gilded Lance. Tap tap: Rising Crescent. Tap tap tap: Convergence. Tap tap hold: Pincer of Worlds. Tap hold: Falling Firmament. Hold: Horizon Slash. Hold tap: Moon Tide. Hold hold: Seam Burst.\n\nG, Inversion: gravity turns over, then comes back all at once.\nH, Heaven's Gate: a seal overhead rains beams for seven seconds.\nZ, Dual Ascension: twenty seconds in which every move strikes twice and costs nothing.\nX, Realm Collapse: the two skies close over the battlefield and crush it.\nB, Zero Hour: time stops, a great hand sweeps what is before you, and the hour strikes.\n\nThese leave other players alone unless you are already fighting them. The keys can be changed in Controls.\n\nDominion, Sun and Moon: By day fire cannot burn you and your wounds close. By night you see, you run, and nothing lesser finds you unless you strike it.\n\nSneak and use, Turn the Heavens: Day becomes night, or night day, and the weather clears.\n\nOn death, The Other Sky: Death comes under one sky, so the other takes its place. You are made whole and those round you are blinded and thrown back.",
           "source": "",
           "icon": "atherium:twin_astrolabe"
         },
         {
           "id": "cataclysm",
           "name": "Cataclysm, the Falling Star",
-          "text": "Hold use with the Cataclysm Staff and look where the star should fall: the rings show how far it reaches. Let go to call it. Let go at once to hold back.\n\nIt takes nine seconds to arrive. It spares you and your animals and nothing else, players included where players may be hurt.\n\nIt leaves a crater. It will not break chests or other blocks that hold things, unbreakable blocks, or protected spawn, and a server can turn the digging off altogether (terrainDamage in the cataclysm section of the server config).",
+          "text": "Answers from the stage of Beyond. Hold use with the Cataclysm Staff and look where the star should fall: the rings show how far it reaches. Let go to call it. Let go at once to hold back.\n\nIt takes nine seconds to arrive. It spares you and your animals and nothing else, players included where players may be hurt.\n\nIt leaves a crater. It will not break chests or other blocks that hold things, unbreakable blocks, or protected spawn, and a server can turn the digging off altogether (terrainDamage in the cataclysm section of the server config).\n\nDominion, Star-forged: Fire, blasts and falls are nothing to you. Lava crusts over under your feet unless you sneak.\n\nSneak and use, Captive Sun: Hangs a small sun where you look. For ten seconds enemies, their shots and loose things are drawn up into orbit round it.\n\nOn death, Supernova: Instead of dying you go off like a star: everything near is burned and flung away, and you remain.",
           "source": "",
           "icon": "atherium:starfall_staff"
+        },
+        {
+          "id": "overlap",
+          "name": "Matrix Overlap",
+          "text": "Answers from the stage of Mastery. Use the Overlap Lens to look through it. Your view turns first person and your feet drag. Attack marks what is under the crosshair, up to three; use moves on when you have marked fewer. Then scroll through the six Residues and attack to take two. Both are written onto every mark at once, the first laid on thick so that the second sets off their reaction. Sneak closes it at no cost.\n\nIt costs 40 mana when it fires and rests 30 seconds.\n\nDominion, All-Seeing: Every creature within forty-eight blocks shows through whatever stands between.\n\nSneak and use, Superposition: Lays the enemies round you over one another for fifteen seconds: what harms one harms them all.\n\nOn death, Misplaced: The death meant for you happens to the nearest enemy instead. The great lose a fifth of themselves to it.",
+          "source": "",
+          "icon": "atherium:overlap_lens"
+        },
+        {
+          "id": "chronos",
+          "name": "Chronos, World of Frozen Time",
+          "text": "Answers from the stage of Beyond. Use the Chronos Scepter. The clock under you winds for a second and a half, then everything within 24 blocks stops for eight seconds: creatures, arrows, falling stone. You do not. What you do to them lands, and they fly from it when time runs again.\n\nPlayers are never stopped, only slowed if you are fighting them. The great powers are slowed. It costs 60 mana and rests 90 seconds. Its heart is the Stilled Instant.\n\nDominion, Your Own Time: Shots crawl near you. You walk and dig faster than the world does.\n\nSneak and use, Hasten: Years pass around you: crops and saplings grow, furnaces and stands finish, the young grow up, and enemies wither.\n\nOn death, Unhappen: The blow has not happened. You are whole, your ailments gone, back where you stood a moment ago.",
+          "source": "",
+          "icon": "atherium:chronos_scepter"
+        },
+        {
+          "id": "maw",
+          "name": "Abyssal Maw, the Void Below",
+          "text": "Answers from the stage of Mastery. Hold use with the Abyssal Censer and look where the ground should open; let go to open it. Enemies within 16 blocks are dragged in, held over the dark and bitten, and after about eight seconds it shuts on them. The great powers only wade.\n\nIt breaks no blocks and takes no items. It costs 55 mana and rests 75 seconds.\n\nDominion, Devourer: What you kill is swallowed: its goods come straight to your pack, and you take back health and mana.\n\nSneak and use, Hands from Below: Hands rise and hold every enemy within fourteen blocks for six seconds. The great are only slowed.\n\nOn death, Swallowed: The dark takes you before death can, even out of the void, and sets you down whole where you stood before.",
+          "source": "",
+          "icon": "atherium:abyssal_censer"
+        },
+        {
+          "id": "hour",
+          "name": "The Thirteenth Hour",
+          "text": "Answers from the stage of Beyond. Use the watch to open it. You are quicker and your falls begin slowly. Your blows do a third of their harm at once and put the rest by on a clock over the enemy; at XII it is Due, and the next Toll takes half as much again. A clock left alone for 12 seconds runs out for a quarter. Closing the watch calls in half of everything.\n\nAttack while holding it. Tap: Second Hand. Tap tap: Borrowed Moment. Tap tap tap: Toll. Tap hold: Pendulum. Hold: Stopped Watch. Hold tap: Broken Mainspring.\n\nG, Rewind: back to where you were five seconds ago.\nH, Overtime: clocks fill twice as fast for ten seconds, then you are slow.\nX, Midnight: time stops, everything is put by, and on the twelfth stroke it all lands, half as much again.\nZ, The Thirteenth Bell: within six seconds after, Midnight is said once more.\n\n Its heart is the Thirteenth Cog.\n\nDominion, Borrowed Time: A wound is not taken when it lands but owed, and paid off a little at a time. Each kill forgives half of what is left.\n\nSneak and use, Settle the Debt: Everyone who hurt you in the last minute takes all that they dealt, and you owe nothing.\n\nOn death, The Thirteenth Stroke: Your debt is struck out, and for thirteen seconds you cannot die.",
+          "source": "",
+          "icon": "atherium:thirteenth_hour"
+        },
+        {
+          "id": "glass",
+          "name": "Hall of Glass",
+          "text": "Answers from the stage of Beyond. Use the glass to take the form. Every eight seconds a reflection gathers, to five. You may jump once more in the air.\n\nAttack while holding it. Tap: Shard. Tap tap: Trade Places, with a standing pane or the one you aim at. Tap tap tap: Splinter Fan. Hold after one tap: False Pane. Hold at other times: Reflect. Tap right after a Reflect: Broken Image. A blow taken in the first instant of the guard goes back twice as hard and costs nothing; later, part of it goes back. Letting it go too often only makes you slow. The great telegraphed blows cannot be turned.\n\nG, Seven of Me: copies that repeat you faintly. H, The Wrong Side: step out of sight, tap to come back striking hard. Z, Something Looks Back: what you aim at gets up against itself, for five reflections. X, Shatterpoint: everything you throw, and every blow you meet, for six seconds.\n\n Its heart is the Unbroken Silver.\n\nDominion, Silvered Skin: Shots turn round and go home. Whoever strikes you by hand takes the whole blow, and you only half of it.\n\nSneak and use, Exchange: Trade places with what you look at and give it your wounds. The great keep their place and take only some.\n\nOn death, Only a Reflection: What died was a reflection. You stand behind your killer, whole, unseen, and lost to everything that hunted you.",
+          "source": "",
+          "icon": "atherium:hall_of_glass"
+        },
+        {
+          "id": "stars",
+          "name": "The Star Cartographer",
+          "text": "Answers from the stage of Beyond. Use the sextant to open the chart. You may rise up to four blocks. Stars stay where you pin them, or in whom you pin them, for fifteen seconds.\n\nTap: Pin Star. Tap tap: Twin Stars. Tap tap tap: Shooting Star. Tap hold: Erase. Hold: Draw Line. Tap tap hold, after shooting: Orbit.\n\nHow many you join decides what happens: two a Meridian beam, three a Snare, four an Aegis no arrow enters, five a Nova, six a Corona that burns foes and mends friends, seven the Dipper Pour. Sides of one length turn the lines gold, and stronger.\n\nG, Night Chart: your own night, where loose stars seek and lines cost half. H, Fixed Point: a star that is not used up, and H again goes to it. Z, Redraw the Heavens: what you draw is drawn again above. X, Constellation: give up three or more stars to hang a great figure in the sky.\n\nA telescope lends an eighth star for ten minutes; a Star Compass helps under a full moon; rich Aether keeps stars longer. Its heart is the Lodestar Core.\n\nDominion, Under Every Star: You see by night and no fall hurts you. Stars mark enemies and treasure through walls.\n\nSneak and use, Star Road: Step to wherever you look, up to a hundred and sixty blocks away.\n\nOn death, Return to the Stars: You are drawn up out of harm, made whole, and let down gently.",
+          "source": "",
+          "icon": "atherium:star_cartographer"
+        },
+        {
+          "id": "deck",
+          "name": "The Fool's Deck",
+          "text": "Answers from the stage of Beyond. Use the deck to open it. Twenty cards, three in the hand, and none comes round again until all have. Each card played earns a point of Fate, a reversed one two, to ten. You may jump once more in the air.\n\nTap: Play the front card. Tap tap: Flick three plain cards. Tap hold: play it Reversed, stronger and with a price. Hold: Shuffle. Hold tap: Cut, the front card to the back. Casting with the overcast key held turns a card over.\n\nCertain pairs, played one after the other, are read together: Sun and Moon, Devil and Tower, Lovers and Death, Empress and Emperor, Hermit and Star, Justice and Judgement.\n\nG, Stacked Deck: take three of the next six. H, Double or Nothing. Z, The Fool, for five Fate: a journey, a jackpot, or a fall. X, The World, for ten: every card at once, and then the wreath.\n\n Its heart is the Fated Vellum.\n\nDominion, Loaded Odds: One blow in three simply misses you, your luck is great, and the creatures you kill leave their spoils twice over.\n\nSneak and use, The Magician: Turns what you look at into something harmless for half a minute. Kill that, and the true one dies.\n\nOn death, Death, Upright: The card means change. You are whole again, and two strong blessings are dealt to you.",
+          "source": "",
+          "icon": "atherium:fools_deck"
+        },
+        {
+          "id": "fields",
+          "name": "Field bosses",
+          "text": "Three great beasts walk the open world. The Storm Stag comes with thunder, the Bone Caravan at night, the Ley Devourer where the Aether is rich. Each can also be called with a greater rite. Each leaves a trophy that makes a piece of gear, and the Stag and the Devourer leave you a spell no desk will teach.",
+          "source": "",
+          "icon": "atherium:storm_antler"
+        },
+        {
+          "id": "powers",
+          "name": "The great powers",
+          "text": "Four things sleep, watch, measure and grow. Their rites stay cold until you have noticed their signs, researched them and disrupted their hold. The journal's Powers page says where you stand with each, and a Star Compass points to the place you need next.\n\nWake them at night with a grand rite. The focus is the middle of the arena: you are kept inside it, an ender pearl is the way out, and if everyone leaves or falls the power goes and the offerings come back. Each fight runs in three movements. Every heavy blow is drawn on the ground before it lands.\n\nThe Sleeper Below is fought in its dreams: be quiet to keep it asleep, find the true nightmares with an Aether Lens, and strike hard when it wakes. The One Beyond can only be hurt properly when its own answer is turned on it: lead a line through one of its anchors. The Pale Architect takes the floor away, and Chalk puts it back; strike the one true figure among the mirrored. The Starless Mother learns how you hurt her, so change weapons, and cure or burn her nests.",
+          "source": "",
+          "icon": "atherium:dreamstone"
+        },
+        {
+          "id": "hearts",
+          "name": "Forging the great workings",
+          "text": "Each of the strong workings is built round a heart made from what bosses leave. The item pages show the recipes.\n\nNinefold Blade, the Crowned Tang: Hollow King, Storm Stag, a diamond.\nCataclysm Staff, the Fallen Ember: a Dreamstone, Ley Devourer, magma.\nTwin Realm Astrolabe, the Twin Sky Heart: all four great powers.\nChronos Scepter, the Stilled Instant: One Beyond, Bone Caravan, a clock.\nThirteenth Hour, the Thirteenth Cog: One Beyond, Hollow King, a clock.\nHall of Glass, the Unbroken Silver: Pale Architect, Ley Devourer, glass.\nStar Cartographer, the Lodestar Core: Starless Mother, Storm Stag, amethyst.\nFool's Deck, the Fated Vellum: Living Library, a Dreamstone, paper.\n\nA Dreamstone comes from the Sleeper Below or from the crater of a called meteor. The Overlap Lens and the Abyssal Censer need no boss.",
+          "source": "",
+          "icon": "atherium:twin_sky_heart"
         },
         {
           "id": "king",
@@ -98,13 +182,118 @@
       ]
     },
     {
+      "id": "path",
+      "title": "The Path",
+      "entries": [
+        {
+          "id": "stage_awakening",
+          "name": "Awakening",
+          "icon": "atherium:apprentice_wand",
+          "source": "",
+          "text": "Wands and your three first spells. Arcane Bolt, Blink and Mana Shield are yours already.\n\nDo all of these to reach the next stage:\n\nA Torn Page: Hold a Manuscript Page. Craft one from paper, lapis lazuli and an amethyst shard, or find one.\n\nSomething to Point With: Carry a wand: two sticks and an amethyst shard in a diagonal.\n\nThe First Word: Right click with your wand to cast a spell."
+        },
+        {
+          "id": "stage_study",
+          "name": "Study",
+          "icon": "atherium:deciphering_desk",
+          "source": "",
+          "text": "The Deciphering Desk teaches cheaper spells, and lesser rites answer you. 25 more mana.\n\nDo all of these to reach the next stage:\n\nReading the Old Hand: Use a Deciphering Desk holding a Manuscript Page, with an ink sac in your off hand.\n\nA Different Light: Craft a focus together with a new crystal, then carry it.\n\nDrawing the Line: Draw a stroke with Chalk (bone meal and a clay ball).\n\nThe First Rite: Work any ritual. Call the Storm needs only a copper ingot and a bucket of water."
+        },
+        {
+          "id": "stage_practice",
+          "name": "Practice",
+          "icon": "atherium:arcane_staff",
+          "source": "",
+          "text": "The Arcane Staff and Necrotic Sceptre answer. Attunement and familiar rites, greater rites, and dearer spells at the desk. 25 more mana.\n\nDo all of these to reach the next stage:\n\nChoosing a Path: Work an Attunement rite to bind yourself to a school.\n\nBoth Hands: Carry an Arcane Staff.\n\nA Working Grimoire: Know ten spells. The desk teaches one for each page.\n\nWhat Went Wrong: Raise the Failed Apprentice with a greater rite, and put them to rest."
+        },
+        {
+          "id": "stage_mastery",
+          "name": "Mastery",
+          "icon": "atherium:ninefold_blade",
+          "source": "",
+          "text": "The Ninefold Blade, the Overlap Lens, the Abyssal Censer, the Call Meteor rite and every spell at the desk. 25 more mana.\n\nDo all of these to reach the next stage:\n\nSecond Nature: Cast one spell fifty times.\n\nNot Alone: Bind a familiar with a rite.\n\nTwo Paths: Attune to a second school.\n\nOut in the Open: Defeat a field boss: the Storm Stag, the Bone Caravan or the Ley Devourer. Call one with a greater rite, or meet one in its weather.\n\nThe King Falls: Find the King's Seat in the Hollow Wood and defeat the Hollow King."
+        },
+        {
+          "id": "stage_beyond",
+          "name": "Beyond",
+          "icon": "atherium:twin_astrolabe",
+          "source": "",
+          "text": "The Twin Realm Astrolabe, the Cataclysm Staff and the other great workings, and the rites that wake the great powers. 25 more mana.\n\nThe capstone deeds:\n\nGrand Arcana: Wield the Ninefold Blade, the Twin Realm Astrolabe or the Cataclysm Staff. Each is built round a heart made from boss drops: see Forging the great workings in the compendium.\n\nThe Great Circle: Work a grand rite.\n\nWhat Sleeps: Sleep, find the Drowned Diary in the Sunken Library's vault, sleep by a Lucid Anchor, then wake the Sleeper Below with its rite and end it.\n\nBefore the Question: Hear the Talking Skull, find the Answer atop the Frozen Clocktower, touch a Standing Stone by day and by night, then open the way and end the One Beyond.\n\nThe Other Measure: Use a Telescope, find the Folio in the Mirage Palace's hidden hoard, break a Standing Stone, then draw the Pale Architect and end it.\n\nWhat Grows: Read the night with an Aether Lens, find the Living Sample in a Failed Laboratory, destroy three brood nests, then invite the Starless Mother and end her."
+        }
+      ]
+    },
+    {
       "id": "items",
       "title": "Items",
       "entries": [
         {
+          "id": "crowned_tang",
+          "name": "item.atherium.crowned_tang",
+          "text": "The heart of the Ninefold Blade.",
+          "source": "",
+          "item": "atherium:crowned_tang",
+          "icon": "atherium:crowned_tang"
+        },
+        {
+          "id": "fallen_ember",
+          "name": "item.atherium.fallen_ember",
+          "text": "The heart of the Cataclysm Staff.",
+          "source": "",
+          "item": "atherium:fallen_ember",
+          "icon": "atherium:fallen_ember"
+        },
+        {
+          "id": "twin_sky_heart",
+          "name": "item.atherium.twin_sky_heart",
+          "text": "The heart of the Twin Realm Astrolabe.",
+          "source": "",
+          "item": "atherium:twin_sky_heart",
+          "icon": "atherium:twin_sky_heart"
+        },
+        {
+          "id": "stilled_instant",
+          "name": "item.atherium.stilled_instant",
+          "text": "The heart of the Chronos Scepter.",
+          "source": "",
+          "item": "atherium:stilled_instant",
+          "icon": "atherium:stilled_instant"
+        },
+        {
+          "id": "thirteenth_cog",
+          "name": "item.atherium.thirteenth_cog",
+          "text": "The heart of the Thirteenth Hour.",
+          "source": "",
+          "item": "atherium:thirteenth_cog",
+          "icon": "atherium:thirteenth_cog"
+        },
+        {
+          "id": "unbroken_silver",
+          "name": "item.atherium.unbroken_silver",
+          "text": "The heart of the Hall of Glass.",
+          "source": "",
+          "item": "atherium:unbroken_silver",
+          "icon": "atherium:unbroken_silver"
+        },
+        {
+          "id": "lodestar_core",
+          "name": "item.atherium.lodestar_core",
+          "text": "The heart of the Star Cartographer.",
+          "source": "",
+          "item": "atherium:lodestar_core",
+          "icon": "atherium:lodestar_core"
+        },
+        {
+          "id": "fated_vellum",
+          "name": "item.atherium.fated_vellum",
+          "text": "The heart of the Fool's Deck.",
+          "source": "",
+          "item": "atherium:fated_vellum",
+          "icon": "atherium:fated_vellum"
+        },
+        {
           "id": "ninefold_blade",
           "name": "item.atherium.ninefold_blade",
-          "text": "The hilt nine flying swords answer to. See the Ninefold Blade in the Guide.",
+          "text": "The hilt nine flying swords answer to. See the Ninefold Blade in the Guide.\n\nDominion, Sword Ward: Shots fired at you are cut from the air, and whatever strikes you by hand is disarmed and thrown back.\n\nSneak and use, Parting Cut: Cuts a line forty blocks long. What stands in it is thrown aside and can barely move, shots vanish, and sea and lava part before closing again.\n\nOn death, Nine Lives: A blow that would kill you breaks one of your eight flying swords instead and leaves you whole. One is forged again each minute.",
           "source": "",
           "item": "atherium:ninefold_blade",
           "icon": "atherium:ninefold_blade"
@@ -112,7 +301,7 @@
         {
           "id": "twin_astrolabe",
           "name": "item.atherium.twin_astrolabe",
-          "text": "The hinge between two worlds. See Realm Collapse in the Guide.",
+          "text": "The hinge between two worlds. See Realm Collapse in the Guide.\n\nDominion, Sun and Moon: By day fire cannot burn you and your wounds close. By night you see, you run, and nothing lesser finds you unless you strike it.\n\nSneak and use, Turn the Heavens: Day becomes night, or night day, and the weather clears.\n\nOn death, The Other Sky: Death comes under one sky, so the other takes its place. You are made whole and those round you are blinded and thrown back.",
           "source": "",
           "item": "atherium:twin_astrolabe",
           "icon": "atherium:twin_astrolabe"
@@ -120,10 +309,66 @@
         {
           "id": "starfall_staff",
           "name": "item.atherium.starfall_staff",
-          "text": "It calls down a star. See Cataclysm in the Guide.",
+          "text": "It calls down a star. See Cataclysm in the Guide.\n\nDominion, Star-forged: Fire, blasts and falls are nothing to you. Lava crusts over under your feet unless you sneak.\n\nSneak and use, Captive Sun: Hangs a small sun where you look. For ten seconds enemies, their shots and loose things are drawn up into orbit round it.\n\nOn death, Supernova: Instead of dying you go off like a star: everything near is burned and flung away, and you remain.",
           "source": "",
           "item": "atherium:starfall_staff",
           "icon": "atherium:starfall_staff"
+        },
+        {
+          "id": "overlap_lens",
+          "name": "item.atherium.overlap_lens",
+          "text": "It writes two Residues onto three at once. See Matrix Overlap in the Guide.\n\nDominion, All-Seeing: Every creature within forty-eight blocks shows through whatever stands between.\n\nSneak and use, Superposition: Lays the enemies round you over one another for fifteen seconds: what harms one harms them all.\n\nOn death, Misplaced: The death meant for you happens to the nearest enemy instead. The great lose a fifth of themselves to it.",
+          "source": "",
+          "item": "atherium:overlap_lens",
+          "icon": "atherium:overlap_lens"
+        },
+        {
+          "id": "chronos_scepter",
+          "name": "item.atherium.chronos_scepter",
+          "text": "It stops the hour round you. See Chronos in the Guide.\n\nDominion, Your Own Time: Shots crawl near you. You walk and dig faster than the world does.\n\nSneak and use, Hasten: Years pass around you: crops and saplings grow, furnaces and stands finish, the young grow up, and enemies wither.\n\nOn death, Unhappen: The blow has not happened. You are whole, your ailments gone, back where you stood a moment ago.",
+          "source": "",
+          "item": "atherium:chronos_scepter",
+          "icon": "atherium:chronos_scepter"
+        },
+        {
+          "id": "abyssal_censer",
+          "name": "item.atherium.abyssal_censer",
+          "text": "Something under the floor likes the smell. See Abyssal Maw in the Guide.\n\nDominion, Devourer: What you kill is swallowed: its goods come straight to your pack, and you take back health and mana.\n\nSneak and use, Hands from Below: Hands rise and hold every enemy within fourteen blocks for six seconds. The great are only slowed.\n\nOn death, Swallowed: The dark takes you before death can, even out of the void, and sets you down whole where you stood before.",
+          "source": "",
+          "item": "atherium:abyssal_censer",
+          "icon": "atherium:abyssal_censer"
+        },
+        {
+          "id": "thirteenth_hour",
+          "name": "item.atherium.thirteenth_hour",
+          "text": "You do not hurt them now. See The Thirteenth Hour in the Guide.\n\nDominion, Borrowed Time: A wound is not taken when it lands but owed, and paid off a little at a time. Each kill forgives half of what is left.\n\nSneak and use, Settle the Debt: Everyone who hurt you in the last minute takes all that they dealt, and you owe nothing.\n\nOn death, The Thirteenth Stroke: Your debt is struck out, and for thirteen seconds you cannot die.",
+          "source": "",
+          "item": "atherium:thirteenth_hour",
+          "icon": "atherium:thirteenth_hour"
+        },
+        {
+          "id": "hall_of_glass",
+          "name": "item.atherium.hall_of_glass",
+          "text": "It shows you, and then it shows you again. See Hall of Glass in the Guide.\n\nDominion, Silvered Skin: Shots turn round and go home. Whoever strikes you by hand takes the whole blow, and you only half of it.\n\nSneak and use, Exchange: Trade places with what you look at and give it your wounds. The great keep their place and take only some.\n\nOn death, Only a Reflection: What died was a reflection. You stand behind your killer, whole, unseen, and lost to everything that hunted you.",
+          "source": "",
+          "item": "atherium:hall_of_glass",
+          "icon": "atherium:hall_of_glass"
+        },
+        {
+          "id": "star_cartographer",
+          "name": "item.atherium.star_cartographer",
+          "text": "Brass, and a star that will not leave the lens. See The Star Cartographer in the Guide.\n\nDominion, Under Every Star: You see by night and no fall hurts you. Stars mark enemies and treasure through walls.\n\nSneak and use, Star Road: Step to wherever you look, up to a hundred and sixty blocks away.\n\nOn death, Return to the Stars: You are drawn up out of harm, made whole, and let down gently.",
+          "source": "",
+          "item": "atherium:star_cartographer",
+          "icon": "atherium:star_cartographer"
+        },
+        {
+          "id": "fools_deck",
+          "name": "item.atherium.fools_deck",
+          "text": "One card is always missing. See The Fool's Deck in the Guide.\n\nDominion, Loaded Odds: One blow in three simply misses you, your luck is great, and the creatures you kill leave their spoils twice over.\n\nSneak and use, The Magician: Turns what you look at into something harmless for half a minute. Kill that, and the true one dies.\n\nOn death, Death, Upright: The card means change. You are whole again, and two strong blessings are dealt to you.",
+          "source": "",
+          "item": "atherium:fools_deck",
+          "icon": "atherium:fools_deck"
         },
         {
           "id": "apprentice_wand",
@@ -177,7 +422,7 @@
           "id": "manuscript_page",
           "name": "item.atherium.manuscript_page",
           "text": "A torn page of spellcraft. Decipher it at a desk with ink in your off hand.",
-          "source": "Dropped by bosses; sold by the Wandering Scholar. Found in Catacomb, the Catacomb's ossuary, Frozen Clocktower, the King's Seat graves, Failed Laboratory, Sunken Library, the Sunken Library's vault, Mirage Palace, Ruined Observatory, Standing Stones, the Wizard's Tower study.",
+          "source": "Dropped by bosses; sold by the Wandering Scholar. Found in Broken Circle, Catacomb, the Catacomb's ossuary, Frozen Clocktower, the King's Seat graves, Failed Laboratory, Sunken Library, the Sunken Library's vault, Mirage Palace, Moon Altar, Ruined Observatory, Standing Stones, Tithe Shrine, the Wizard's Tower study.",
           "item": "atherium:manuscript_page",
           "icon": "atherium:manuscript_page"
         },
@@ -225,7 +470,7 @@
           "id": "chalk",
           "name": "item.atherium.chalk",
           "text": "Draws chalk strokes for ritual circles and runes. 64 strokes to a stick.",
-          "source": "Found in Standing Stones, the Wizard's Tower.",
+          "source": "Found in Broken Circle, Standing Stones, the Wizard's Tower.",
           "item": "atherium:chalk",
           "icon": "atherium:chalk"
         },
@@ -233,7 +478,7 @@
           "id": "mana_flask",
           "name": "item.atherium.mana_flask",
           "text": "Drink for 40 mana.",
-          "source": "Found in the top of the Frozen Clocktower, the heart of the Overgrown Greenhouse, Standing Stones, the Wizard's Tower study.",
+          "source": "Found in the top of the Frozen Clocktower, the heart of the Overgrown Greenhouse, Moon Altar, Standing Stones, the Wizard's Tower study.",
           "item": "atherium:mana_flask",
           "icon": "atherium:mana_flask"
         },
@@ -241,7 +486,7 @@
           "id": "recall_stone",
           "name": "item.atherium.recall_stone",
           "text": "Returns you to your respawn point for 30 mana.",
-          "source": "No way to get this in survival yet.",
+          "source": "",
           "item": "atherium:recall_stone",
           "icon": "atherium:recall_stone"
         },
@@ -249,7 +494,7 @@
           "id": "familiar_whistle",
           "name": "item.atherium.familiar_whistle",
           "text": "Calls your familiars to you.",
-          "source": "No way to get this in survival yet.",
+          "source": "",
           "item": "atherium:familiar_whistle",
           "icon": "atherium:familiar_whistle"
         },
@@ -289,7 +534,7 @@
           "id": "moonstone_pendant",
           "name": "item.atherium.moonstone_pendant",
           "text": "While carried, mana returns faster at night.",
-          "source": "Found in Mirage Palace.",
+          "source": "Found in Mirage Palace, Moon Altar.",
           "item": "atherium:moonstone_pendant",
           "icon": "atherium:moonstone_pendant"
         },
@@ -312,16 +557,16 @@
         {
           "id": "spell_gauntlet",
           "name": "item.atherium.spell_gauntlet",
-          "text": "For casting in melee. Does nothing yet.",
-          "source": "No way to get this in survival yet.",
+          "text": "Casting for close quarters: the blows you land with it set off your chosen spell, and it casts when used too.",
+          "source": "Dropped by the Rune Colossus.",
           "item": "atherium:spell_gauntlet",
           "icon": "atherium:spell_gauntlet"
         },
         {
           "id": "floating_tome",
           "name": "item.atherium.floating_tome",
-          "text": "A book that will cast from its own pages. Does nothing yet.",
-          "source": "No way to get this in survival yet.",
+          "text": "Held in the off hand, it throws bolts from its own pages at what you are fighting, for 4 mana each.",
+          "source": "Dropped by the Living Library.",
           "item": "atherium:floating_tome",
           "icon": "atherium:floating_tome"
         },
@@ -353,7 +598,7 @@
           "id": "memory_salt",
           "name": "item.atherium.memory_salt",
           "text": "Scatter it to erase the region's Imprint.",
-          "source": "Found in the Catacomb's ossuary.",
+          "source": "Found in Broken Circle, the Catacomb's ossuary.",
           "item": "atherium:memory_salt",
           "icon": "atherium:memory_salt"
         },
@@ -361,7 +606,7 @@
           "id": "echo_phial",
           "name": "item.atherium.echo_phial",
           "text": "Bottles a region's Imprint and pours it somewhere else.",
-          "source": "Found in the Sunken Library's vault.",
+          "source": "Found in the Sunken Library's vault, Tithe Shrine.",
           "item": "atherium:echo_phial",
           "icon": "atherium:echo_phial"
         },
@@ -408,7 +653,7 @@
         {
           "id": "mirror_ward",
           "name": "item.atherium.mirror_ward",
-          "text": "A shield. It blocks like any shield.",
+          "text": "A shield. Arrows and other missiles it stops fly back the way you look.",
           "source": "Found in Mirage Palace.",
           "item": "atherium:mirror_ward",
           "icon": "atherium:mirror_ward"
@@ -416,15 +661,15 @@
         {
           "id": "rune_bulwark",
           "name": "item.atherium.rune_bulwark",
-          "text": "A shield. Its own power is not made yet.",
-          "source": "No way to get this in survival yet.",
+          "text": "A shield. A blow taken on it casts your chosen spell, once in five seconds at most.",
+          "source": "",
           "item": "atherium:rune_bulwark",
           "icon": "atherium:rune_bulwark"
         },
         {
           "id": "living_bark_shield",
           "name": "item.atherium.living_bark_shield",
-          "text": "A shield. Its own power is not made yet.",
+          "text": "A shield of living wood. It grows back while you hold it.",
           "source": "Found in the heart of the Overgrown Greenhouse.",
           "item": "atherium:living_bark_shield",
           "icon": "atherium:living_bark_shield"
@@ -433,7 +678,7 @@
           "id": "suture_thread",
           "name": "item.atherium.suture_thread",
           "text": "Will treat a Scar. Does nothing yet.",
-          "source": "No way to get this in survival yet.",
+          "source": "",
           "item": "atherium:suture_thread",
           "icon": "atherium:suture_thread"
         },
@@ -441,14 +686,14 @@
           "id": "quiet_bell",
           "name": "item.atherium.quiet_bell",
           "text": "Will warn of a wild surge. Does nothing yet.",
-          "source": "No way to get this in survival yet.",
+          "source": "Dropped by the Failed Apprentice.",
           "item": "atherium:quiet_bell",
           "icon": "atherium:quiet_bell"
         },
         {
           "id": "hollow_crown_core",
           "name": "item.atherium.hollow_crown_core",
-          "text": "What is left of the Hollow King's crown. No use yet.",
+          "text": "What is left of the Hollow King's crown. Make it whole with gold: the Hollow Crown.",
           "source": "Dropped by the Hollow King.",
           "item": "atherium:hollow_crown_core",
           "icon": "atherium:hollow_crown_core"
@@ -456,7 +701,7 @@
         {
           "id": "rewind_core",
           "name": "item.atherium.rewind_core",
-          "text": "A core of the One Beyond. No use yet.",
+          "text": "A core of the One Beyond. With gold and a clock it becomes the Causal Band.",
           "source": "Dropped by the One Beyond. Found in the top of the Frozen Clocktower.",
           "item": "atherium:rewind_core",
           "icon": "atherium:rewind_core"
@@ -464,7 +709,7 @@
         {
           "id": "folding_staff_part",
           "name": "item.atherium.folding_staff_part",
-          "text": "A part from the Pale Architect. No use yet.",
+          "text": "A part from the Pale Architect. With amethyst and a stick it becomes the Folding Staff.",
           "source": "Dropped by the Pale Architect.",
           "item": "atherium:folding_staff_part",
           "icon": "atherium:folding_staff_part"
@@ -472,18 +717,146 @@
         {
           "id": "dreamstone",
           "name": "item.atherium.dreamstone",
-          "text": "Taken from the Sleeper Below. Offered in the Call Meteor ritual.",
-          "source": "Dropped by the Sleeper Below.",
+          "text": "Taken from the Sleeper Below, or from the crater of a called meteor. String and feathers make it a Dreamcatcher.",
+          "source": "Dropped by the Sleeper Below, and left by a called meteor.",
           "item": "atherium:dreamstone",
           "icon": "atherium:dreamstone"
         },
         {
           "id": "symbiote_gear",
           "name": "item.atherium.symbiote_gear",
-          "text": "A living part from the Starless Mother. No use yet.",
+          "text": "A living part from the Starless Mother. Leather gives it a body: the Symbiote Mantle.",
           "source": "Dropped by the Starless Mother.",
           "item": "atherium:symbiote_gear",
           "icon": "atherium:symbiote_gear"
+        },
+        {
+          "id": "astral_core",
+          "name": "item.atherium.astral_core",
+          "text": "The last piece of the Astral Leviathan. Nothing is forged from it yet.",
+          "source": "Falls when the Astral Leviathan does.",
+          "item": "atherium:astral_core",
+          "icon": "atherium:astral_core"
+        },
+        {
+          "id": "storm_antler",
+          "name": "item.atherium.storm_antler",
+          "text": "From the Storm Stag. With copper and amethyst it becomes the Stormcaller Horn.",
+          "source": "Dropped by the Storm Stag.",
+          "item": "atherium:storm_antler",
+          "icon": "atherium:storm_antler"
+        },
+        {
+          "id": "caravan_bell",
+          "name": "item.atherium.caravan_bell",
+          "text": "From the Bone Caravan. With bone and iron it becomes the Grave Bell.",
+          "source": "Dropped by the Bone Caravan.",
+          "item": "atherium:caravan_bell",
+          "icon": "atherium:caravan_bell"
+        },
+        {
+          "id": "ley_heart",
+          "name": "item.atherium.ley_heart",
+          "text": "From the Ley Devourer. On a string it becomes the Ley Heart Pendant.",
+          "source": "Dropped by the Ley Devourer.",
+          "item": "atherium:ley_heart",
+          "icon": "atherium:ley_heart"
+        },
+        {
+          "id": "causal_band",
+          "name": "item.atherium.causal_band",
+          "text": "Carry it. A blow that would kill you is undone, and you are put back where you stood a few seconds ago. It then rests for five minutes.",
+          "source": "",
+          "item": "atherium:causal_band",
+          "icon": "atherium:causal_band"
+        },
+        {
+          "id": "dreamcatcher",
+          "name": "item.atherium.dreamcatcher",
+          "text": "Carry it, crouch and keep still: you cannot be seen, and what was hunting you loses you.",
+          "source": "",
+          "item": "atherium:dreamcatcher",
+          "icon": "atherium:dreamcatcher"
+        },
+        {
+          "id": "ley_heart_pendant",
+          "name": "item.atherium.ley_heart_pendant",
+          "text": "Carry it: your mana returns half as fast again.",
+          "source": "",
+          "item": "atherium:ley_heart_pendant",
+          "icon": "atherium:ley_heart_pendant"
+        },
+        {
+          "id": "stormcaller_horn",
+          "name": "item.atherium.stormcaller_horn",
+          "text": "Use it to call lightning on the place you are looking at, for 15 mana. It does not set fires.",
+          "source": "",
+          "item": "atherium:stormcaller_horn",
+          "icon": "atherium:stormcaller_horn"
+        },
+        {
+          "id": "grave_bell",
+          "name": "item.atherium.grave_bell",
+          "text": "Use it to ring two bone archers up for half a minute, for 20 mana.",
+          "source": "",
+          "item": "atherium:grave_bell",
+          "icon": "atherium:grave_bell"
+        },
+        {
+          "id": "folding_staff",
+          "name": "item.atherium.folding_staff",
+          "text": "A focus as strong as a staff. Sneak and use it to step through a wall, up to ten blocks.",
+          "source": "",
+          "item": "atherium:folding_staff",
+          "icon": "atherium:folding_staff"
+        },
+        {
+          "id": "hollow_crown",
+          "name": "item.atherium.hollow_crown",
+          "text": "Worn, the undead leave you be until you strike them, and Raise Dead raises four.",
+          "source": "",
+          "item": "atherium:hollow_crown",
+          "icon": "atherium:hollow_crown"
+        },
+        {
+          "id": "symbiote_mantle",
+          "name": "item.atherium.symbiote_mantle",
+          "text": "Worn, it hardens against the kind of harm that last hurt you: blades, arrows, fire, magic or blasts.",
+          "source": "",
+          "item": "atherium:symbiote_mantle",
+          "icon": "atherium:symbiote_mantle"
+        },
+        {
+          "id": "drowned_diary",
+          "name": "item.atherium.drowned_diary",
+          "text": "Research on the Sleeper Below.",
+          "source": "Found in the Sunken Library's vault.",
+          "item": "atherium:drowned_diary",
+          "icon": "atherium:drowned_diary"
+        },
+        {
+          "id": "backwards_answer",
+          "name": "item.atherium.backwards_answer",
+          "text": "Research on the One Beyond.",
+          "source": "Found in the top of the Frozen Clocktower.",
+          "item": "atherium:backwards_answer",
+          "icon": "atherium:backwards_answer"
+        },
+        {
+          "id": "surveyors_folio",
+          "name": "item.atherium.surveyors_folio",
+          "text": "Research on the Pale Architect.",
+          "source": "Found in the Mirage Palace's hidden hoard.",
+          "item": "atherium:surveyors_folio",
+          "icon": "atherium:surveyors_folio"
+        },
+        {
+          "id": "living_sample",
+          "name": "item.atherium.living_sample",
+          "text": "Research on the Starless Mother.",
+          "source": "Found in Failed Laboratory.",
+          "item": "atherium:living_sample",
+          "icon": "atherium:living_sample"
         }
       ]
     },
@@ -502,7 +875,7 @@
         {
           "id": "ritual_focus",
           "name": "block.atherium.ritual_focus",
-          "text": "The centre of a ritual. Use it once the chalk and offerings are ready.",
+          "text": "The centre of a ritual. Use it once the circle and offerings are ready. See Rituals in the Guide.",
           "source": "",
           "item": "atherium:ritual_focus",
           "icon": "atherium:ritual_focus"
@@ -510,8 +883,8 @@
         {
           "id": "ritual_pillar",
           "name": "block.atherium.ritual_pillar",
-          "text": "A carved column. Stacked pillars join into one. Decoration for ritual sites.",
-          "source": "No way to get this in survival yet.",
+          "text": "A carved column. Greater and grand rites need them standing round the circle.",
+          "source": "Found in Moon Altar.",
           "item": "atherium:ritual_pillar",
           "icon": "atherium:ritual_pillar"
         },
@@ -526,8 +899,8 @@
         {
           "id": "witness_candle",
           "name": "block.atherium.witness_candle",
-          "text": "Gives light, and near a ritual tells you why it failed.",
-          "source": "Found in the Wizard's Tower.",
+          "text": "Gives light. Near a rite, it halves the harm intruders do to the circle.",
+          "source": "Found in Broken Circle, the Wizard's Tower.",
           "item": "atherium:witness_candle",
           "icon": "atherium:witness_candle"
         },
@@ -623,7 +996,7 @@
           "id": "telescope",
           "name": "block.atherium.telescope",
           "text": "Use it to read the sky.",
-          "source": "No way to get this in survival yet.",
+          "source": "Stands in the Ruined Observatory.",
           "item": "atherium:telescope",
           "icon": "atherium:telescope"
         },
@@ -639,7 +1012,7 @@
           "id": "standing_stone",
           "name": "block.atherium.standing_stone",
           "text": "Use it to hear how much Aether the land holds.",
-          "source": "No way to get this in survival yet.",
+          "source": "Stands in rings of old stones.",
           "item": "atherium:standing_stone",
           "icon": "atherium:standing_stone"
         },
@@ -655,7 +1028,7 @@
           "id": "withered_wood",
           "name": "block.atherium.withered_wood",
           "text": "The dead wood of the Hollow Wood.",
-          "source": "No way to get this in survival yet.",
+          "source": "The trees of the Hollow Wood.",
           "item": "atherium:withered_wood",
           "icon": "atherium:withered_wood"
         },
@@ -663,7 +1036,7 @@
           "id": "talking_skull",
           "name": "block.atherium.talking_skull",
           "text": "Use it and it talks.",
-          "source": "No way to get this in survival yet.",
+          "source": "Lies in the Catacomb.",
           "item": "atherium:talking_skull",
           "icon": "atherium:talking_skull"
         },
@@ -671,7 +1044,7 @@
           "id": "stilled_hourglass",
           "name": "block.atherium.stilled_hourglass",
           "text": "Everything near it moves slowly.",
-          "source": "No way to get this in survival yet.",
+          "source": "In the Frozen Clocktower.",
           "item": "atherium:stilled_hourglass",
           "icon": "atherium:stilled_hourglass"
         },
@@ -679,7 +1052,7 @@
           "id": "racing_hourglass",
           "name": "block.atherium.racing_hourglass",
           "text": "Everything near it moves quickly.",
-          "source": "No way to get this in survival yet.",
+          "source": "In the Frozen Clocktower.",
           "item": "atherium:racing_hourglass",
           "icon": "atherium:racing_hourglass"
         },
@@ -687,7 +1060,7 @@
           "id": "mirage_sandstone",
           "name": "block.atherium.mirage_sandstone",
           "text": "Looks like stone and is not there.",
-          "source": "No way to get this in survival yet.",
+          "source": "Part of the Mirage Palace.",
           "item": "atherium:mirage_sandstone",
           "icon": "atherium:mirage_sandstone"
         },
@@ -695,9 +1068,33 @@
           "id": "broken_reactor",
           "name": "block.atherium.broken_reactor",
           "text": "Leaks Entropy into the region.",
-          "source": "No way to get this in survival yet.",
+          "source": "In the Failed Laboratory.",
           "item": "atherium:broken_reactor",
           "icon": "atherium:broken_reactor"
+        },
+        {
+          "id": "lucid_anchor",
+          "name": "block.atherium.lucid_anchor",
+          "text": "Holds a dreamer steady. Sleep beside one to disrupt the Sleeper; in its fight, anchors slow its waking.",
+          "source": "",
+          "item": "atherium:lucid_anchor",
+          "icon": "atherium:lucid_anchor"
+        },
+        {
+          "id": "brood_nest",
+          "name": "block.atherium.brood_nest",
+          "text": "Something of hers, growing. Burn it, cure it with bone meal, an Aether Bloom or glowstone dust, or break it.",
+          "source": "Comes up near those who look into the Starless Mother.",
+          "item": "atherium:brood_nest",
+          "icon": "atherium:brood_nest"
+        },
+        {
+          "id": "astral_stone",
+          "name": "block.atherium.astral_stone",
+          "text": "The dark violet rock of the Astral Wastes.",
+          "source": "Dug from the ground of the Astral Wastes.",
+          "item": "atherium:astral_stone",
+          "icon": "atherium:astral_stone"
         }
       ]
     },
@@ -757,14 +1154,21 @@
         {
           "id": "ice_bridge",
           "name": "spell.atherium.ice_bridge",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Lay a path of ice ahead of you. It lasts twenty seconds.",
           "source": "School: Elementalism.",
           "texture": "atherium:textures/gui/spell/ice_bridge.png"
         },
         {
+          "id": "chain_lightning",
+          "name": "spell.atherium.chain_lightning",
+          "text": "Lightning that leaps from foe to foe. Learnt from the Storm Stag.",
+          "source": "School: Elementalism.",
+          "texture": "atherium:textures/gui/spell/chain_lightning.png"
+        },
+        {
           "id": "stone_pillar",
           "name": "spell.atherium.stone_pillar",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Raise a column of stone, and whatever stands on the spot with it.",
           "source": "School: Elementalism.",
           "texture": "atherium:textures/gui/spell/stone_pillar.png"
         },
@@ -792,14 +1196,14 @@
         {
           "id": "spore_cloud",
           "name": "spell.atherium.spore_cloud",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Leave a cloud that poisons and slows. Learnt from the Starless Mother.",
           "source": "School: Verdancy.",
           "texture": "atherium:textures/gui/spell/spore_cloud.png"
         },
         {
           "id": "vine_swing",
           "name": "spell.atherium.vine_swing",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Haul yourself to where you look on a vine, and land softly.",
           "source": "School: Verdancy.",
           "texture": "atherium:textures/gui/spell/vine_swing.png"
         },
@@ -813,7 +1217,7 @@
         {
           "id": "raise_dead",
           "name": "spell.atherium.raise_dead",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Call up the dead to fight for you for half a minute. Learnt from the Hollow King.",
           "source": "School: Necromancy.",
           "texture": "atherium:textures/gui/spell/raise_dead.png"
         },
@@ -841,14 +1245,14 @@
         {
           "id": "stasis_bubble",
           "name": "spell.atherium.stasis_bubble",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Stop what is caught in it, and the arrows with it, for five seconds.",
           "source": "School: Chronomancy.",
           "texture": "atherium:textures/gui/spell/stasis_bubble.png"
         },
         {
           "id": "rewind",
           "name": "spell.atherium.rewind",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Go back to where you were five seconds ago, keeping the better health. Learnt from the One Beyond.",
           "source": "School: Chronomancy.",
           "texture": "atherium:textures/gui/spell/rewind.png"
         },
@@ -876,7 +1280,7 @@
         {
           "id": "meteor",
           "name": "spell.atherium.meteor",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Drop a small burning star on what you look at. It spares the ground.",
           "source": "School: Astral.",
           "texture": "atherium:textures/gui/spell/meteor.png"
         },
@@ -897,7 +1301,7 @@
         {
           "id": "decoy",
           "name": "spell.atherium.decoy",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Leave a copy of yourself for monsters to hunt, and slip away unseen. Learnt from the Sleeper Below.",
           "source": "School: Illusion.",
           "texture": "atherium:textures/gui/spell/decoy.png"
         },
@@ -911,7 +1315,7 @@
         {
           "id": "phantom_bridge",
           "name": "spell.atherium.phantom_bridge",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "A bridge of nothing much, up or down as you look. It lasts ten seconds.",
           "source": "School: Illusion.",
           "texture": "atherium:textures/gui/spell/phantom_bridge.png"
         },
@@ -939,7 +1343,7 @@
         {
           "id": "ward_area",
           "name": "spell.atherium.ward_area",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Mark a circle monsters and their arrows cannot cross. Learnt from the Ley Devourer.",
           "source": "School: Thaumaturgy.",
           "texture": "atherium:textures/gui/spell/ward_area.png"
         },
@@ -953,7 +1357,7 @@
         {
           "id": "void_door",
           "name": "spell.atherium.void_door",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Step through whatever is in the way. Learnt from the Pale Architect.",
           "source": "School: Occult.",
           "texture": "atherium:textures/gui/spell/void_door.png"
         },
@@ -1030,21 +1434,21 @@
         {
           "id": "ore_whisper",
           "name": "spell.atherium.ore_whisper",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Hear the nearest ore and see which way it lies.",
           "source": "School: Thaumaturgy.",
           "texture": "atherium:textures/gui/spell/ore_whisper.png"
         },
         {
           "id": "pocket_crafting",
           "name": "spell.atherium.pocket_crafting",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Open a crafting table from nowhere.",
           "source": "School: Thaumaturgy.",
           "texture": "atherium:textures/gui/spell/pocket_crafting.png"
         },
         {
           "id": "sort_chest",
           "name": "spell.atherium.sort_chest",
-          "text": "Not made yet: casting it does nothing.",
+          "text": "Stack and order the chest you look at.",
           "source": "School: Thaumaturgy.",
           "texture": "atherium:textures/gui/spell/sort_chest.png"
         }
@@ -1155,21 +1559,21 @@
         {
           "id": "ley_devourer",
           "name": "entity.atherium.ley_devourer",
-          "text": "Field boss. Drains the land to heal; weak where Aether is low.",
+          "text": "Field boss. Drains the land to heal; weak where Aether is low. Leaves a Ley Heart and teaches Ward Area.",
           "source": "",
           "icon": "atherium:ley_devourer_spawn_egg"
         },
         {
           "id": "storm_stag",
           "name": "entity.atherium.storm_stag",
-          "text": "Field boss. Charges, and calls lightning on marked ground.",
+          "text": "Field boss. Charges, and calls lightning on marked ground. Leaves an antler and teaches Chain Lightning.",
           "source": "",
           "icon": "atherium:storm_stag_spawn_egg"
         },
         {
           "id": "bone_caravan",
           "name": "entity.atherium.bone_caravan",
-          "text": "Field boss. Calls skeletons and stomps.",
+          "text": "Field boss. Calls skeletons and stomps. Leaves its bell.",
           "source": "",
           "icon": "atherium:bone_caravan_spawn_egg"
         },
@@ -1204,30 +1608,86 @@
         {
           "id": "one_beyond",
           "name": "entity.atherium.one_beyond",
-          "text": "Boss. Strikes where you were before you see why.",
+          "text": "Great power. Its effects come before their causes. Turn its lines on its own anchors.",
           "source": "",
           "icon": "atherium:one_beyond_spawn_egg"
         },
         {
           "id": "pale_architect",
           "name": "entity.atherium.pale_architect",
-          "text": "Boss. Turns you around it and throws shards.",
+          "text": "Great power. It redraws the floor. Chalk mends it; find the true one among its images.",
           "source": "",
           "icon": "atherium:pale_architect_spawn_egg"
         },
         {
           "id": "sleeper_below",
           "name": "entity.atherium.sleeper_below",
-          "text": "Boss. Sleeps until noise or harm wakes it.",
+          "text": "Great power. Fought while it dreams, and while it wakes.",
           "source": "",
           "icon": "atherium:sleeper_below_spawn_egg"
         },
         {
           "id": "starless_mother",
           "name": "entity.atherium.starless_mother",
-          "text": "Boss. Resists whatever hurts her most.",
+          "text": "Great power. She learns what hurts her, and her nests feed her.",
           "source": "",
           "icon": "atherium:starless_mother_spawn_egg"
+        },
+        {
+          "id": "astral_leviathan",
+          "name": "entity.atherium.astral_leviathan",
+          "text": "Great power, and a fight for many, in three parts. It sweeps, breathes and calls down stars; then it feeds, and four anchors rise that you can wake; then its shell breaks and its core turns behind three rings. Break the rings, then end it before the Last Eclipse.",
+          "source": "",
+          "icon": "atherium:astral_leviathan_spawn_egg"
+        },
+        {
+          "id": "astral_anchor",
+          "name": "entity.atherium.astral_anchor",
+          "text": "Use to wake it. Under its dome gravity holds. All four at once lay the Leviathan bare.",
+          "source": "",
+          "icon": "atherium:astral_anchor_spawn_egg"
+        },
+        {
+          "id": "meteorite",
+          "name": "entity.atherium.meteorite",
+          "text": "A stone the Leviathan threw down. It can be broken.",
+          "source": "",
+          "icon": "atherium:meteorite_spawn_egg"
+        },
+        {
+          "id": "cosmic_tendril",
+          "name": "entity.atherium.cosmic_tendril",
+          "text": "An arm left standing out of the ground. It can be cut down.",
+          "source": "",
+          "icon": "atherium:cosmic_tendril_spawn_egg"
+        },
+        {
+          "id": "celestial_marker",
+          "name": "entity.atherium.celestial_marker",
+          "text": "The far light the Leviathan drinks from. Break it before it has drunk.",
+          "source": "",
+          "icon": "atherium:celestial_marker_spawn_egg"
+        },
+        {
+          "id": "tithe_keeper",
+          "name": "entity.atherium.tithe_keeper",
+          "text": "Passive. Answers Strike a Bargain, trades from its pack for three minutes and leaves. Raise a hand to it and it leaves at once.",
+          "source": "",
+          "icon": "atherium:tithe_keeper_spawn_egg"
+        },
+        {
+          "id": "astral_orb",
+          "name": "entity.atherium.astral_orb",
+          "text": "A slow light the Leviathan lets go. Strike it before it reaches you.",
+          "source": "",
+          "icon": "atherium:astral_orb_spawn_egg"
+        },
+        {
+          "id": "nightmare",
+          "name": "entity.atherium.nightmare",
+          "text": "Something the Sleeper dreams. The false ones burst; an Aether Lens shows the true.",
+          "source": "",
+          "icon": "atherium:nightmare_spawn_egg"
         },
         {
           "id": "cat",
@@ -1278,46 +1738,356 @@
       "title": "Rituals",
       "entries": [
         {
-          "id": "call_meteor",
-          "name": "Call Meteor",
+          "id": "sanctify",
+          "name": "Sanctify",
           "icon": "atherium:ritual_focus",
           "source": "",
-          "text": "Calls a strike from above.\n\nOfferings, one to a pedestal: Fire Charge, Iron Block, Dreamstone.\nChalk strokes needed: 8."
+          "ritual": "atherium:sanctify",
+          "text": "Clears the Entropy and Imprint from the land around.\n\nOfferings, one to a pedestal: Glowstone Dust, Quartz.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
         },
         {
           "id": "clear_weather",
-          "name": "Clear Weather",
+          "name": "Clear Skies",
           "icon": "atherium:ritual_focus",
           "source": "",
-          "text": "Clears the sky.\n\nOfferings, one to a pedestal: Sunflower, Feather.\nChalk strokes needed: 8."
+          "ritual": "atherium:clear_weather",
+          "text": "Clears the sky.\n\nOfferings, one to a pedestal: Sunflower, Feather.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
         },
         {
-          "id": "forge_echo_ring",
-          "name": "Forge Echo Ring",
-          "icon": "atherium:echo_ring",
+          "id": "storm",
+          "name": "Call the Storm",
+          "icon": "atherium:ritual_focus",
           "source": "",
-          "text": "Forges an Echo Ring.\n\nOfferings, one to a pedestal: Gold Ingot, Echo Shard.\nChalk strokes needed: 8."
+          "ritual": "atherium:storm",
+          "text": "Brings a thunderstorm. You get the bucket back.\n\nOfferings, one to a pedestal: Copper Ingot, Water Bucket.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bloom",
+          "name": "Bloom",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:bloom",
+          "text": "Crops, saplings and turf for fourteen blocks around grow.\n\nOfferings, one to a pedestal: Bone Meal, Moss Block.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
         },
         {
           "id": "forgetting",
           "name": "Forgetting",
           "icon": "atherium:ritual_focus",
           "source": "",
-          "text": "Clears your Forbidden Knowledge.\n\nOfferings, one to a pedestal: Milk Bucket, Manuscript Page.\nChalk strokes needed: 8."
+          "ritual": "atherium:forgetting",
+          "text": "Clears your Forbidden Knowledge and your Entropy. You get the bucket back.\n\nOfferings, one to a pedestal: Milk Bucket, Manuscript Page.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
         },
         {
-          "id": "sanctify",
-          "name": "Sanctify",
-          "icon": "atherium:ritual_focus",
+          "id": "forge_echo_ring",
+          "name": "Forge the Echo Ring",
+          "icon": "atherium:echo_ring",
           "source": "",
-          "text": "Clears the region's Entropy and Imprint.\n\nOfferings, one to a pedestal: Glowstone Dust, Quartz.\nChalk strokes needed: 8."
+          "ritual": "atherium:forge_echo_ring",
+          "text": "Forges an Echo Ring.\n\nOfferings, one to a pedestal: Gold Ingot, Echo Shard.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
         },
         {
-          "id": "storm",
-          "name": "Storm",
+          "id": "attune_arcana",
+          "name": "Attune: Arcana",
           "icon": "atherium:ritual_focus",
           "source": "",
-          "text": "Calls a thunderstorm.\n\nOfferings, one to a pedestal: Copper Ingot, Water Bucket.\nChalk strokes needed: 8."
+          "ritual": "atherium:attune_arcana",
+          "text": "Attunes you to Arcana. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Lapis Block, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_elementalism",
+          "name": "Attune: Elementalism",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_elementalism",
+          "text": "Attunes you to Elementalism. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Blaze Powder, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_verdancy",
+          "name": "Attune: Verdancy",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_verdancy",
+          "text": "Attunes you to Verdancy. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Moss Block, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_necromancy",
+          "name": "Attune: Necromancy",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_necromancy",
+          "text": "Attunes you to Necromancy. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Bone Block, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_chronomancy",
+          "name": "Attune: Chronomancy",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_chronomancy",
+          "text": "Attunes you to Chronomancy. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Clock, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_astral",
+          "name": "Attune: Astral",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_astral",
+          "text": "Attunes you to Astral. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Spyglass, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_illusion",
+          "name": "Attune: Illusion",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_illusion",
+          "text": "Attunes you to Illusion. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Fermented Spider Eye, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_thaumaturgy",
+          "name": "Attune: Thaumaturgy",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_thaumaturgy",
+          "text": "Attunes you to Thaumaturgy. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Redstone Block, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "attune_occult",
+          "name": "Attune: Occult",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:attune_occult",
+          "text": "Attunes you to Occult. You may hold two schools; a third loosens the oldest.\n\nOfferings, one to a pedestal: Ender Eye, Amethyst Shard.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_cat",
+          "name": "Bind: Cat",
+          "icon": "atherium:cat_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_cat",
+          "text": "Calls a cat that will follow you.\n\nOfferings, one to a pedestal: Cod, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_raven",
+          "name": "Bind: Raven",
+          "icon": "atherium:raven_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_raven",
+          "text": "Calls a raven that will follow you.\n\nOfferings, one to a pedestal: Wheat Seeds, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_imp",
+          "name": "Bind: Imp",
+          "icon": "atherium:imp_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_imp",
+          "text": "Calls an imp that will follow you.\n\nOfferings, one to a pedestal: Magma Cream, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_spore_sprite",
+          "name": "Bind: Spore Sprite",
+          "icon": "atherium:spore_sprite_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_spore_sprite",
+          "text": "Calls a spore sprite that will follow you.\n\nOfferings, one to a pedestal: Brown Mushroom, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_clockwork_owl",
+          "name": "Bind: Clockwork Owl",
+          "icon": "atherium:clockwork_owl_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_clockwork_owl",
+          "text": "Calls a clockwork owl that will follow you.\n\nOfferings, one to a pedestal: Copper Ingot, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "bind_void_thing",
+          "name": "Bind: Void Thing",
+          "icon": "atherium:void_thing_spawn_egg",
+          "source": "",
+          "ritual": "atherium:bind_void_thing",
+          "text": "Calls a void thing that will follow you.\n\nOfferings, one to a pedestal: Ender Pearl, Gold Ingot.\n\nLesser rite, from the stage of Practice. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "call_apprentice",
+          "name": "Call the Failed Apprentice",
+          "icon": "atherium:failed_apprentice_spawn_egg",
+          "source": "",
+          "ritual": "atherium:call_apprentice",
+          "text": "Raises the Failed Apprentice. Be ready to fight.\n\nOfferings, one to a pedestal: Manuscript Page, Book, Ink Sac.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "wake_library",
+          "name": "Wake the Living Library",
+          "icon": "atherium:living_library_spawn_egg",
+          "source": "",
+          "ritual": "atherium:wake_library",
+          "text": "Wakes the Living Library.\n\nOfferings, one to a pedestal: Bookshelf, Bookshelf, Manuscript Page.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "raise_colossus",
+          "name": "Raise the Rune Colossus",
+          "icon": "atherium:rune_colossus_spawn_egg",
+          "source": "",
+          "ritual": "atherium:raise_colossus",
+          "text": "Raises the Rune Colossus.\n\nOfferings, one to a pedestal: Iron Block, Iron Block, Amethyst Block.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "call_stag",
+          "name": "Call the Storm Stag",
+          "icon": "atherium:storm_stag_spawn_egg",
+          "source": "",
+          "ritual": "atherium:call_stag",
+          "text": "Calls the Storm Stag. It teaches Chain Lightning when it falls.\n\nOfferings, one to a pedestal: Lightning Rod, Copper Block, Feather. Under open sky.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "call_caravan",
+          "name": "Call the Bone Caravan",
+          "icon": "atherium:bone_caravan_spawn_egg",
+          "source": "",
+          "ritual": "atherium:call_caravan",
+          "text": "Calls the Bone Caravan.\n\nOfferings, one to a pedestal: Bone Block, Bone Block, Lantern. Only at night.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "call_devourer",
+          "name": "Call the Ley Devourer",
+          "icon": "atherium:ley_devourer_spawn_egg",
+          "source": "",
+          "ritual": "atherium:call_devourer",
+          "text": "Calls the Ley Devourer. It teaches Ward Area when it falls.\n\nOfferings, one to a pedestal: Amethyst Block, Ender Pearl, Glowstone Dust.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "hasten_dawn",
+          "name": "Hasten the Dawn",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:hasten_dawn",
+          "text": "Spends the rest of the night in a breath.\n\nOfferings, one to a pedestal: Clock, Torch. Only at night.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "draw_night",
+          "name": "Draw Down the Night",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:draw_night",
+          "text": "Brings the evening on at once.\n\nOfferings, one to a pedestal: Clock, Coal. Only by day.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "strike_bargain",
+          "name": "Strike a Bargain",
+          "icon": "atherium:tithe_keeper_spawn_egg",
+          "source": "",
+          "ritual": "atherium:strike_bargain",
+          "text": "Calls the Tithe Keeper, who trades for three minutes and goes. Never the same pack twice.\n\nOfferings, one to a pedestal: Emerald, Gold Ingot.\n\nLesser rite, from the stage of Study. A ring of 16 chalk strokes, two blocks out from the focus. About 8 seconds."
+        },
+        {
+          "id": "hallow_ground",
+          "name": "Hallow the Ground",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:hallow_ground",
+          "text": "For three days nothing hostile is born within 32 blocks, and what is there is thrown out. Breaking the focus ends it.\n\nOfferings, one to a pedestal: Lantern, Iron Block, Gold Ingot.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "recall_lost",
+          "name": "Recall the Lost",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:recall_lost",
+          "text": "Brings back the last companion of yours that died: a tamed animal, a steed or a familiar. What it carried stays lost.\n\nOfferings, one to a pedestal: Soul Lantern, Golden Apple, Bone. Only at night.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "moonlit_vigil",
+          "name": "Keep the Moonlit Vigil",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:moonlit_vigil",
+          "text": "For a day and a night, everyone in the circle holds 50 more mana and gets it back half again as fast. Each one more who keeps it makes it last longer.\n\nOfferings, one to a pedestal: Amethyst Block, Phantom Membrane, Glass Bottle. Only at night. Under open sky. Under a full moon.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "dream_winter",
+          "name": "Dream of Winter",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:dream_winter",
+          "text": "The land for 32 blocks around becomes snowfield: snow lies and water freezes, for good.\n\nOfferings, one to a pedestal: Amethyst Block, Snow Block.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "dream_blossom",
+          "name": "Dream of Blossom",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:dream_blossom",
+          "text": "The land for 32 blocks around becomes cherry grove, strewn with petals, for good.\n\nOfferings, one to a pedestal: Amethyst Block, Cherry Sapling.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "dream_jungle",
+          "name": "Dream of the Jungle",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:dream_jungle",
+          "text": "The land for 32 blocks around becomes jungle, thick with ferns, for good.\n\nOfferings, one to a pedestal: Amethyst Block, Vine.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "dream_desert",
+          "name": "Dream of the Desert",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:dream_desert",
+          "text": "The land for 32 blocks around becomes desert: turf turns to sand and no rain falls, for good.\n\nOfferings, one to a pedestal: Amethyst Block, Cactus.\n\nGreater rite, from the stage of Practice. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "dream_spores",
+          "name": "Dream of Spores",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:dream_spores",
+          "text": "The land for 32 blocks around becomes mushroom field, where no monster is born, for good.\n\nOfferings, one to a pedestal: Amethyst Block, Red Mushroom Block.\n\nGreater rite, from the stage of Mastery. A wider ring of chalk, three blocks out, and four pillars two blocks tall standing just outside its corners. About 22 seconds, and things come to break it."
+        },
+        {
+          "id": "raise_skyrock",
+          "name": "Raise a Skyrock",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:raise_skyrock",
+          "text": "A small island rises 26 blocks over the focus, with a tree, a pool and a vine to climb by.\n\nOfferings, one to a pedestal: Grass Block, Phantom Membrane, Oak Sapling. Under open sky.\n\nGrand rite, from the stage of Mastery. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
+        },
+        {
+          "id": "call_meteor",
+          "name": "Call Meteor",
+          "icon": "atherium:ritual_focus",
+          "source": "",
+          "ritual": "atherium:call_meteor",
+          "text": "Calls a star down some fifty blocks the way you are facing. It levels what it lands on and leaves ore, and a Dreamstone, in the crater. Stand with your back to anything you love.\n\nOfferings, one to a pedestal: Fire Charge, Iron Block, Diamond. Only at night. Under open sky.\n\nGrand rite, from the stage of Mastery. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
+        },
+        {
+          "id": "wake_sleeper",
+          "name": "Wake the Sleeper Below",
+          "icon": "atherium:sleeper_below_spawn_egg",
+          "source": "",
+          "ritual": "atherium:wake_sleeper",
+          "text": "Wakes the Sleeper Below.\n\nOfferings, one to a pedestal: Heart of the Sea, Prismarine Crystals, Prismarine Crystals. Only at night.\n\nGrand rite, from the stage of Beyond. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
+        },
+        {
+          "id": "open_beyond",
+          "name": "Open the Way Beyond",
+          "icon": "atherium:one_beyond_spawn_egg",
+          "source": "",
+          "ritual": "atherium:open_beyond",
+          "text": "Lets the One Beyond through.\n\nOfferings, one to a pedestal: Ender Eye, Clock, Crying Obsidian. Only at night.\n\nGrand rite, from the stage of Beyond. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
+        },
+        {
+          "id": "draw_architect",
+          "name": "Draw the Pale Architect",
+          "icon": "atherium:pale_architect_spawn_egg",
+          "source": "",
+          "ritual": "atherium:draw_architect",
+          "text": "Draws the Pale Architect.\n\nOfferings, one to a pedestal: Quartz Block, Compass, Calcite. Only at night.\n\nGrand rite, from the stage of Beyond. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
+        },
+        {
+          "id": "invite_mother",
+          "name": "Invite the Starless Mother",
+          "icon": "atherium:starless_mother_spawn_egg",
+          "source": "",
+          "ritual": "atherium:invite_mother",
+          "text": "Invites the Starless Mother.\n\nOfferings, one to a pedestal: Echo Shard, Ghast Tear, Crying Obsidian. Only at night.\n\nGrand rite, from the stage of Beyond. A great ring of chalk, four blocks out, and eight pillars three blocks tall around it. About 36 seconds, and three waves come to break it."
         }
       ]
     },
@@ -1338,6 +2108,27 @@
           "text": "A broken dome with a telescope.",
           "source": "",
           "icon": "atherium:telescope"
+        },
+        {
+          "id": "broken_circle",
+          "name": "Broken Circle",
+          "text": "An old lesser circle, half worn away, with its focus still in it. Someone carved what it was for.",
+          "source": "",
+          "icon": "atherium:chalk"
+        },
+        {
+          "id": "moon_altar",
+          "name": "Moon Altar",
+          "text": "A round dais with four pillars, some of them fallen. Its keepers watched the full moon from it.",
+          "source": "",
+          "icon": "atherium:moonstone_pendant"
+        },
+        {
+          "id": "tithe_shrine",
+          "name": "Tithe Shrine",
+          "text": "A small roofed shrine by the road, where travellers paid to be dealt with.",
+          "source": "",
+          "icon": "atherium:ritual_focus"
         },
         {
           "id": "sunken_library",

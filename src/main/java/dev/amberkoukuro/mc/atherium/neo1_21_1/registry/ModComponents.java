@@ -1,9 +1,9 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.registry;
 
+import com.mojang.serialization.Codec;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusParts;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.SpellMatrix;
-import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -33,5 +33,6 @@ public final class ModComponents {
             COMPONENTS.registerComponentType("charge",
                     b -> b.persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT));
 
-    private ModComponents() {}
+    private ModComponents() {
+    }
 }

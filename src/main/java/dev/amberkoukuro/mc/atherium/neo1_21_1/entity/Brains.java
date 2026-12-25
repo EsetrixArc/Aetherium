@@ -1,7 +1,5 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.entity;
 
-import static dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Moves.*;
-
 import dev.amberkoukuro.mc.atherium.neo1_21_1.aether.Entropy;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.aether.RegionData;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.block.RuneBlock;
@@ -14,11 +12,13 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.mana.ManaData;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellDamage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,11 +26,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -38,12 +38,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
-/** The creatures that are not bosses. See Entities/ in the notes. */
+import java.util.Comparator;
+
+import static dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Moves.*;
+
 final class Brains {
+    private Brains() {
+    }
+
     static Brain create(CreatureType creature) {
         return switch (creature) {
             case AETHER_WISP -> new Wisp();
@@ -67,10 +74,16 @@ final class Brains {
             case LIVING_LIBRARY -> new Bosses.Library();
             case RUNE_COLOSSUS -> new Bosses.Colossus();
             case HOLLOW_KING -> new Bosses.HollowKing();
-            case ONE_BEYOND -> new Bosses.OneBeyond();
-            case PALE_ARCHITECT -> new Bosses.PaleArchitect();
-            case SLEEPER_BELOW -> new Bosses.Sleeper();
-            case STARLESS_MOTHER -> new Bosses.StarlessMother();
+            case ONE_BEYOND -> new BeyondFight();
+            case PALE_ARCHITECT -> new ArchitectFight();
+            case SLEEPER_BELOW -> new SleeperFight();
+            case STARLESS_MOTHER -> new MotherFight();
+            case ASTRAL_LEVIATHAN -> new LeviathanFight();
+            case ASTRAL_ORB -> new LeviathanFight.Mote();
+            case ASTRAL_ANCHOR -> new LeviathanProps.Anchor();
+            case METEORITE, COSMIC_TENDRIL, CELESTIAL_MARKER -> new LeviathanProps.Thing();
+            case TITHE_KEEPER -> new TitheKeeper();
+            case NIGHTMARE -> new SleeperFight.Nightmare();
             case CAT -> new Cat();
             case RAVEN -> new Raven();
             case IMP -> new Imp();
@@ -80,9 +93,6 @@ final class Brains {
         };
     }
 
-    // --- passive -------------------------------------------------------------
-
-    /** A living gauge: swells where Aether is rich and drifts towards richer ground. */
     static final class Wisp implements Brain {
         @Override
         public void init(Creature self) {
@@ -114,7 +124,6 @@ final class Brains {
         }
     }
 
-    /** Circles anyone who is brimming with mana or holding a focus. */
     static final class Moth implements Brain {
         @Override
         public void init(Creature self) {
@@ -140,7 +149,6 @@ final class Brains {
         }
     }
 
-    /** Hides in its shell when struck; its garden seeds whatever grows nearby. */
     static final class Tortoise implements Brain {
         private int hidden;
 
@@ -168,9 +176,8 @@ final class Brains {
                 for (BlockPos pos : BlockPos.betweenClosed(self.blockPosition().offset(-3, -1, -3),
                         self.blockPosition().offset(3, 1, 3))) {
                     BlockState state = level.getBlockState(pos);
-                    // Only crops and saplings: it should not bury a lawn in tall grass.
-                    boolean plant = state.getBlock() instanceof net.minecraft.world.level.block.CropBlock
-                            || state.is(net.minecraft.tags.BlockTags.SAPLINGS);
+                    boolean plant = state.getBlock() instanceof CropBlock
+                            || state.is(BlockTags.SAPLINGS);
                     if (plant && state.getBlock() instanceof BonemealableBlock grow
                             && grow.isValidBonemealTarget(level, pos, state)) {
                         grow.performBonemeal(level, level.random, pos.immutable(), state);
@@ -182,7 +189,6 @@ final class Brains {
         }
     }
 
-    /** Sinks to the ground by day, rises at night, and softens the fall of anyone who touches it. */
     static final class Jelly implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -204,9 +210,6 @@ final class Brains {
         }
     }
 
-    // --- neutral -------------------------------------------------------------
-
-    /** Trades pages for emeralds, keeps clear of monsters, and vanishes if you turn on them. */
     static final class Scholar implements Brain {
         private long sold;
 
@@ -249,13 +252,12 @@ final class Brains {
         }
     }
 
-    /** Stands watch over one spot and breaks up crowds of monsters. */
     static final class Guardian implements Brain {
         private int cooldown;
 
         @Override
         public void init(Creature self) {
-            self.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(self, 0.9));
+            self.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(self, 0.9));
             self.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(self, Monster.class, true));
         }
 
@@ -273,7 +275,6 @@ final class Brains {
         }
     }
 
-    /** Shy unless you approach quietly; charges if hurt; slowly gives Aether back to the land. */
     static final class CrystalStag implements Brain {
         @Override
         public void init(Creature self) {
@@ -295,7 +296,6 @@ final class Brains {
         }
     }
 
-    /** A stray that joins whoever feeds it fish. */
     static final class Stray implements Brain {
         @Override
         public void init(Creature self) {
@@ -305,7 +305,7 @@ final class Brains {
         @Override
         public boolean interact(Creature self, ServerPlayer player, InteractionHand hand) {
             var held = player.getItemInHand(hand);
-            if (self.ownerPlayer() != null || !(held.is(Items.COD) || held.is(Items.SALMON))) {
+            if (self.owned() || !(held.is(Items.COD) || held.is(Items.SALMON))) {
                 return false;
             }
             held.consume(1, player);
@@ -315,9 +315,6 @@ final class Brains {
         }
     }
 
-    // --- hostile -------------------------------------------------------------
-
-    /** Stronger on poisoned land, and leaves more poison behind. */
     static final class Husk implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -341,7 +338,6 @@ final class Brains {
         }
     }
 
-    /** Magic only feeds it: kill it with steel. */
     static final class SpellEater implements Brain {
         private int meals;
 
@@ -358,7 +354,7 @@ final class Brains {
 
         @Override
         public float incoming(Creature self, DamageSource source, float amount) {
-            if (source.is(dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellDamage.SPELL)) {
+            if (source.is(SpellDamage.SPELL)) {
                 eat(self);
                 return 0;
             }
@@ -376,7 +372,6 @@ final class Brains {
         }
     }
 
-    /** Plays dead until someone comes close, then bites. */
     static final class Mimic implements Brain {
         private int bored;
 
@@ -428,7 +423,6 @@ final class Brains {
         }
     }
 
-    /** Hangs back and sings, which saps strength, speed and mana. */
     static final class Choir implements Brain {
         @Override
         public boolean melee() {
@@ -467,7 +461,6 @@ final class Brains {
         }
     }
 
-    /** Seeks out rune arrays and eats them, if mob griefing is allowed. */
     static final class Crawler implements Brain {
         private BlockPos rune;
 
@@ -494,36 +487,12 @@ final class Brains {
         }
     }
 
-    /** A dead mage who fights with whatever you cast most. */
     static final class Echo implements Brain {
-        @Override
-        public boolean melee() {
-            return false;
-        }
-
         private static String favourite(ServerPlayer player) {
             MagicData data = Magic.get(player);
             return data.known.stream()
-                    .max(java.util.Comparator.comparingInt(s -> data.count("mastery." + s)))
+                    .max(Comparator.comparingInt(s -> data.count("mastery." + s)))
                     .orElse("arcane_bolt");
-        }
-
-        @Override
-        public void tick(Creature self, ServerLevel level) {
-            if (!(self.getTarget() instanceof LivingEntity target)) {
-                return;
-            }
-            self.getLookControl().setLookAt(target);
-            double distance = self.distanceTo(target);
-            if (distance < 4 && every(self, 40)) {
-                teleport(self, 9);
-            } else if (distance > 12 && every(self, 10)) {
-                self.getNavigation().moveTo(target, 1);
-            }
-            if (every(self, 50) && distance < 18 && self.hasLineOfSight(target)) {
-                String spell = target instanceof ServerPlayer player ? favourite(player) : "arcane_bolt";
-                self.windup(20, () -> cast(self, level, target, spell));
-            }
         }
 
         private static void cast(Creature self, ServerLevel level, LivingEntity target, String spell) {
@@ -553,11 +522,31 @@ final class Brains {
                 default -> bolt(self, target, null, 1, false);
             }
         }
+
+        @Override
+        public boolean melee() {
+            return false;
+        }
+
+        @Override
+        public void tick(Creature self, ServerLevel level) {
+            if (!(self.getTarget() instanceof LivingEntity target)) {
+                return;
+            }
+            self.getLookControl().setLookAt(target);
+            double distance = self.distanceTo(target);
+            if (distance < 4 && every(self, 40)) {
+                teleport(self, 9);
+            } else if (distance > 12 && every(self, 10)) {
+                self.getNavigation().moveTo(target, 1);
+            }
+            if (every(self, 50) && distance < 18 && self.hasLineOfSight(target)) {
+                String spell = target instanceof ServerPlayer player ? favourite(player) : "arcane_bolt";
+                self.windup(20, () -> cast(self, level, target, spell));
+            }
+        }
     }
 
-    // --- familiars -----------------------------------------------------------
-
-    /** Yowls when something hostile gets behind you. */
     static final class Cat implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -576,7 +565,6 @@ final class Brains {
         }
     }
 
-    /** Fetches loose items. */
     static final class Raven implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -585,7 +573,6 @@ final class Brains {
                 return;
             }
             for (ItemEntity item : near(self, ItemEntity.class, 10)) {
-                // Leave fresh drops and things already at the owner's feet.
                 if (item.hasPickUpDelay() || item.distanceToSqr(owner) < 9) {
                     continue;
                 }
@@ -600,7 +587,6 @@ final class Brains {
         }
     }
 
-    /** Throws fire at your enemies. */
     static final class Imp implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -618,7 +604,6 @@ final class Brains {
         }
     }
 
-    /** Mends its owner a little at a time. */
     static final class Sprite implements Brain {
         @Override
         public boolean melee() {
@@ -636,7 +621,6 @@ final class Brains {
         }
     }
 
-    /** Scouts: lights up every monster nearby. */
     static final class Owl implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -650,7 +634,6 @@ final class Brains {
         }
     }
 
-    /** Swallows projectiles aimed at its owner. */
     static final class VoidThing implements Brain {
         @Override
         public void tick(Creature self, ServerLevel level) {
@@ -667,6 +650,4 @@ final class Brains {
             }
         }
     }
-
-    private Brains() {}
 }

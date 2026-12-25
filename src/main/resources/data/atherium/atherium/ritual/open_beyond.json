@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:ender_eye",
+    "minecraft:clock",
+    "minecraft:crying_obsidian"
+  ],
+  "tier": "grand",
+  "result": "summon:one_beyond",
+  "needs": [
+    "night"
+  ],
+  "stage": "beyond"
+}

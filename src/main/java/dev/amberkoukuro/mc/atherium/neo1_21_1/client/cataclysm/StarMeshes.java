@@ -5,17 +5,15 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Mesh;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 
-/** The falling star and the staff that calls it. */
 final class StarMeshes {
     private static final ResourceLocation METEOR_TEXTURE = Atherium.id("textures/entity/meteor.png");
-    private static final ResourceLocation STAFF_TEXTURE = Atherium.id("textures/entity/starfall.png");
-
-    /** A lumpy ball of rock split by fire, radius about one. */
     static final Mesh METEOR = meteor(1, 26, 36);
-    /** A rougher, cheaper one for the pieces that fly off it. */
     static final Mesh CHUNK = meteor(4, 8, 11);
-    /** The Cataclysm Staff, a unit long, ember at the top. */
+    private static final ResourceLocation STAFF_TEXTURE = Atherium.id("textures/entity/starfall.png");
     static final Mesh STAFF = staff();
+
+    private StarMeshes() {
+    }
 
     private static Mesh meteor(int seed, int rings, int slices) {
         Mesh.Builder mesh = Mesh.builder(METEOR_TEXTURE);
@@ -47,7 +45,6 @@ final class StarMeshes {
         return mesh.build();
     }
 
-    /** How far out the surface lies in a direction: a few waves of different sizes. */
     private static float lumps(float x, float y, float z, int seed) {
         double big = Math.sin(x * 2.3 + seed) * Math.sin(y * 2.7 + seed * 2) * Math.sin(z * 2.1 + seed * 3);
         double mid = Math.sin(x * 5.1 + y * 1.3 + seed) * Math.sin(y * 4.7 - z * 1.1) * Math.sin(z * 5.7 + x + seed);
@@ -59,16 +56,13 @@ final class StarMeshes {
         return Mesh.corner(at.x, at.y, at.z, u, v);
     }
 
-    // --- the staff ------------------------------------------------------------------
-
     private static float[] swatch(int k) {
-        return new float[] {k * 0.25F + 0.01F, 0.01F, k * 0.25F + 0.24F, 0.99F};
+        return new float[]{k * 0.25F + 0.01F, 0.01F, k * 0.25F + 0.24F, 0.99F};
     }
 
     private static Mesh staff() {
         Mesh.Builder mesh = Mesh.builder(STAFF_TEXTURE);
         float[] wood = swatch(0), gold = swatch(1), ember = swatch(2), char_ = swatch(3);
-        // Two strands of dark wood twisted round each other.
         for (int strand = 0; strand < 2; strand++) {
             for (int i = 0; i < 26; i++) {
                 float y = -0.5F + i * 0.03F;
@@ -77,11 +71,10 @@ final class StarMeshes {
                 mesh.box(x - 0.015F, y, z - 0.015F, x + 0.015F, y + 0.034F, z + 0.015F, strand == 0 ? wood : char_, wood);
             }
         }
-        for (float y : new float[] {-0.5F, -0.2F, -0.05F, 0.24F}) {
+        for (float y : new float[]{-0.5F, -0.2F, -0.05F, 0.24F}) {
             mesh.box(-0.036F, y, -0.036F, 0.036F, y + 0.028F, 0.036F, gold, gold);
         }
         mesh.roof(-0.03F, -0.03F, 0.03F, 0.03F, -0.5F, -0.055F, gold);
-        // The cage: four prongs that swell out round the ember and close over it.
         float[] out = {0.03F, 0.07F, 0.105F, 0.115F, 0.1F, 0.065F, 0.03F};
         float[][] dir = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
         for (float[] d : dir) {
@@ -92,7 +85,6 @@ final class StarMeshes {
         }
         mesh.box(-0.04F, 0.48F, -0.04F, 0.04F, 0.5F, 0.04F, gold, gold);
         mesh.roof(-0.03F, -0.03F, 0.03F, 0.03F, 0.5F, 0.07F, gold);
-        // The ember, and dark flakes caught in its pull.
         gem(mesh, 0, 0.375F, 0, 0.07F, 0.085F, ember);
         gem(mesh, 0.14F, 0.43F, 0.05F, 0.022F, 0.03F, char_);
         gem(mesh, -0.13F, 0.33F, -0.07F, 0.018F, 0.024F, char_);
@@ -102,7 +94,7 @@ final class StarMeshes {
 
     private static void gem(Mesh.Builder mesh, float x, float y, float z, float r, float half, float[] uv) {
         float[][] ring = {{r, 0}, {0, r}, {-r, 0}, {0, -r}};
-        for (int end : new int[] {1, -1}) {
+        for (int end : new int[]{1, -1}) {
             for (int k = 0; k < 4; k++) {
                 float[] a = ring[k], b = ring[(k + 1) % 4];
                 Mesh.Corner tip = Mesh.corner(x, y + end * half, z, (uv[0] + uv[2]) / 2, end > 0 ? uv[1] : uv[3]);
@@ -112,6 +104,4 @@ final class StarMeshes {
             }
         }
     }
-
-    private StarMeshes() {}
 }

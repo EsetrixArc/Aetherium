@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " K ",
+    "OEO",
+    "OMO"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:chain"
+    },
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "M": {
+      "item": "atherium:manuscript_page"
+    }
+  },
+  "result": {
+    "id": "atherium:abyssal_censer",
+    "count": 1
+  }
+}

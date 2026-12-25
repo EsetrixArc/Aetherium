@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " N ",
-    "FBF",
+    "FCF",
     " B "
   ],
   "key": {
@@ -11,6 +11,9 @@
     },
     "F": {
       "item": "minecraft:fire_charge"
+    },
+    "C": {
+      "item": "atherium:fallen_ember"
     },
     "B": {
       "item": "minecraft:blaze_rod"

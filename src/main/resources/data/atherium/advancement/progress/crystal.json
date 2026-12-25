@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_study",
+  "display": {
+    "icon": {
+      "id": "atherium:focus_crystal"
+    },
+    "title": {
+      "translate": "milestone.atherium.crystal"
+    },
+    "description": {
+      "translate": "milestone.atherium.crystal.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

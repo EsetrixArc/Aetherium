@@ -1,0 +1,12 @@
+{
+  "offerings": [
+    "minecraft:clock",
+    "minecraft:torch"
+  ],
+  "tier": "lesser",
+  "result": "time:day",
+  "needs": [
+    "night"
+  ],
+  "stage": "study"
+}

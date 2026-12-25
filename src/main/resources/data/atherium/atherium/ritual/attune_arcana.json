@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:lapis_block",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:arcana",
+  "needs": [],
+  "stage": "practice"
+}

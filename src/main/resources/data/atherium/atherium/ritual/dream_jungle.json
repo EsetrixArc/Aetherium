@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:vine"
+  ],
+  "tier": "greater",
+  "result": "dream:sparse_jungle",
+  "needs": [],
+  "stage": "practice"
+}

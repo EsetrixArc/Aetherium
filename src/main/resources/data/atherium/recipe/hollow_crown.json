@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    "G G"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "atherium:hollow_crown_core"
+    }
+  },
+  "result": {
+    "id": "atherium:hollow_crown",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:magma_cream",
+    "minecraft:gold_ingot"
+  ],
+  "tier": "lesser",
+  "result": "familiar:imp",
+  "needs": [],
+  "stage": "practice"
+}

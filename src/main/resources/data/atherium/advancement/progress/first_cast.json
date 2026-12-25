@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "milestone.atherium.first_cast"
+    },
+    "description": {
+      "translate": "milestone.atherium.first_cast.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

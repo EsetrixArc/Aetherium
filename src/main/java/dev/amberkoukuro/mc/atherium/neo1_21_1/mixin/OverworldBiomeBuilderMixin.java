@@ -2,7 +2,6 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.mixin;
 
 import com.mojang.datafixers.util.Pair;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.world.HollowWood;
-import java.util.function.Consumer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -12,10 +11,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/**
- * NeoForge has no way to add a biome to the Overworld, so take over half of the dark forest (the
- * negative weirdness side) for the Hollow Wood.
- */
+import java.util.function.Consumer;
+
 @Mixin(OverworldBiomeBuilder.class)
 public abstract class OverworldBiomeBuilderMixin {
     @ModifyVariable(method = "addBiomes", at = @At("HEAD"), argsOnly = true)

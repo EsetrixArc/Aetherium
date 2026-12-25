@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_practice",
+  "display": {
+    "icon": {
+      "id": "atherium:failed_apprentice_spawn_egg"
+    },
+    "title": {
+      "translate": "milestone.atherium.apprentice"
+    },
+    "description": {
+      "translate": "milestone.atherium.apprentice.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

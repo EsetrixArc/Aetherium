@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_beyond",
+  "display": {
+    "icon": {
+      "id": "atherium:twin_astrolabe"
+    },
+    "title": {
+      "translate": "milestone.atherium.grand_arcana"
+    },
+    "description": {
+      "translate": "milestone.atherium.grand_arcana.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

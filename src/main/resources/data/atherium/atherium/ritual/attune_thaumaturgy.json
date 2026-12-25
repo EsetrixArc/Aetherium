@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:redstone_block",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:thaumaturgy",
+  "needs": [],
+  "stage": "practice"
+}

@@ -62,6 +62,60 @@
       }
     ]
   },
+  "rite_begin": {
+    "subtitle": "subtitles.atherium.rite_begin",
+    "sounds": [
+      {
+        "name": "atherium:rite_begin",
+        "stream": false
+      }
+    ]
+  },
+  "rite_pulse": {
+    "subtitle": "subtitles.atherium.rite_pulse",
+    "sounds": [
+      {
+        "name": "atherium:rite_pulse",
+        "stream": false
+      }
+    ]
+  },
+  "rite_wave": {
+    "subtitle": "subtitles.atherium.rite_wave",
+    "sounds": [
+      {
+        "name": "atherium:rite_wave",
+        "stream": false
+      }
+    ]
+  },
+  "rite_success": {
+    "subtitle": "subtitles.atherium.rite_success",
+    "sounds": [
+      {
+        "name": "atherium:rite_success",
+        "stream": false
+      }
+    ]
+  },
+  "rite_fail": {
+    "subtitle": "subtitles.atherium.rite_fail",
+    "sounds": [
+      {
+        "name": "atherium:rite_fail",
+        "stream": false
+      }
+    ]
+  },
+  "stage_up": {
+    "subtitle": "subtitles.atherium.stage_up",
+    "sounds": [
+      {
+        "name": "atherium:stage_up",
+        "stream": false
+      }
+    ]
+  },
   "nexus_ambient": {
     "subtitle": "subtitles.atherium.nexus_ambient",
     "sounds": [

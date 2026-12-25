@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:heart_of_the_sea",
+    "minecraft:prismarine_crystals",
+    "minecraft:prismarine_crystals"
+  ],
+  "tier": "grand",
+  "result": "summon:sleeper_below",
+  "needs": [
+    "night"
+  ],
+  "stage": "beyond"
+}

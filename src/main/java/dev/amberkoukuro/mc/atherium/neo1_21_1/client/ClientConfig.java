@@ -2,7 +2,6 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Accessibility: screen effects can be turned off. */
 public final class ClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
     public static final ModConfigSpec.BooleanValue SCREEN_EFFECTS = BUILDER
@@ -13,5 +12,6 @@ public final class ClientConfig {
             .define("cutscenes", true);
     public static final ModConfigSpec SPEC = BUILDER.build();
 
-    private ClientConfig() {}
+    private ClientConfig() {
+    }
 }

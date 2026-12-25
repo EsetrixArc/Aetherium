@@ -1,12 +1,5 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.function.Consumer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -22,23 +15,19 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/**
- * Every registered kit, and what they share on the server: the clock that runs their timelines,
- * cooldowns, and the protection of players who are watching a cutscene.
- */
+import java.util.*;
+import java.util.function.Consumer;
+
 public final class SpellKits {
     private static final Map<ResourceLocation, SpellKit> KITS = new LinkedHashMap<>();
-
-    private record Task(SpellKit kit, UUID owner, ResourceKey<Level> dimension, long at, Consumer<ServerPlayer> run) {}
-
-    private record Cooling(UUID player, ResourceLocation kit, String ability) {}
-
     private static final List<Task> TASKS = new ArrayList<>();
     private static final Map<Cooling, Long> READY = new HashMap<>();
     private static final Map<UUID, Long> PROTECTED = new HashMap<>();
     private static final Map<UUID, Long> SOFT_LANDING = new HashMap<>();
 
-    /** Call while the mod is being built, once for each kit. */
+    private SpellKits() {
+    }
+
     public static void register(SpellKit kit) {
         if (KITS.put(kit.id(), kit) != null) {
             throw new IllegalStateException("Two spell kits named " + kit.id());
@@ -49,9 +38,6 @@ public final class SpellKits {
         return KITS.get(id);
     }
 
-    // --- protection and cooldowns ----------------------------------------------
-
-    /** Nothing but the unstoppable hurts them for this long, and the fall afterwards is forgiven. */
     public static void protect(ServerPlayer player, int ticks) {
         long now = SpellKit.now(player);
         PROTECTED.put(player.getUUID(), now + ticks);
@@ -81,8 +67,6 @@ public final class SpellKits {
         KITS.values().forEach(kit -> kit.refresh(player));
     }
 
-    // --- timelines ----------------------------------------------------------------
-
     static void later(SpellKit kit, ServerPlayer owner, int ticks, Consumer<ServerPlayer> run) {
         TASKS.add(new Task(kit, owner.getUUID(), owner.level().dimension(), SpellKit.now(owner) + ticks, run));
     }
@@ -92,7 +76,6 @@ public final class SpellKits {
     }
 
     private static void run(MinecraftServer server) {
-        // Tasks may add tasks, so take the due ones out first.
         List<Task> due = new ArrayList<>();
         TASKS.removeIf(task -> {
             ServerPlayer owner = server.getPlayerList().getPlayer(task.owner);
@@ -109,8 +92,6 @@ public final class SpellKits {
             task.run.accept(server.getPlayerList().getPlayer(task.owner));
         }
     }
-
-    // --- events -------------------------------------------------------------------
 
     @SubscribeEvent
     static void tick(ServerTickEvent.Post event) {
@@ -170,6 +151,7 @@ public final class SpellKits {
 
     @SubscribeEvent
     static void stopped(ServerStoppedEvent event) {
+        Stasis.clear(false);
         TASKS.clear();
         READY.clear();
         PROTECTED.clear();
@@ -177,5 +159,9 @@ public final class SpellKits {
         KITS.values().forEach(SpellKit::reset);
     }
 
-    private SpellKits() {}
+    private record Task(SpellKit kit, UUID owner, ResourceKey<Level> dimension, long at, Consumer<ServerPlayer> run) {
+    }
+
+    private record Cooling(UUID player, ResourceLocation kit, String ability) {
+    }
 }

@@ -3,7 +3,7 @@
   "pattern": [
     "AEA",
     "ENE",
-    "AMA"
+    "ACA"
   ],
   "key": {
     "A": {
@@ -15,8 +15,8 @@
     "N": {
       "item": "minecraft:nether_star"
     },
-    "M": {
-      "item": "atherium:manuscript_page"
+    "C": {
+      "item": "atherium:twin_sky_heart"
     }
   },
   "result": {

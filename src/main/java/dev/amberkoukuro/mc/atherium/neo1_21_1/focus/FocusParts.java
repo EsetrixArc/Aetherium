@@ -3,11 +3,11 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.focus;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import java.util.Locale;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-/** The swappable parts of a wand, staff or sceptre. Stored on the item; new parts slot in here. */
+import java.util.Locale;
+
 public record FocusParts(CrystalColor color, CrystalShape shape, FocusAttachment attachment, FocusFrame frame) {
     public static final Codec<FocusParts> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("color").forGetter(p -> p.color.id()),
@@ -27,6 +27,8 @@ public record FocusParts(CrystalColor color, CrystalShape shape, FocusAttachment
             CrystalColor.AZURE, CrystalShape.CLUSTER, FocusAttachment.NONE, FocusFrame.WINGED);
     public static final FocusParts SCEPTRE = new FocusParts(
             CrystalColor.EMBER, CrystalShape.SHARD, FocusAttachment.NONE, FocusFrame.SKULL);
+    public static final FocusParts FOLDING = new FocusParts(
+            CrystalColor.VOID, CrystalShape.STAR, FocusAttachment.NONE, FocusFrame.RINGED);
 
     public FocusParts withCrystal(CrystalColor color, CrystalShape shape) {
         return new FocusParts(color, shape, attachment, frame);
@@ -40,7 +42,6 @@ public record FocusParts(CrystalColor color, CrystalShape shape, FocusAttachment
         return new FocusParts(color, shape, attachment, frame);
     }
 
-    /** Staffs are stronger than wands; some frames shift it further. */
     public float power() {
         float power = frame.kind == FocusFrame.Kind.WAND ? 1 : 1.25F;
         if (frame == FocusFrame.BLACK_FORK) {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:dreamstone"
+    },
+    {
+      "item": "atherium:ley_heart"
+    },
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "result": {
+    "id": "atherium:fallen_ember",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "offerings": [
+    "minecraft:bookshelf",
+    "minecraft:bookshelf",
+    "atherium:manuscript_page"
+  ],
+  "tier": "greater",
+  "result": "summon:living_library",
+  "needs": [],
+  "stage": "practice"
+}

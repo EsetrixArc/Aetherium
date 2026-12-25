@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:floating_tome"
+    },
+    {
+      "item": "atherium:dreamstone"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "id": "atherium:fated_vellum",
+    "count": 1
+  }
+}

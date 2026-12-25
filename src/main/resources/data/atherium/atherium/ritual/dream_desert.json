@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:cactus"
+  ],
+  "tier": "greater",
+  "result": "dream:desert",
+  "needs": [],
+  "stage": "practice"
+}

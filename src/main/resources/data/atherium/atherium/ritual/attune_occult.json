@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:ender_eye",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:occult",
+  "needs": [],
+  "stage": "practice"
+}

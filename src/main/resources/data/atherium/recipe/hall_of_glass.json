@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "PCP",
+    " G "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "atherium:unbroken_silver"
+    }
+  },
+  "result": {
+    "id": "atherium:hall_of_glass",
+    "count": 1
+  }
+}

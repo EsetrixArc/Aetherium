@@ -6,7 +6,6 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.realm.Realms;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,21 +13,16 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/**
- * Realm Collapse. The brass of the astrolabe rises round the battlefield, the two skies it keeps swing shut
- * over it from either side, day and night, the sun and moon meet overhead, and the whole globe is crushed
- * to a point and breaks.
- */
+import java.util.List;
+
 final class CollapseVisual implements Effect {
-    private static final int IMPACT = Realms.COLLAPSE_IMPACT, CRUSH = Realms.COLLAPSE_CRUSH;
-    /** When the two halves meet. */
     static final int SHUT = 100;
+    private static final int IMPACT = Realms.COLLAPSE_IMPACT, CRUSH = Realms.COLLAPSE_CRUSH;
     private static final double RADIUS = Realms.COLLAPSE_RADIUS;
     private static final Vec3 UP = new Vec3(0, 1, 0);
 
     final Vec3 centre;
     private final Vec3 way, side;
-    /** Turns the globe so that day lies to the caster's right and night to their left. */
     private final Quaternionf facing;
     private final float start;
     private int ticked = -1;
@@ -40,6 +34,14 @@ final class CollapseVisual implements Effect {
         this.side = new Vec3(-way.z, 0, way.x);
         this.facing = new Quaternionf().rotationY((float) Math.atan2(-side.z, side.x));
         this.start = start;
+    }
+
+    private static float dusk(float age) {
+        return Xform.ramp(age, 2, 30) * (1 - Xform.ramp(age, Realms.COLLAPSE_LENGTH - 46, Realms.COLLAPSE_LENGTH - 4));
+    }
+
+    private static float radius(float age) {
+        return (float) (RADIUS - (RADIUS - 2.5) * Xform.in((age - CRUSH) / (float) (IMPACT - CRUSH)));
     }
 
     @Override
@@ -85,15 +87,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    private static float dusk(float age) {
-        return Xform.ramp(age, 2, 30) * (1 - Xform.ramp(age, Realms.COLLAPSE_LENGTH - 46, Realms.COLLAPSE_LENGTH - 4));
-    }
-
-    /** How big the globe is: whole until the crush, then quickly almost nothing. */
-    private static float radius(float age) {
-        return (float) (RADIUS - (RADIUS - 2.5) * Xform.in((age - CRUSH) / (float) (IMPACT - CRUSH)));
-    }
-
     @Override
     public void draw(Canvas canvas, float time, float partial) {
         float age = time - start;
@@ -118,7 +111,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** The astrolabe's face, laid out under everyone. */
     private void dial(Canvas canvas, float age) {
         float grow = Xform.out(age / 26), there = 1 - Xform.ramp(age, IMPACT + 10, IMPACT + 40);
         float r = (float) RADIUS * grow;
@@ -136,7 +128,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** Three great brass rings, turning faster and faster about the field. */
     private void rings(Canvas canvas, float age) {
         float grow = Xform.out((age - 12) / 32);
         if (grow <= 0.01F) {
@@ -152,7 +143,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** Day from the right and night from the left, standing open and then shut. */
     private void skies(Canvas canvas, float age) {
         float there = Xform.ramp(age, 44, 56);
         if (there <= 0.01F) {
@@ -160,8 +150,7 @@ final class CollapseVisual implements Effect {
         }
         float open = 1 - Xform.in((age - 50) / (SHUT - 50F));
         float size = radius(age);
-        for (int s : new int[] {1, -1}) {
-            // Each half starts off to its own side and leaning away, like the two sides of a locket.
+        for (int s : new int[]{1, -1}) {
             Quaternionf turn = new Quaternionf().rotationAxis(s * open * 1.15F, way.toVector3f()).mul(facing);
             Vec3 middle = centre.add(side.scale(s * open * 42));
             List<RealmMeshes.Panel> panels = s > 0 ? RealmMeshes.DAY : RealmMeshes.NIGHT;
@@ -169,7 +158,6 @@ final class CollapseVisual implements Effect {
                 Vector3f c = turn.transform(new Vector3f(panel.centre())).mul(size);
                 canvas.solid(panel.mesh(), new Xform(middle.add(c.x, c.y, c.z), turn, size, there), 0xFFFFFF, 0.94F);
             }
-            // The lit edge where the globe was parted.
             Vector3f axis = turn.transform(new Vector3f(1, 0, 0));
             float rim = age < SHUT ? 1 : 1 - 0.55F * Xform.ramp(age, SHUT, SHUT + 16);
             canvas.hoop(middle, new Vec3(axis.x, axis.y, axis.z), size * 1.005F, 0.9F, 0, 0,
@@ -177,13 +165,11 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** Inside the globe, the sun and the moon climb their own skies and meet at the top. */
     private void eclipse(Canvas canvas, float age) {
         float climb = Xform.ease((age - 112) / 34), there = Xform.ramp(age, 110, 118);
         float size = radius(age);
         double lift = Math.toRadians(24 + 66 * climb);
         Vec3 sun = centre.add(side.scale(Math.cos(lift) * size * 0.86)).add(0, Math.sin(lift) * size * 0.86, 0);
-        // The moon arrives a little below, so that from the ground it covers the sun.
         Vec3 moon = centre.add(side.scale(-Math.cos(lift) * size * 0.82)).add(0, Math.sin(lift) * size * 0.82, 0);
         float whole = size / (float) RADIUS;
         float dark = Xform.ramp(age, 136, 146);
@@ -205,7 +191,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** Everything near is drawn in towards the middle as the globe shuts on it. */
     private void crush(Canvas canvas, float age) {
         float k = (age - CRUSH) / (IMPACT - CRUSH);
         Vec3 heart = centre.add(0, 4, 0);
@@ -252,13 +237,12 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** The pieces of both skies, flung out tumbling, and the rings that held them with them. */
     private void shatter(Canvas canvas, float since, Vec3 heart) {
         float left = 1 - Xform.ramp(since, 28, 66);
         if (left <= 0.01F) {
             return;
         }
-        for (int s : new int[] {1, -1}) {
+        for (int s : new int[]{1, -1}) {
             List<RealmMeshes.Panel> panels = s > 0 ? RealmMeshes.DAY : RealmMeshes.NIGHT;
             for (int i = 0; i < panels.size(); i++) {
                 RealmMeshes.Panel panel = panels.get(i);
@@ -279,7 +263,6 @@ final class CollapseVisual implements Effect {
         }
     }
 
-    /** What is left of both skies comes down as falling stars. */
     private void stars(Canvas canvas, float since) {
         for (int i = 0; i < 44; i++) {
             float t = since - 10 - (i % 11) * 3;

@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_study",
+  "display": {
+    "icon": {
+      "id": "atherium:chalk"
+    },
+    "title": {
+      "translate": "milestone.atherium.chalk"
+    },
+    "description": {
+      "translate": "milestone.atherium.chalk.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

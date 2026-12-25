@@ -1,5 +1,6 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.world;
 
+import com.mojang.serialization.Codec;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,27 +14,14 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.phys.Vec3;
 
-/** A dead tree: a leaning, crooked trunk with bare drooping limbs, or sometimes just a snapped stump. */
 public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
-    public DecrepitTreeFeature(com.mojang.serialization.Codec<NoneFeatureConfiguration> codec) {
+    public DecrepitTreeFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
-    }
-
-    @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos base = context.origin();
-        if (!level.getBlockState(base.below()).is(BlockTags.DIRT)) {
-            return false;
-        }
-        grow(of(level), base, context.random());
-        return true;
     }
 
     private static void grow(Ground level, BlockPos base, RandomSource random) {
         BlockState wood = ModBlocks.get("withered_wood").defaultBlockState();
 
-        // The soil around a dead tree is dead too.
         for (BlockPos pos : BlockPos.betweenClosed(base.offset(-3, -2, -3), base.offset(3, 0, 3))) {
             if (level.get(pos).is(Blocks.GRASS_BLOCK) && random.nextInt(3) == 0) {
                 level.set(pos, (random.nextBoolean() ? Blocks.COARSE_DIRT : Blocks.PODZOL).defaultBlockState());
@@ -54,7 +42,6 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
                 put(level, pos.south(), wood);
                 put(level, pos.east().south(), wood);
             }
-            // Kinks in the trunk.
             if (y > 2 && random.nextInt(3) == 0) {
                 lean = lean.add((random.nextDouble() - 0.5) * 0.7, 0, (random.nextDouble() - 0.5) * 0.7);
             }
@@ -87,7 +74,6 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
                 Vec3 next = tip.add(Math.cos(turn) * 0.9, rise, Math.sin(turn) * 0.9);
                 line(level, tip, next, wood);
                 tip = next;
-                // Limbs reach up and then sag.
                 rise -= 0.3;
                 turn += (random.nextDouble() - 0.5) * 0.7;
             }
@@ -98,7 +84,6 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-    /** Steps one axis at a time so limbs never break into disconnected blocks. */
     private static void line(Ground level, Vec3 from, Vec3 to, BlockState state) {
         BlockPos pos = BlockPos.containing(from);
         BlockPos end = BlockPos.containing(to);
@@ -122,13 +107,6 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-    /** What a tree grows into: the world, or a structure still being drawn. */
-    private interface Ground {
-        BlockState get(BlockPos pos);
-
-        void set(BlockPos pos, BlockState state);
-    }
-
     private static Ground of(WorldGenLevel level) {
         return new Ground() {
             @Override
@@ -147,7 +125,6 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
         grow(of(level), base, random);
     }
 
-    /** For structures that want a tree on a particular spot. */
     static void plant(Builder.Drawing drawing, BlockPos base, RandomSource random) {
         grow(new Ground() {
             @Override
@@ -160,5 +137,22 @@ public class DecrepitTreeFeature extends Feature<NoneFeatureConfiguration> {
                 drawing.set(pos, state);
             }
         }, base, random);
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        BlockPos base = context.origin();
+        if (!level.getBlockState(base.below()).is(BlockTags.DIRT)) {
+            return false;
+        }
+        grow(of(level), base, context.random());
+        return true;
+    }
+
+    private interface Ground {
+        BlockState get(BlockPos pos);
+
+        void set(BlockPos pos, BlockState state);
     }
 }

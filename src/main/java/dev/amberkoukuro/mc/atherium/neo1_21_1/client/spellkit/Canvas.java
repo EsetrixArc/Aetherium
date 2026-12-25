@@ -4,25 +4,26 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
-/**
- * Everything the kits draw in one frame, in world coordinates. It is gathered first and drawn by kind,
- * because a shared buffer can only hold one kind at a time: wash, then models, then mist, then light.
- *
- * <p>Additive light ({@code quad}, {@code sprite}, {@code beam}) burns to white against a bright sky. Put
- * a see-through layer of a deep colour under it ({@code veil}, {@code seal}) if it must read by day.
- */
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 public final class Canvas {
     public static final ResourceLocation GLOW = Atherium.id("textures/effect/glow.png");
     public static final ResourceLocation CIRCLE_OUTER = Atherium.id("textures/effect/circle_outer.png");
@@ -30,30 +31,11 @@ public final class Canvas {
     public static final ResourceLocation CLOUD = Atherium.id("textures/effect/cloud.png");
 
     public static final int ICE = 0x8CCBFF, PALE = 0xE8F6FF, GOLD = 0xFFD27A, VIOLET = 0xB89CFF;
-    /** The same hues deep enough to show against a bright sky or pale stone. */
     public static final int DEEP_ICE = 0x2670E0, DEEP_GOLD = 0xD08408, DEEP_VIOLET = 0x6440D8;
-
-    private record Model(Mesh mesh, Xform at) {}
-
-    private record Picture(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int colour) {}
-
-    private record Shape(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ab, int bb, int cb, int db) {}
-
-    private record Solid(Mesh mesh, Xform at, int rgb, float glow) {}
-
-    private record Sky(int top, int horizon, int bottom, float alpha) {}
-
-    /** How completely {@link #sky} has taken the sky over this frame, 0 to 1. */
-    float skyAlpha() {
-        return sky == null ? 0 : sky.alpha;
-    }
-
-    /** Which way the light that shades {@link #solid} meshes comes from. */
-    private static final org.joml.Vector3f SUN = new org.joml.Vector3f(0.45F, 0.8F, -0.35F).normalize();
-
+    private static final Vector3f SUN = new Vector3f(0.45F, 0.8F, -0.35F).normalize();
+    private static final double CLIMB = 2.01, DROP = 16, SOLID_DROP = 3;
+    private final Map<RenderType, List<Corner>> stains = new LinkedHashMap<>(), gleams = new LinkedHashMap<>();
     private final Map<ResourceLocation, List<Solid>> solids = new LinkedHashMap<>();
-    private Sky sky;
-
     private final Map<ResourceLocation, List<Model>> models = new LinkedHashMap<>();
     private final Map<RenderType, List<Picture>> mist = new LinkedHashMap<>();
     private final Map<RenderType, List<Picture>> lights = new LinkedHashMap<>();
@@ -61,6 +43,7 @@ public final class Canvas {
     private final List<Shape> veils = new ArrayList<>();
     private final Vec3 eye;
     private final Vec3 right, up;
+    private Sky sky;
     private float wash;
     private int washColour;
 
@@ -70,49 +53,116 @@ public final class Canvas {
         up = new Vec3(camera.getUpVector());
     }
 
-    /** ARGB from 0xRRGGBB and an alpha of 0 to 1. */
     public static int colour(int rgb, float alpha) {
         return FastColor.ARGB32.color((int) (Mth.clamp(alpha, 0, 1) * 255), rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255);
     }
 
-    /** Where the camera is. */
+    private static Vec3 onSphere(int ring, int slice, int rings, int slices) {
+        double lat = Math.PI * ring / rings - Math.PI / 2, lon = Math.PI * 2 * slice / slices;
+        return new Vec3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
+    }
+
+    private static int shade(Vec3 normal, Vec3 toEye, int core, int rim) {
+        float facing = (float) Math.abs(normal.dot(toEye));
+        return FastColor.ARGB32.lerp(facing * facing, rim, core);
+    }
+
+    public static double groundY(Level level, double x, double z, double near) {
+        var at = new BlockPos.MutableBlockPos();
+        for (int y = Mth.floor(near) + 8; y > near - 16; y--) {
+            at.set(Mth.floor(x), y, Mth.floor(z));
+            var state = level.getBlockState(at);
+            if (!state.getCollisionShape(level, at).isEmpty()) {
+                return y + state.getCollisionShape(level, at).max(Direction.Axis.Y);
+            }
+        }
+        return near;
+    }
+
+    private static boolean full(Level level, BlockPos pos) {
+        return level.getBlockState(pos).isCollisionShapeFullBlock(level, pos);
+    }
+
+    private static void edge(Vec3 centre, float radius, double cos, double sin, List<Corner> into, Vec3 from, Vec3 to,
+                             double low, double outX, double outZ, int lit, int under) {
+        Vec3 a = from.add(outX, 0, outZ), b = to.add(outX, 0, outZ);
+        cut(centre, radius, cos, sin, into, a, lit, b, lit, new Vec3(b.x, low, b.z), under, new Vec3(a.x, low, a.z),
+                under);
+    }
+
+    private static void cut(Vec3 centre, float radius, double cos, double sin, List<Corner> into, Vec3 a, int ac,
+                            Vec3 b, int bc, Vec3 c, int cc, Vec3 d, int dc) {
+        List<Corner> shape = List.of(onPicture(centre, radius, cos, sin, a, ac),
+                onPicture(centre, radius, cos, sin, b, bc), onPicture(centre, radius, cos, sin, c, cc),
+                onPicture(centre, radius, cos, sin, d, dc));
+        for (int side = 0; side < 4 && !shape.isEmpty(); side++) {
+            List<Corner> kept = new ArrayList<>(8);
+            for (int i = 0; i < shape.size(); i++) {
+                Corner from = shape.get(i), to = shape.get((i + 1) % shape.size());
+                float in = inside(from, side), next = inside(to, side);
+                if (in >= 0) {
+                    kept.add(from);
+                }
+                if (in >= 0 != next >= 0) {
+                    kept.add(from.toward(to, in / (in - next)));
+                }
+            }
+            shape = kept;
+        }
+        for (int i = 1; i + 1 < shape.size(); i += 2) {
+            into.add(shape.get(0));
+            into.add(shape.get(i));
+            into.add(shape.get(i + 1));
+            into.add(shape.get(Math.min(i + 2, shape.size() - 1)));
+        }
+    }
+
+    private static Corner onPicture(Vec3 centre, float radius, double cos, double sin, Vec3 at, int colour) {
+        double x = at.x - centre.x, z = at.z - centre.z;
+        return new Corner(at, (float) ((x * cos + z * sin) / radius + 1) / 2,
+                (float) ((z * cos - x * sin) / radius + 1) / 2, colour);
+    }
+
+    private static float inside(Corner corner, int side) {
+        return switch (side) {
+            case 0 -> corner.u;
+            case 1 -> 1 - corner.u;
+            case 2 -> corner.v;
+            default -> 1 - corner.v;
+        };
+    }
+
+    float skyAlpha() {
+        return sky == null ? 0 : sky.alpha;
+    }
+
     public Vec3 eye() {
         return eye;
     }
 
     boolean empty() {
         return models.isEmpty() && mist.isEmpty() && lights.isEmpty() && shapes.isEmpty() && veils.isEmpty()
-                && wash <= 0 && solids.isEmpty() && sky == null;
+                && wash <= 0 && solids.isEmpty() && sky == null && stains.isEmpty() && gleams.isEmpty();
     }
 
-    /** A mesh placed by {@code at}. Nothing if that is null or faded out. */
     public void mesh(Mesh mesh, Xform at) {
         if (at != null && at.alpha() > 0.01F) {
             models.computeIfAbsent(mesh.texture(), t -> new ArrayList<>()).add(new Model(mesh, at));
         }
     }
 
-    /**
-     * A mesh that fog and darkness cannot touch, for things huge or far off. {@code rgb} tints it; {@code glow}
-     * (0 to 1) is how bright its unlit side stays.
-     */
     public void solid(Mesh mesh, Xform at, int rgb, float glow) {
         if (at != null && at.alpha() > 0.01F) {
             solids.computeIfAbsent(mesh.texture(), t -> new ArrayList<>()).add(new Solid(mesh, at, rgb, glow));
         }
     }
 
-    /** Replaces the sky: one colour overhead, one at the horizon, one below. The strongest one wins. */
     public void sky(int top, int horizon, int bottom, float alpha) {
         if (alpha > 0.01F && (sky == null || alpha > sky.alpha)) {
             sky = new Sky(top, horizon, bottom, Math.min(1, alpha));
         }
     }
 
-    /**
-     * A see-through picture facing the camera and turned by {@code angle}: smoke, cloud, dust. It thins out
-     * as the camera comes into it, so that a cutscene is never blinded.
-     */
     public void puff(ResourceLocation texture, Vec3 at, float size, float angle, int colour) {
         float clear = (float) Mth.clamp((eye.distanceTo(at) - size * 0.4) / (size * 0.8), 0, 1);
         colour = (int) ((colour >>> 24) * clear) << 24 | colour & 0xFFFFFF;
@@ -126,7 +176,16 @@ public final class Canvas {
                         colour));
     }
 
-    /** A glowing ball: {@code core} where it faces you, {@code rim} round its edge. */
+    public void picture(ResourceLocation texture, Vec3 centre, Vec3 across, Vec3 up, int colour, boolean light) {
+        if ((colour >>> 24) == 0) {
+            return;
+        }
+        RenderType type = light ? SpellRenderTypes.light(texture) : SpellRenderTypes.mist(texture);
+        (light ? lights : mist).computeIfAbsent(type, t -> new ArrayList<>()).add(new Picture(
+                centre.subtract(across).add(up), centre.subtract(across).subtract(up), centre.add(across).subtract(up),
+                centre.add(across).add(up), colour));
+    }
+
     public void sphere(Vec3 centre, float radius, int core, int rim) {
         if (radius <= 0.01F) {
             return;
@@ -144,20 +203,6 @@ public final class Canvas {
         }
     }
 
-    private static Vec3 onSphere(int ring, int slice, int rings, int slices) {
-        double lat = Math.PI * ring / rings - Math.PI / 2, lon = Math.PI * 2 * slice / slices;
-        return new Vec3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
-    }
-
-    private static int shade(Vec3 normal, Vec3 toEye, int core, int rim) {
-        float facing = (float) Math.abs(normal.dot(toEye));
-        return FastColor.ARGB32.lerp(facing * facing, rim, core);
-    }
-
-    /**
-     * A ring of light standing at any angle: its plane is square to {@code axis}. Bright in the middle of
-     * {@code width}, fading to both edges. {@code deep} of 0 leaves out the see-through underlay.
-     */
     public void hoop(Vec3 centre, Vec3 axis, float radius, float width, float turn, int deep, int rgb, float alpha) {
         if (alpha <= 0.01F || radius <= 0.01F) {
             return;
@@ -168,7 +213,7 @@ public final class Canvas {
         for (int i = 0; i < steps; i++) {
             double a = turn + Math.PI * 2 * i / steps, b = turn + Math.PI * 2 * (i + 1) / steps;
             Vec3 p = u.scale(Math.cos(a)).add(v.scale(Math.sin(a))), q = u.scale(Math.cos(b)).add(v.scale(Math.sin(b)));
-            for (float side : new float[] {-width / 2, width / 2}) {
+            for (float side : new float[]{-width / 2, width / 2}) {
                 Vec3 p0 = centre.add(p.scale(radius)), q0 = centre.add(q.scale(radius));
                 Vec3 p1 = centre.add(p.scale(radius + side)), q1 = centre.add(q.scale(radius + side));
                 quad(p0, p1, q1, q0, colour(rgb, alpha), colour(rgb, 0), colour(rgb, 0), colour(rgb, alpha));
@@ -179,22 +224,8 @@ public final class Canvas {
         }
     }
 
-    /** The top of the ground at a column, looked for from a few blocks above {@code near}. */
-    public static double groundY(net.minecraft.world.level.Level level, double x, double z, double near) {
-        var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int y = Mth.floor(near) + 8; y > near - 16; y--) {
-            at.set(Mth.floor(x), y, Mth.floor(z));
-            var state = level.getBlockState(at);
-            if (!state.getCollisionShape(level, at).isEmpty()) {
-                return y + state.getCollisionShape(level, at).max(net.minecraft.core.Direction.Axis.Y);
-            }
-        }
-        return near;
-    }
-
-    /** A ring that runs over the terrain, with a low wall of light on it {@code height} tall. */
-    public void groundRing(net.minecraft.world.level.Level level, Vec3 centre, float radius, float width,
-            float height, int rgb, float alpha) {
+    public void groundRing(Level level, Vec3 centre, float radius, float width,
+                           float height, int rgb, float alpha) {
         if (alpha <= 0.01F || radius <= 0.1F) {
             return;
         }
@@ -219,7 +250,6 @@ public final class Canvas {
         }
     }
 
-    /** Tints the whole world behind the effects: a darkening sky, frozen time. The strongest one wins. */
     public void wash(int rgb, float alpha) {
         if (alpha > wash) {
             wash = alpha;
@@ -227,17 +257,14 @@ public final class Canvas {
         }
     }
 
-    /** A glowing four-cornered shape, coloured (ARGB) at each corner. */
     public void quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ab, int bb, int cb, int db) {
         shapes.add(new Shape(a, b, c, d, ab, bb, cb, db));
     }
 
-    /** Like {@link #quad}, but laid over what is behind it instead of added to it. */
     public void veil(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ab, int bb, int cb, int db) {
         veils.add(new Shape(a, b, c, d, ab, bb, cb, db));
     }
 
-    /** A soft light facing the camera. */
     public void sprite(Vec3 at, float size, int colour) {
         Vec3 r = right.scale(size / 2), u = up.scale(size / 2);
         lights.computeIfAbsent(SpellRenderTypes.light(GLOW), t -> new ArrayList<>()).add(
@@ -245,7 +272,6 @@ public final class Canvas {
                         colour));
     }
 
-    /** A streak of light between two points, always turned broadside to the camera. */
     public void beam(Vec3 from, Vec3 to, float width, int colour) {
         Vec3 side = to.subtract(from).cross(eye.subtract(from));
         if (side.lengthSqr() < 1e-6) {
@@ -256,7 +282,6 @@ public final class Canvas {
                 new Picture(from.add(side), from.subtract(side), to.subtract(side), to.add(side), colour));
     }
 
-    /** A picture lying flat, turned by {@code angle} radians. */
     public void flat(ResourceLocation texture, Vec3 centre, float radius, float angle, int colour, boolean light) {
         if (radius <= 0.01F) {
             return;
@@ -269,17 +294,76 @@ public final class Canvas {
                 centre.add(x).subtract(z), colour));
     }
 
-    /**
-     * A magic circle: its lines laid on in a deep colour so they read by day, with a fainter glow of the
-     * bright one over them so they shine by night.
-     */
     public void seal(ResourceLocation texture, Vec3 centre, float radius, float angle, int deep, int bright,
-            float alpha) {
+                     float alpha) {
         flat(texture, centre, radius, angle, colour(deep, alpha), false);
         flat(texture, centre, radius, angle, colour(bright, alpha * 0.4F), true);
     }
 
-    /** A flat ring of light, bright at {@code radius} and fading inwards over {@code width}. */
+    public void projectedSeal(Level level, ResourceLocation texture, Vec3 feet, float radius,
+                              float angle, int deep, int bright, float alpha) {
+        if (radius <= 0.01F || alpha <= 0.01F) {
+            return;
+        }
+        List<Corner> laid = project(level, feet, radius, angle);
+        List<Corner> stain = stains.computeIfAbsent(SpellRenderTypes.mist(texture), t -> new ArrayList<>());
+        List<Corner> gleam = gleams.computeIfAbsent(SpellRenderTypes.light(texture), t -> new ArrayList<>());
+        for (Corner corner : laid) {
+            stain.add(corner.tinted(deep, alpha));
+            gleam.add(corner.tinted(bright, alpha * 0.4F));
+        }
+    }
+
+    private List<Corner> project(Level level, Vec3 centre, float radius, float angle) {
+        List<Corner> into = new ArrayList<>();
+        double cos = Math.cos(angle), sin = Math.sin(angle), span = radius * (Math.abs(cos) + Math.abs(sin));
+        double lift = 0.004 + eye.distanceTo(centre) * 0.00015;
+        var pos = new BlockPos.MutableBlockPos();
+        var next = new BlockPos.MutableBlockPos();
+        for (int x = Mth.floor(centre.x - span); x <= Mth.floor(centre.x + span); x++) {
+            for (int z = Mth.floor(centre.z - span); z <= Mth.floor(centre.z + span); z++) {
+                for (int y = Mth.floor(centre.y + CLIMB); y >= Mth.floor(centre.y - DROP) - 1; y--) {
+                    var state = level.getBlockState(pos.set(x, y, z));
+                    if (state.isAir() || state.getCollisionShape(level, pos).isEmpty()) {
+                        continue;
+                    }
+                    boolean floor = false;
+                    for (var box : state.getShape(level, pos).toAabbs()) {
+                        double top = y + box.maxY;
+                        if (top > centre.y + CLIMB || top < centre.y - DROP
+                                || box.maxY >= 1 && full(level, next.set(x, y + 1, z))) {
+                            continue;
+                        }
+                        floor |= box.minX <= 0 && box.maxX >= 1 && box.minZ <= 0 && box.maxZ >= 1;
+                        float near = (float) Mth.clamp((DROP - (centre.y - top)) / (DROP - SOLID_DROP), 0, 1);
+                        int lit = colour(0xFFFFFF, near), under = colour(0xFFFFFF, near * 0.35F);
+                        double x0 = x + box.minX, x1 = x + box.maxX, z0 = z + box.minZ, z1 = z + box.maxZ;
+                        double up = top + lift, low = y + box.minY;
+                        Vec3 a = new Vec3(x0, up, z0), b = new Vec3(x0, up, z1), c = new Vec3(x1, up, z1),
+                                d = new Vec3(x1, up, z0);
+                        cut(centre, radius, cos, sin, into, a, lit, b, lit, c, lit, d, lit);
+                        if (box.minX > 0 || !full(level, next.set(x - 1, y, z))) {
+                            edge(centre, radius, cos, sin, into, a, b, low, -lift, 0, lit, under);
+                        }
+                        if (box.maxX < 1 || !full(level, next.set(x + 1, y, z))) {
+                            edge(centre, radius, cos, sin, into, c, d, low, lift, 0, lit, under);
+                        }
+                        if (box.minZ > 0 || !full(level, next.set(x, y, z - 1))) {
+                            edge(centre, radius, cos, sin, into, d, a, low, 0, -lift, lit, under);
+                        }
+                        if (box.maxZ < 1 || !full(level, next.set(x, y, z + 1))) {
+                            edge(centre, radius, cos, sin, into, b, c, low, 0, lift, lit, under);
+                        }
+                    }
+                    if (floor) {
+                        break;
+                    }
+                }
+            }
+        }
+        return into;
+    }
+
     public void ring(Vec3 centre, float radius, float width, int rgb, float alpha) {
         int steps = 64;
         float inner = Math.max(0, radius - width);
@@ -292,7 +376,6 @@ public final class Canvas {
         }
     }
 
-    /** A low wall of light standing on a circle. */
     public void curtain(Vec3 centre, float radius, float height, int rgb, float alpha) {
         int steps = 64;
         for (int i = 0; i < steps; i++) {
@@ -339,11 +422,12 @@ public final class Canvas {
             }
             buffers.endBatch(type);
         });
-        // Smoke in front of smoke: farthest first.
-        mist.values().forEach(list -> list.sort(java.util.Comparator.comparingDouble(
+        mist.values().forEach(list -> list.sort(Comparator.comparingDouble(
                 (Picture p) -> p.a.add(p.c).scale(0.5).distanceToSqr(eye)).reversed()));
+        laid(pose, buffers, stains);
         pictures(pose, buffers, mist);
         shapes(pose, buffers, SpellRenderTypes.VEIL, veils);
+        laid(pose, buffers, gleams);
         pictures(pose, buffers, lights);
         shapes(pose, buffers, SpellRenderTypes.GLOW, shapes);
     }
@@ -363,13 +447,13 @@ public final class Canvas {
         buffers.endBatch(type);
     }
 
-    private void point(VertexConsumer consumer, org.joml.Matrix4f matrix, Vec3 p, int colour) {
+    private void point(VertexConsumer consumer, Matrix4f matrix, Vec3 p, int colour) {
         consumer.addVertex(matrix, (float) (p.x - eye.x), (float) (p.y - eye.y), (float) (p.z - eye.z))
                 .setColor(colour);
     }
 
     private void pictures(PoseStack pose, MultiBufferSource.BufferSource buffers,
-            Map<RenderType, List<Picture>> byType) {
+                          Map<RenderType, List<Picture>> byType) {
         var matrix = pose.last().pose();
         byType.forEach((type, list) -> {
             VertexConsumer consumer = buffers.getBuffer(type);
@@ -383,19 +467,30 @@ public final class Canvas {
         });
     }
 
-    private void corner(VertexConsumer consumer, org.joml.Matrix4f matrix, Vec3 p, float u, float v, int colour) {
+    private void corner(VertexConsumer consumer, Matrix4f matrix, Vec3 p, float u, float v, int colour) {
         consumer.addVertex(matrix, (float) (p.x - eye.x), (float) (p.y - eye.y), (float) (p.z - eye.z)).setUv(u, v)
                 .setColor(colour);
+    }
+
+    private void laid(PoseStack pose, MultiBufferSource.BufferSource buffers, Map<RenderType, List<Corner>> byType) {
+        var matrix = pose.last().pose();
+        byType.forEach((type, list) -> {
+            VertexConsumer consumer = buffers.getBuffer(type);
+            for (Corner c : list) {
+                corner(consumer, matrix, c.at, c.u, c.v, c.colour);
+            }
+            buffers.endBatch(type);
+        });
     }
 
     private void dome(PoseStack pose, MultiBufferSource.BufferSource buffers) {
         VertexConsumer consumer = buffers.getBuffer(SpellRenderTypes.SKY);
         var matrix = pose.last().pose();
-        float radius = Math.min(220, net.minecraft.client.Minecraft.getInstance().gameRenderer.getDepthFar() * 0.75F);
+        float radius = Math.min(220, Minecraft.getInstance().gameRenderer.getDepthFar() * 0.75F);
         int rings = 16, slices = 32;
         for (int i = 0; i < rings; i++) {
             for (int j = 0; j < slices; j++) {
-                for (int[] corner : new int[][] {{i, j}, {i + 1, j}, {i + 1, j + 1}, {i, j + 1}}) {
+                for (int[] corner : new int[][]{{i, j}, {i + 1, j}, {i + 1, j + 1}, {i, j + 1}}) {
                     Vec3 d = onSphere(corner[0], corner[1], rings, slices);
                     float high = (float) Math.sqrt(Math.abs(d.y));
                     int rgb = FastColor.ARGB32.lerp(high, sky.horizon | 0xFF000000,
@@ -408,11 +503,10 @@ public final class Canvas {
         buffers.endBatch(SpellRenderTypes.SKY);
     }
 
-    /** A box round the camera: one face of it lies over every pixel. */
     private void shade(PoseStack pose, MultiBufferSource.BufferSource buffers) {
         VertexConsumer consumer = buffers.getBuffer(SpellRenderTypes.SHADE);
         int colour = colour(washColour, wash);
-        for (Axis axis : new Axis[] {Axis.YP, Axis.XP}) {
+        for (Axis axis : new Axis[]{Axis.YP, Axis.XP}) {
             for (int turn = 0; turn < 4; turn++) {
                 if (axis == Axis.XP && turn % 2 == 0) {
                     continue;
@@ -428,5 +522,31 @@ public final class Canvas {
             }
         }
         buffers.endBatch(SpellRenderTypes.SHADE);
+    }
+
+    private record Model(Mesh mesh, Xform at) {
+    }
+
+    private record Picture(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int colour) {
+    }
+
+    private record Shape(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ab, int bb, int cb, int db) {
+    }
+
+    private record Solid(Mesh mesh, Xform at, int rgb, float glow) {
+    }
+
+    private record Sky(int top, int horizon, int bottom, float alpha) {
+    }
+
+    private record Corner(Vec3 at, float u, float v, int colour) {
+        Corner toward(Corner to, float t) {
+            return new Corner(at.lerp(to.at, t), Mth.lerp(t, u, to.u), Mth.lerp(t, v, to.v),
+                    FastColor.ARGB32.lerp(t, colour, to.colour));
+        }
+
+        Corner tinted(int rgb, float alpha) {
+            return new Corner(at, u, v, Canvas.colour(rgb, alpha * (colour >>> 24) / 255F));
+        }
     }
 }

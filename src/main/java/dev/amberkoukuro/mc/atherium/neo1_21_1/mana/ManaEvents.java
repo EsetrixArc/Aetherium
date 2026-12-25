@@ -2,6 +2,7 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.mana;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.Magic;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.Casting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,13 +17,15 @@ public final class ManaEvents {
     public static final TagKey<DamageType> BYPASSES_MANA_SHIELD =
             TagKey.create(Registries.DAMAGE_TYPE, Atherium.id("bypasses_mana_shield"));
 
+    private ManaEvents() {
+    }
+
     @SubscribeEvent
     static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive()) {
             return;
         }
         Mana.tick(player);
-        // Spawned by the server so that everyone nearby can see the shield.
         if (Mana.get(player).shield() && player.tickCount % 4 == 0) {
             double angle = player.tickCount * 0.35;
             player.serverLevel().sendParticles(ParticleTypes.ENCHANTED_HIT,
@@ -38,14 +41,19 @@ public final class ManaEvents {
         }
     }
 
-    // A client starts with no mana information, and a new player entity needs it again.
     @SubscribeEvent
     static void login(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            Casting.setOvercasting(player, false);
+        }
         sync(event);
     }
 
     @SubscribeEvent
     static void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (!event.isEndConquered() && event.getEntity() instanceof ServerPlayer player) {
+            Magic.get(player).entropy = 0;
+        }
         sync(event);
     }
 
@@ -60,6 +68,4 @@ public final class ManaEvents {
             Magic.sync(player);
         }
     }
-
-    private ManaEvents() {}
 }

@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-/** A ritual pillar. Stacked ones read as a single column: one base, one shaft, one capital. */
 public class PillarBlock extends Block {
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
@@ -30,7 +29,7 @@ public class PillarBlock extends Block {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+                                     BlockPos pos, BlockPos neighborPos) {
         if (direction.getAxis() != Direction.Axis.Y) {
             return state;
         }

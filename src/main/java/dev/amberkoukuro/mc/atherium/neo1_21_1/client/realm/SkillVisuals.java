@@ -1,26 +1,24 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ClientKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.*;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.realm.Realms;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
 
-/** The three skills: Inversion, Heaven's Gate and the moment of ascension. */
+import java.util.ArrayList;
+import java.util.List;
+
 final class SkillVisuals {
+    private SkillVisuals() {
+    }
+
     private static ClientLevel level() {
         return Minecraft.getInstance().level;
     }
 
-    /** The ground's weight turned upside down, then returned all at once. */
     static final class Inversion implements Effect {
         private final Vec3 centre;
         private final int[] caught;
@@ -74,7 +72,6 @@ final class SkillVisuals {
                     Fx.PALE_VIOLET, there);
             canvas.groundRing(level(), centre, radius * grow, 1.6F, 0.9F, Fx.VIOLET, there);
             float rising = there * (1 - Xform.ramp(age, Realms.INVERSION_SLAM - 8, Realms.INVERSION_SLAM));
-            // Streaks of weight falling the wrong way.
             for (int i = 0; i < 46; i++) {
                 double a = i * 2.399963, r = Math.sqrt((i * 0.618034) % 1) * radius;
                 float life = (age * 0.055F + i * 0.377F) % 1;
@@ -91,7 +88,6 @@ final class SkillVisuals {
                         age * 0.2F, Fx.DEEP_VIOLET, Fx.VIOLET, there);
                 canvas.beam(new Vec3(at.x, centre.y, at.z), at, 0.18F, Canvas.colour(Fx.VIOLET, 0.6F * rising));
             }
-            // The golden ceiling, and what comes down from it.
             float ceiling = Xform.ramp(age, Realms.INVERSION_HANG - 16, Realms.INVERSION_HANG)
                     * (1 - Xform.ramp(age, Realms.INVERSION_SLAM + 8, Realms.INVERSION_SLAM + 22));
             double drop = Xform.in((age - Realms.INVERSION_SLAM) / 6);
@@ -114,10 +110,7 @@ final class SkillVisuals {
         }
     }
 
-    /** A seal the size of a courtyard opens in the sky and fires into the ground beneath it. */
     static final class Gate implements Effect {
-        private record Beam(Vec3 at, float born, int seed) {}
-
         private final Vec3 centre;
         private final float start;
         private final List<Beam> beams = new ArrayList<>();
@@ -163,7 +156,6 @@ final class SkillVisuals {
             canvas.seal(Canvas.CIRCLE_INNER, sky.add(0, -0.8, 0), radius * 0.36F * grow, age * 0.07F, Fx.DEEP_GOLD,
                     Fx.PALE_GOLD, there);
             canvas.sprite(sky.add(0, -1, 0), 12 * grow, Canvas.colour(Fx.PALE_GOLD, 0.35F * there));
-            // A brass rim round it, with worlds running on the rail.
             canvas.solid(RealmMeshes.ARMILLARY, Fx.stand(sky.add(0, -0.6, 0), age * 0.012F, radius * 1.2F * grow, there),
                     0xFFFFFF, 0.85F);
             for (int i = 0; i < 8; i++) {
@@ -191,9 +183,11 @@ final class SkillVisuals {
                 }
             }
         }
+
+        private record Beam(Vec3 at, float born, int seed) {
+        }
     }
 
-    /** The moment of ascension: both realms wind round the caster, then burst outward. */
     static final class Ascend implements Effect {
         private final Vec3 centre;
         private final float start;
@@ -222,7 +216,6 @@ final class SkillVisuals {
         public void draw(Canvas canvas, float time, float partial) {
             float age = time - start;
             float gather = Xform.ramp(age, 0, 8) * (1 - Xform.ramp(age, Realms.ASCENSION_BURST, Realms.ASCENSION_BURST + 8));
-            // Two strands of light winding upwards.
             for (int strand = 0; strand < 2; strand++) {
                 boolean gold = strand == 0;
                 Vec3 last = null;
@@ -256,6 +249,4 @@ final class SkillVisuals {
             }
         }
     }
-
-    private SkillVisuals() {}
 }

@@ -6,8 +6,6 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Creature;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.CreatureType;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.RelicSword;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModEntities;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,18 +19,26 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-/** Thrones standing empty, and when each gets its King back. */
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public final class KingSeats extends SavedData {
-    /** Ten minutes of game time. */
     public static final int RESPAWN_TICKS = 10 * 60 * 20;
-
-    private record Empty(Direction back, long due) {}
-
     private final Map<BlockPos, Empty> empty = new LinkedHashMap<>();
 
     public static KingSeats of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(KingSeats::new, KingSeats::load), "atherium_kings_seats");
+    }
+
+    private static KingSeats load(CompoundTag tag, HolderLookup.Provider registries) {
+        KingSeats seats = new KingSeats();
+        for (Tag raw : tag.getList("empty", Tag.TAG_COMPOUND)) {
+            CompoundTag entry = (CompoundTag) raw;
+            seats.empty.put(BlockPos.of(entry.getLong("centre")),
+                    new Empty(Direction.from2DDataValue(entry.getInt("back")), entry.getLong("due")));
+        }
+        return seats;
     }
 
     public void died(ServerLevel level, Arena arena) {
@@ -50,7 +56,6 @@ public final class KingSeats extends SavedData {
         return empty.containsKey(centre);
     }
 
-    /** Seats a new King wherever one is due and somebody is near enough for him to exist. */
     public void tick(ServerLevel level) {
         var each = empty.entrySet().iterator();
         while (each.hasNext()) {
@@ -60,7 +65,6 @@ public final class KingSeats extends SavedData {
             if (level.getGameTime() < seat.getValue().due() || !level.isPositionEntityTicking(throne)) {
                 continue;
             }
-            // An unclaimed sword goes back with him, so they cannot pile up.
             level.getEntitiesOfClass(RelicSword.class, new AABB(arena.centre()).inflate(24))
                     .forEach(RelicSword::discard);
             Creature king = ModEntities.creature(CreatureType.HOLLOW_KING).create(level);
@@ -87,14 +91,7 @@ public final class KingSeats extends SavedData {
         return tag;
     }
 
-    private static KingSeats load(CompoundTag tag, HolderLookup.Provider registries) {
-        KingSeats seats = new KingSeats();
-        for (Tag raw : tag.getList("empty", Tag.TAG_COMPOUND)) {
-            CompoundTag entry = (CompoundTag) raw;
-            seats.empty.put(BlockPos.of(entry.getLong("centre")),
-                    new Empty(Direction.from2DDataValue(entry.getInt("back")), entry.getLong("due")));
-        }
-        return seats;
+    private record Empty(Direction back, long due) {
     }
 
     @EventBusSubscriber(modid = Atherium.MODID)

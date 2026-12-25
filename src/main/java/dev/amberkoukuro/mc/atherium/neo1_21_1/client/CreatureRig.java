@@ -1,27 +1,23 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.client;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
-/** The jointed models written by assets-src/creatures.py, read once and cached until resources reload. */
 record CreatureRig(List<Part> parts) {
-    /** vertices holds 12 floats a face (four corners); normals 3; colors one RGB. */
-    record Part(String name, int parent, float px, float py, float pz, String anim, float phase, float amp,
-            String layer, float[] vertices, float[] normals, int[] colors) {}
-
+    static final ResourceManagerReloadListener RELOAD = (ResourceManager manager) -> CreatureRig.CACHE.clear();
     private static final Map<String, CreatureRig> CACHE = new HashMap<>();
-    static final ResourceManagerReloadListener RELOAD = (ResourceManager manager) -> CACHE.clear();
 
     static CreatureRig of(String id) {
         return CACHE.computeIfAbsent(id, CreatureRig::load);
@@ -43,7 +39,6 @@ record CreatureRig(List<Part> parts) {
                     colors[f] = face.get(0).getAsInt();
                     int corners = (face.size() - 1) / 3;
                     for (int c = 0; c < 4; c++) {
-                        // Triangles repeat their last corner to make a quad.
                         int from = 1 + Math.min(c, corners - 1) * 3;
                         for (int axis = 0; axis < 3; axis++) {
                             vertices[f * 12 + c * 3 + axis] = face.get(from + axis).getAsFloat();
@@ -69,5 +64,9 @@ record CreatureRig(List<Part> parts) {
             LogUtils.getLogger().error("Missing creature model {}", id, e);
         }
         return new CreatureRig(parts);
+    }
+
+    record Part(String name, int parent, float px, float py, float pz, String anim, float phase, float amp,
+                String layer, float[] vertices, float[] normals, int[] colors) {
     }
 }

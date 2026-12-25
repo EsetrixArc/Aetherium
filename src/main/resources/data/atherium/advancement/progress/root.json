@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "atherium:research_journal"
+    },
+    "title": {
+      "translate": "advancement.atherium.root"
+    },
+    "description": {
+      "translate": "advancement.atherium.root.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "show_toast": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

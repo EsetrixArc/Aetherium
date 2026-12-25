@@ -1,10 +1,10 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.residue;
 
-import java.util.Locale;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 
-/** The elemental debuffs, shown in game as "Residue; <name>". */
+import java.util.Locale;
+
 public enum Residue {
     BLAZE(0xE2663C, 5, 60),
     CURRENT(0x4C8CF0, 1, 100),

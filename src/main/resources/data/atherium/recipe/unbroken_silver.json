@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:folding_staff_part"
+    },
+    {
+      "item": "atherium:ley_heart"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "id": "atherium:unbroken_silver",
+    "count": 1
+  }
+}

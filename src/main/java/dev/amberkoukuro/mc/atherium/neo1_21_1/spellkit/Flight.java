@@ -8,8 +8,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** Lending a player flight. Each lender uses its own {@code key}, so they never take back each other's. */
 public final class Flight {
+    private Flight() {
+    }
+
     public static void grant(ServerPlayer player, ResourceLocation key) {
         AttributeInstance attribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (attribute != null) {
@@ -28,7 +30,6 @@ public final class Flight {
         }
     }
 
-    /** Stops them flying now and lets them down gently. */
     public static void ground(ServerPlayer player) {
         player.getAbilities().flying = false;
         player.onUpdateAbilities();
@@ -36,6 +37,4 @@ public final class Flight {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 160, 0, false, false, true));
         }
     }
-
-    private Flight() {}
 }

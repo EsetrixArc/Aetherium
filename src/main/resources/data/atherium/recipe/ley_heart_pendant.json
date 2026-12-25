@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "S S",
+    " H "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "H": {
+      "item": "atherium:ley_heart"
+    }
+  },
+  "result": {
+    "id": "atherium:ley_heart_pendant",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "tithe_shrine",
+  "biomes": "#atherium:has_structure/tithe_shrine",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

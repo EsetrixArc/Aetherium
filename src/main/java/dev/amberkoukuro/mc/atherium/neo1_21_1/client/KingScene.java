@@ -2,6 +2,7 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.CameraView;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Cinema;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Arena;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Creature;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.CreatureType;
@@ -17,29 +18,27 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.*;
 
-/**
- * The Hollow King's encounter as the challenger sees it: the warning, the cutscene camera, the walk
- * behind him, the ward's shove and the execution. All of it follows the King's synced stage.
- */
 public final class KingScene {
     static final ResourceLocation LAYER = Atherium.id("king_scene");
 
     private static Creature king;
-    /** The stage of a cutscene about this player, or NONE. */
     private static KingEncounter.Stage scene = KingEncounter.Stage.NONE;
     private static boolean warning;
     private static int warned;
     private static boolean filming;
     private static CameraType cameraBefore;
     private static Vec3 position = Vec3.ZERO, look = Vec3.ZERO;
+    private static Vec3 drift = Vec3.ZERO, lookDrift = Vec3.ZERO;
     private static long lastFrame;
     private static double release;
+    private static float lens, open;
+    private static double killSide;
+    private static float pace;
+
+    private KingScene() {
+    }
 
     public static void tick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
@@ -74,15 +73,17 @@ public final class KingScene {
         film(mc, player);
     }
 
-    /** Holds the game in third person while the cutscene camera has the view. */
     private static void film(Minecraft mc, LocalPlayer player) {
         boolean shooting = scene != KingEncounter.Stage.NONE && king != null;
         if (shooting && !filming) {
             filming = true;
             cameraBefore = mc.options.getCameraType();
-            // Start from the player's own eyes, so the first move is a glide and not a cut.
             position = player.getEyePosition();
             look = position.add(player.getViewVector(1).scale(4));
+            drift = lookDrift = Vec3.ZERO;
+            lens = mc.options.fov().get();
+            open = 0;
+            killSide = 0;
             lastFrame = System.nanoTime();
         }
         if (filming) {
@@ -102,7 +103,6 @@ public final class KingScene {
         }
     }
 
-    /** Where the camera is this frame, or null to leave the game's own. Called from the camera mixin. */
     public static CameraView view(float partial) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -112,17 +112,21 @@ public final class KingScene {
         long now = System.nanoTime();
         double dt = Math.min(0.1, (now - lastFrame) / 1e9);
         lastFrame = now;
+        float base = mc.options.fov().get();
         if (scene == KingEncounter.Stage.NONE || king == null) {
-            // Glide back into the player's eyes, then hand the camera back.
-            release += dt / 0.8;
+            release += dt;
+            open = Math.max(0, open - (float) dt / 0.5F);
             Vec3 eyes = player.getEyePosition(partial);
-            double k = ease(release);
-            if (release >= 0.92) {
+            follow(eyes, eyes.add(player.getViewVector(partial).scale(4)), 5 + release * 9, dt);
+            lens += (base - lens) * (float) (1 - Math.exp(-dt * 6));
+            if (position.distanceTo(eyes) < 0.2 && release > 0.4 || release > 2) {
                 stopFilming(mc);
                 return null;
             }
-            return CameraView.looking(position.lerp(eyes, k), look.lerp(eyes.add(player.getViewVector(partial).scale(4)), k));
+            return CameraView.looking(position, look);
         }
+        open = Math.min(1, open + (float) dt / 0.8F);
+        float wanted = base;
         release = 0;
         Arena arena = king.arena();
         Vec3 me = player.getPosition(partial);
@@ -130,29 +134,26 @@ public final class KingScene {
         Vec3 from;
         Vec3 at;
         if (scene == KingEncounter.Stage.RISING) {
-            // Over the challenger's shoulder, creeping in as he stands.
             double t = ease((king.stageAge + partial) / KingEncounter.RISE_TICKS);
             double z = arena.local(me).z;
             from = arena.at(Mth.lerp(t, 3.4, 2.0), KingEncounter.pathHeight(z) + Mth.lerp(t, 3.3, 2.7),
                     Mth.clamp(z - Mth.lerp(t, 4.2, 2.8), 21.5, 29));
             at = arena.at(0, Mth.lerp(t, 6.3, 7.0), Arena.THRONE_Z);
+            wanted = (float) Mth.lerp(t, 74, 46);
         } else if (scene == KingEncounter.Stage.EXECUTION) {
             Vec3 middle = me.add(him).scale(0.5);
             Vec3 between = him.subtract(me).multiply(1, 0, 1);
             between = between.lengthSqr() < 0.01 ? new Vec3(0, 0, 1) : between.normalize();
             Vec3 side = new Vec3(-between.z, 0, between.x);
-            // Shoot from the side that keeps the camera nearer the middle of the graves.
-            if (arena.radius(middle.add(side)) > arena.radius(middle.subtract(side))) {
-                side = side.scale(-1);
+            if (killSide == 0) {
+                killSide = arena.radius(middle.add(side)) > arena.radius(middle.subtract(side)) ? -1 : 1;
             }
             double t = ease((king.stageAge + partial) / KingEncounter.KILL_TICK);
-            from = middle.add(side.scale(4.4 - 1.2 * t)).add(0, 2.4, 0);
-            at = middle.add(0, 1.3, 0);
+            from = middle.add(side.scale(killSide * (4.4 - 1.2 * t))).add(0, 2.4 - 1.4 * t, 0);
+            at = middle.add(0, 1.3 + 0.5 * t, 0);
+            wanted = (float) Mth.lerp(t, 62, 44);
         } else {
-            // Following the challenger, who is following him. Heights come from the route itself, so
-            // that each stair does not jolt the picture.
             double mine = arena.local(me).z, his = arena.local(him).z;
-            // High enough to clear whatever is under the camera as well as under the challenger.
             double behind = Math.min(mine + 4.8, 35.5);
             from = arena.at(1.7, Math.max(KingEncounter.pathHeight(mine), KingEncounter.pathHeight(behind)) + 3.4,
                     behind);
@@ -162,20 +163,34 @@ public final class KingScene {
         if (hit.getType() != HitResult.Type.MISS) {
             from = hit.getLocation().add(at.subtract(from).normalize().scale(0.3));
         }
-        double follow = 1 - Math.exp(-dt * 4);
-        position = position.lerp(from, follow);
-        look = look.lerp(at, follow);
+        follow(from, at, 4.2, dt);
+        lens += (wanted - lens) * (float) (1 - Math.exp(-dt * 2.5));
         return CameraView.looking(position, look);
+    }
+
+    private static void follow(Vec3 from, Vec3 at, double stiffness, double dt) {
+        int steps = Math.max(1, (int) Math.ceil(dt * 90));
+        double h = dt / steps, k = stiffness * stiffness, damping = 2 * stiffness;
+        for (int i = 0; i < steps; i++) {
+            drift = drift.add(from.subtract(position).scale(k).subtract(drift.scale(damping)).scale(h));
+            position = position.add(drift.scale(h));
+            lookDrift = lookDrift.add(at.subtract(look).scale(k).subtract(lookDrift.scale(damping)).scale(h));
+            look = look.add(lookDrift.scale(h));
+        }
+    }
+
+    public static void lensOf(ViewportEvent.ComputeFov event) {
+        if (filming && event.usedConfiguredFov()) {
+            event.setFOV(lens);
+        }
     }
 
     public static boolean filming() {
         return filming;
     }
 
-    /** The mouse does nothing while the camera is not yours. */
     public static void lockMouse(CalculatePlayerTurnEvent event) {
         if (filming) {
-            // The game scales turning by (0.6 s + 0.2) cubed, which this makes exactly zero.
             event.setMouseSensitivity(-1.0 / 3);
             event.setCinematicCameraEnabled(false);
         }
@@ -186,20 +201,22 @@ public final class KingScene {
         return t * t * (3 - 2 * t);
     }
 
-    /** Takes the controls: still during the close shots, walking after the King in between. */
     public static void input(MovementInputUpdateEvent event) {
         if (scene == KingEncounter.Stage.NONE || king == null
                 || !(event.getEntity() instanceof LocalPlayer player)) {
             return;
         }
         boolean walk = false;
+        float stride = 0;
         if (scene == KingEncounter.Stage.WALKING) {
             Arena arena = king.arena();
             Vec3 me = arena.local(player.position());
             double goal = Math.max(4.5, arena.local(king.position()).z + 4.5);
-            walk = me.z > goal + 0.5;
+            float needed = (float) Mth.clamp((me.z - goal) * 0.45, 0, 1);
+            pace += (needed - pace) * 0.2F;
+            stride = pace < 0.03F ? 0 : pace;
+            walk = stride > 0;
             player.getAbilities().flying = false;
-            // Head for the middle of the aisle, a few steps along.
             Vec3 towards = walk ? arena.at(0, me.y, Math.max(goal, me.z - 2)) : king.position();
             Vec3 heading = towards.subtract(player.position());
             float yaw = (float) (Mth.atan2(heading.z, heading.x) * Mth.RAD_TO_DEG) - 90;
@@ -210,7 +227,7 @@ public final class KingScene {
             player.setSprinting(false);
         }
         var input = event.getInput();
-        input.forwardImpulse = walk ? 1 : 0;
+        input.forwardImpulse = stride;
         input.leftImpulse = 0;
         input.up = walk;
         input.down = input.left = input.right = input.jumping = input.shiftKeyDown = false;
@@ -234,7 +251,6 @@ public final class KingScene {
         if (warning) {
             float pulse = 0.75F + 0.25F * Mth.sin(warned * 0.15F);
             float fade = Math.min(1, warned / 10F) * pulse;
-            // A red frame that thickens towards the edges.
             int steps = 24, band = Math.max(2, height / 90);
             for (int i = 0; i < steps; i++) {
                 int alpha = (int) (110 * fade * (1 - i / (float) steps) * (1 - i / (float) steps));
@@ -252,12 +268,18 @@ public final class KingScene {
             graphics.drawCenteredString(font, Component.translatable("hud.atherium.turn_back"), 0, 0, 0xFFFF5050);
             graphics.pose().popPose();
         }
+        if (!filming) {
+            return;
+        }
+        Cinema.vignette(graphics, open);
+        Cinema.bars(graphics, open);
         if (scene == KingEncounter.Stage.NONE || king == null) {
             return;
         }
-        int bar = height / 9;
-        graphics.fill(0, 0, width, bar, 0xFF000000);
-        graphics.fill(0, height - bar, width, height, 0xFF000000);
+        if (scene == KingEncounter.Stage.RISING) {
+            Cinema.title(graphics, Component.translatable("entity.atherium.hollow_king"), 0xE8DCC0,
+                    king.stageAge + delta.getGameTimeDeltaPartialTick(false) - 14);
+        }
         if (scene == KingEncounter.Stage.EXECUTION && king.stageAge >= KingEncounter.STRIKE_TICK) {
             float since = king.stageAge - KingEncounter.STRIKE_TICK + delta.getGameTimeDeltaPartialTick(false);
             int red = (int) (200 * Math.max(0, 1 - since / 12));
@@ -266,6 +288,4 @@ public final class KingScene {
             graphics.fill(0, 0, width, height, black << 24);
         }
     }
-
-    private KingScene() {}
 }

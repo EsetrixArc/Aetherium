@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:rewind_core"
+    },
+    {
+      "item": "atherium:hollow_crown_core"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ],
+  "result": {
+    "id": "atherium:thirteenth_cog",
+    "count": 1
+  }
+}

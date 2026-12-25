@@ -2,11 +2,11 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.spell;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.ArcaneBolt;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.glass.HallOfGlass;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.mana.Mana;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,22 +17,25 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** The behaviour behind each implemented spell. Returning BLOCKED costs the caster nothing. */
+import java.util.List;
+import java.util.function.Consumer;
+
 final class SpellEffects {
-    @FunctionalInterface
-    interface Effect {
-        CastResult apply(CastContext context);
+    private SpellEffects() {
     }
 
     static CastResult arcaneBolt(CastContext c) {
@@ -63,7 +66,6 @@ final class SpellEffects {
         if (target == null) {
             return CastResult.BLOCKED;
         }
-        // Far targets are pulled in, close ones are thrown back.
         Vec3 push = c.player().getLookAngle().scale(c.player().distanceTo(target) > 5 ? -1.2 : 1.2);
         target.push(push.x, push.y + 0.4, push.z);
         target.hurtMarked = true;
@@ -72,7 +74,10 @@ final class SpellEffects {
 
     static CastResult counterspell(CastContext c) {
         List<Projectile> incoming = c.player().level().getEntitiesOfClass(Projectile.class,
-                c.player().getBoundingBox().inflate(8), p -> p.getOwner() != c.player());
+                c.player().getBoundingBox().inflate(8), p -> p.getOwner() != c.player()
+                        && p.getDeltaMovement().lengthSqr() > 0.04
+                        && !(p instanceof ThrownEnderpearl)
+                        && !(p instanceof FishingHook));
         if (incoming.isEmpty()) {
             return CastResult.BLOCKED;
         }
@@ -81,6 +86,7 @@ final class SpellEffects {
             p.setOwner(c.player());
             p.hurtMarked = true;
         });
+        HallOfGlass.countered(c.player());
         return CastResult.SUCCESS;
     }
 
@@ -143,7 +149,6 @@ final class SpellEffects {
 
     static CastResult haste(CastContext c) {
         c.player().addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 200, 1));
-        // TODO Temporal Debt: repay this with slowness when it runs out.
         return self(c, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
     }
 
@@ -196,7 +201,7 @@ final class SpellEffects {
     }
 
     static CastResult lightOrb(CastContext c) {
-        var hit = c.player().pick(12, 0, false);
+        var hit = c.player().pick(12, 1, false);
         BlockPos pos = BlockPos.containing(hit.getLocation().subtract(c.player().getLookAngle().scale(0.1)));
         if (!c.player().level().getBlockState(pos).isAir()) {
             return CastResult.BLOCKED;
@@ -204,7 +209,6 @@ final class SpellEffects {
         c.player().level().setBlockAndUpdate(pos, Blocks.LIGHT.defaultBlockState());
         c.player().serverLevel().sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.1, 0.1, 0.1, 0.01);
-        // TODO the orb is permanent and invisible; make it a fading block with its own model.
         return CastResult.SUCCESS;
     }
 
@@ -223,7 +227,6 @@ final class SpellEffects {
         return items.isEmpty() ? CastResult.BLOCKED : CastResult.SUCCESS;
     }
 
-    /** Returns to the mark. Casting while looking straight down sets a new one. */
     static CastResult markAndRecall(CastContext c) {
         var player = c.player();
         var data = player.getPersistentData();
@@ -263,8 +266,6 @@ final class SpellEffects {
         return CastResult.SUCCESS;
     }
 
-    // --- helpers ---
-
     private static CastResult self(CastContext c, MobEffectInstance effect) {
         c.player().addEffect(effect);
         c.player().serverLevel().sendParticles(ParticleTypes.ENCHANT,
@@ -275,12 +276,13 @@ final class SpellEffects {
     private static LivingEntity aim(CastContext c, double range) {
         Vec3 from = c.player().getEyePosition();
         Vec3 to = from.add(c.player().getLookAngle().scale(range));
-        var block = c.player().level().clip(new net.minecraft.world.level.ClipContext(from, to,
-                net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE, c.player()));
+        var block = c.player().level().clip(new ClipContext(from, to,
+                ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, c.player()));
         AABB box = c.player().getBoundingBox().expandTowards(to.subtract(from)).inflate(1);
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(c.player().level(), c.player(), from,
-                block.getLocation(), box, e -> e instanceof LivingEntity && e.isAlive() && e != c.player());
+                block.getLocation(), box, e -> e instanceof LivingEntity && e.isAlive() && e != c.player()
+                        && !Servants.serves(e, c.player().getUUID()));
         return hit == null ? null : (LivingEntity) hit.getEntity();
     }
 
@@ -297,11 +299,12 @@ final class SpellEffects {
     }
 
     private static CastResult area(CastContext c, double radius, ParticleOptions particle,
-            java.util.function.Consumer<LivingEntity> action) {
+                                   Consumer<LivingEntity> action) {
         c.player().serverLevel().sendParticles(particle, c.player().getX(), c.player().getY() + 0.5,
                 c.player().getZ(), 80, radius / 2, 0.3, radius / 2, 0.02);
         c.player().level().getEntitiesOfClass(LivingEntity.class, c.player().getBoundingBox().inflate(radius),
-                e -> e != c.player() && c.player().canAttack(e)).forEach(action);
+                e -> e != c.player() && c.player().canAttack(e)
+                        && !Servants.serves(e, c.player().getUUID())).forEach(action);
         return CastResult.SUCCESS;
     }
 
@@ -332,5 +335,8 @@ final class SpellEffects {
                 sound, SoundSource.PLAYERS, 0.8F, 1);
     }
 
-    private SpellEffects() {}
+    @FunctionalInterface
+    interface Effect {
+        CastResult apply(CastContext context);
+    }
 }

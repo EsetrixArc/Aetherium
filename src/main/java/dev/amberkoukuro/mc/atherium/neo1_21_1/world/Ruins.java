@@ -1,25 +1,25 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.world;
 
+import dev.amberkoukuro.mc.atherium.neo1_21_1.block.ChalkBlock;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.CreatureType;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
-import java.util.function.Consumer;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.ritual.Circle;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.BellBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.LadderBlock;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.LeverBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-/** The smaller places of the world: one for each thing the notes say an older civilisation left behind. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Consumer;
+import java.util.function.IntPredicate;
+
 public enum Ruins implements Blueprint {
     RUINED_OBSERVATORY("Ruined Observatory", 10, 21, 18, Ruins::observatory),
     SUNKEN_LIBRARY("Sunken Library", 12, 27, 7, Ruins::library),
@@ -29,7 +29,10 @@ public enum Ruins implements Blueprint {
     FROZEN_CLOCKTOWER("Frozen Clocktower", 6, 13, 36, Ruins::clocktower),
     MIRAGE_PALACE("Mirage Palace", 11, 23, 14, Ruins::palace),
     FAILED_LABORATORY("Failed Laboratory", 10, 21, 10, Ruins::laboratory),
-    STANDING_STONES("Standing Stones", 7, 15, 7, Ruins::stones);
+    STANDING_STONES("Standing Stones", 7, 15, 7, Ruins::stones),
+    BROKEN_CIRCLE("Broken Circle", 4, 9, 4, Ruins::brokenCircle),
+    MOON_ALTAR("Moon Altar", 5, 11, 6, Ruins::moonAltar),
+    TITHE_SHRINE("Tithe Shrine", 4, 9, 6, Ruins::shrine);
 
     private final String title;
     private final int halfWidth, depth, height;
@@ -43,53 +46,6 @@ public enum Ruins implements Blueprint {
         this.plan = plan;
     }
 
-    @Override
-    public String id() {
-        return name().toLowerCase(java.util.Locale.ROOT);
-    }
-
-    @Override
-    public String title() {
-        return title;
-    }
-
-    @Override
-    public int halfWidth() {
-        return halfWidth;
-    }
-
-    @Override
-    public int depth() {
-        return depth;
-    }
-
-    @Override
-    public int height() {
-        return height;
-    }
-
-    @Override
-    public int below() {
-        return buried() ? 12 : 8;
-    }
-
-    @Override
-    public boolean buried() {
-        return this == SUNKEN_LIBRARY || this == CATACOMB;
-    }
-
-    @Override
-    public void draw(Builder b) {
-        plan.accept(b);
-    }
-
-    // --- shared pieces ---------------------------------------------------------
-
-    private interface Cell {
-        void at(int x, int z, double r);
-    }
-
-    /** Every column within a radius of (0, centre). */
     private static void disc(int centre, double radius, Cell cell) {
         int reach = (int) Math.ceil(radius);
         for (int x = -reach; x <= reach; x++) {
@@ -131,12 +87,9 @@ public enum Ruins implements Blueprint {
         }
     }
 
-    // --- Ruined observatory: a round hall under a broken dome --------------------
-
     private static void observatory(Builder b) {
         int c = 10;
         disc(c, 8.4, (x, z, r) -> {
-            // A star chart laid into the floor.
             boolean star = b.random.nextInt(14) == 0 && r < 6.5;
             b.set(x, -1, z, star ? Blocks.SEA_LANTERN : Math.abs(r - 4.5) < 0.6 ? Blocks.LAPIS_BLOCK
                     : Blocks.POLISHED_DEEPSLATE);
@@ -149,7 +102,7 @@ public enum Ruins implements Blueprint {
                 b.set(x, 7, z, Blocks.CHISELED_STONE_BRICKS);
             }
         });
-        // The dome, one quarter of it long since fallen.
+
         for (int y = 8; y <= 15; y++) {
             int level = y;
             double radius = Math.sqrt(Math.max(0, 70 - (y - 7) * (y - 7)));
@@ -168,21 +121,18 @@ public enum Ruins implements Blueprint {
             b.box(side * 2, 0, 1, side * 2, 4, 1, Blocks.POLISHED_DEEPSLATE);
             b.set(side * 2, 5, 1, Blocks.LANTERN);
         }
-        // The great telescope on its mount, aimed through the slit.
         b.box(-2, 0, c - 1, 2, 0, c + 1, Blocks.DARK_OAK_PLANKS);
         b.set(0, 1, c, Blocks.GOLD_BLOCK);
         b.set(0, 2, c, block("telescope"));
         for (int i = 1; i <= 4; i++) {
             b.set(0, 2 + i, c - i, Blocks.WAXED_COPPER_BLOCK);
         }
-        // The orrery: a sun with its wandering worlds hung about it.
         b.set(-4, 0, c + 3, Blocks.POLISHED_DEEPSLATE);
         b.set(-4, 1, c + 3, block("orrery"));
         chain(b, 0, 13, c + 2, 4, Blocks.SOUL_LANTERN);
         b.set(2, 6, c + 2, Blocks.SHROOMLIGHT);
         b.set(-3, 5, c - 1, Blocks.PRISMARINE);
         b.set(-2, 7, c + 4, Blocks.MAGMA_BLOCK);
-        // Fallen stone where the dome came down, and shelves that survived it.
         for (int i = 0; i < 26; i++) {
             int x = 1 + b.random.nextInt(5), z = c + 1 + b.random.nextInt(5);
             if (Math.hypot(x, z - c) < 7) {
@@ -200,10 +150,7 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.CLOCKWORK_OWL, 3, 0, c - 4);
     }
 
-    // --- Sunken library: flooded stacks below, a dry vault behind a door ---------
-
     private static void library(Builder b) {
-        // What shows above ground: a leaning porch over a stair.
         for (int x = -3; x <= 3; x++) {
             for (int z = 0; z <= 7; z++) {
                 b.set(x, -1, z, b.worn(Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_COBBLESTONE, Blocks.STONE_BRICKS));
@@ -215,7 +162,6 @@ public enum Ruins implements Blueprint {
             }
         }
         b.box(-3, 4, 1, 3, 4, 1, Blocks.PRISMARINE_BRICKS);
-        // The shell of the two rooms.
         for (int x = -11; x <= 11; x++) {
             for (int z = 8; z <= 27; z++) {
                 for (int y = -10; y <= -2; y++) {
@@ -225,7 +171,6 @@ public enum Ruins implements Blueprint {
                 }
             }
         }
-        // Stair down.
         for (int step = 0; step < 8; step++) {
             int y = -1 - step, z = 2 + step;
             b.box(-1, y + 1, z, 1, y + 3, z, Blocks.AIR);
@@ -237,7 +182,6 @@ public enum Ruins implements Blueprint {
             b.box(2, y, z, 2, Math.min(-1, y + 3), z, Blocks.STONE_BRICKS);
         }
         b.box(-1, -8, 10, 1, -6, 10, Blocks.WATER);
-        // A dry gallery around the drowned floor.
         for (int x = -10; x <= 10; x++) {
             for (int z = 9; z <= 20; z++) {
                 if (Math.abs(x) >= 9 || z >= 19) {
@@ -245,7 +189,6 @@ public enum Ruins implements Blueprint {
                 }
             }
         }
-        // Rows of drowned stacks.
         for (int row = 11; row <= 17; row += 3) {
             for (int x = -8; x <= 8; x++) {
                 if (Math.abs(x) <= 1) {
@@ -263,7 +206,6 @@ public enum Ruins implements Blueprint {
         }
         b.chest(-9, -9, 19, b.front, "library");
         b.chest(9, -9, 13, b.left, "library");
-        // The vault. Its door answers to a lever hidden behind the stacks beside it.
         b.box(-10, -5, 20, 10, -5, 20, Blocks.DARK_OAK_PLANKS);
         BlockState door = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, b.back);
         b.set(0, -4, 21, door);
@@ -288,8 +230,6 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.MIMIC_GRIMOIRE, 4, -4, 24);
     }
 
-    // --- Wizard's tower: each floor tests one thing ------------------------------
-
     private static void tower(Builder b) {
         int c = 8;
         String[][] floors = {{"Runes", "Chalk remembers"}, {"Ritual", "Offer, then light"},
@@ -306,14 +246,12 @@ public enum Ruins implements Blueprint {
                 }
             }
         });
-        // A steep hat of a roof.
         for (int y = 28; y <= 34; y++) {
             int level = y;
             disc(c, Math.max(0.5, 7.4 - (y - 28) * 1.15), (x, z, r) -> b.set(x, level, z, Blocks.DEEPSLATE_TILES));
         }
         b.box(-1, 0, 1, 1, 2, 3, Blocks.AIR);
         b.set(0, 3, 2, Blocks.CHISELED_STONE_BRICKS);
-        // One ladder all the way up the back wall.
         for (int y = 0; y <= 27; y++) {
             b.set(0, y, c + 5, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, b.front));
             b.set(0, y, c + 6, Blocks.STONE_BRICKS);
@@ -324,32 +262,28 @@ public enum Ruins implements Blueprint {
             chain(b, -2, y + 5, c - 2, 1, Blocks.LANTERN);
             chain(b, 2, y + 5, c - 2, 1, Blocks.LANTERN);
         }
-        // 1: a rune array waiting for its last piece.
         b.set(-2, 0, c, block("source_rune"));
         b.set(-1, 0, c, block("chalk_line"));
         b.set(1, 0, c, block("chalk_line"));
         b.set(2, 0, c, block("effect_rune"));
         b.chest(-4, 0, c + 2, b.right, "tower_runes");
-        // 2: a ritual circle.
         b.set(0, 7, c, block("ritual_focus"));
         disc(c, 3.3, (x, z, r) -> {
             if (r > 2.3) {
                 b.set(x, 7, z, block("chalk_line"));
             }
         });
-        for (int[] p : new int[][] {{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) {
+        for (int[] p : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) {
             b.set(p[0], 7, c + p[1], block("pedestal"));
             b.set(p[0], 8, c + p[1], block("witness_candle"));
         }
         b.chest(4, 7, c, b.left, "tower_ritual");
-        // 3: the sinks, and what happens when they are neglected.
         for (int x = -3; x <= 3; x += 3) {
             b.set(x, 14, c - 2, block("entropy_sink"));
         }
         b.set(-4, 14, c, block("grounding_rod"));
         b.set(3, 14, c + 2, block("broken_reactor"));
         b.spawn(CreatureType.FAILED_APPRENTICE, 0, 14, c);
-        // 4: the study at the top.
         for (int x = -4; x <= 4; x++) {
             for (int z = c - 4; z <= c + 3; z++) {
                 double r = Math.hypot(x, z - c);
@@ -364,8 +298,6 @@ public enum Ruins implements Blueprint {
         b.chest(0, 21, c - 3, b.back, "tower_study");
         cobwebs(b, 5, c - 5, c + 5, 0, 26, 90);
     }
-
-    // --- Overgrown greenhouse: the gardens ran wild ------------------------------
 
     private static void greenhouse(Builder b) {
         for (int x = -7; x <= 7; x++) {
@@ -396,7 +328,6 @@ public enum Ruins implements Blueprint {
             }
         }
         b.box(-1, 0, 2, 1, 2, 2, Blocks.AIR);
-        // Raised beds either side of the path.
         for (int z = 4; z <= 14; z += 5) {
             for (int side = -1; side <= 1; side += 2) {
                 for (int x = 3; x <= 5; x++) {
@@ -416,7 +347,6 @@ public enum Ruins implements Blueprint {
                 b.set(side * 6, 0, z + 1, Blocks.COMPOSTER);
             }
         }
-        // The thing that got loose: a thicket around the seed beds at the back.
         for (int x = -5; x <= 5; x++) {
             for (int z = 14; z <= 17; z++) {
                 if (b.random.nextInt(3) != 0 && !(x == 0 && z == 16)) {
@@ -431,7 +361,7 @@ public enum Ruins implements Blueprint {
         for (int i = 0; i < 26; i++) {
             int x = b.random.nextInt(13) - 6, z = 3 + b.random.nextInt(15), y = 4 + b.random.nextInt(2);
             b.set(x, y, z, Blocks.AZALEA_LEAVES.defaultBlockState()
-                    .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+                    .setValue(LeavesBlock.PERSISTENT, true));
         }
         for (int z = 6; z <= 14; z += 4) {
             chain(b, 0, 8, z, 2, Blocks.LANTERN);
@@ -440,10 +370,7 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.SPORE_SPRITE, 2, 0, 12);
     }
 
-    // --- Catacomb: a crypt, and one skull that still has things to say ----------
-
     private static void catacomb(Builder b) {
-        // A small mausoleum marks the way down.
         for (int x = -3; x <= 3; x++) {
             for (int z = 1; z <= 7; z++) {
                 b.set(x, -1, z, Blocks.DEEPSLATE_TILES);
@@ -453,7 +380,6 @@ public enum Ruins implements Blueprint {
             }
         }
         b.set(0, 6, 4, Blocks.SKELETON_SKULL);
-        // Stair.
         for (int step = 0; step < 9; step++) {
             int y = -1 - step, z = 3 + step;
             for (int x = -2; x <= 2; x++) {
@@ -464,7 +390,6 @@ public enum Ruins implements Blueprint {
                 b.set(x, y, z, stairs(Blocks.DEEPSLATE_BRICK_STAIRS, b.front));
             }
         }
-        // Passage with burial niches, and two chapels off it.
         room(b, -3, 3, 12, 22);
         room(b, -11, -4, 14, 20);
         room(b, 4, 11, 14, 20);
@@ -493,7 +418,6 @@ public enum Ruins implements Blueprint {
         chain(b, 0, -5, 17, 0, Blocks.SOUL_LANTERN);
         chain(b, -7, -5, 17, 0, Blocks.SOUL_LANTERN);
         chain(b, 7, -5, 17, 0, Blocks.SOUL_LANTERN);
-        // The ossuary and its talkative resident.
         b.box(-1, -9, 27, 1, -9, 27, Blocks.CHISELED_DEEPSLATE);
         b.set(0, -8, 27, block("talking_skull"));
         b.set(-1, -8, 27, block("witness_candle"));
@@ -519,8 +443,6 @@ public enum Ruins implements Blueprint {
             }
         }
     }
-
-    // --- Frozen clocktower: time runs differently on each floor ------------------
 
     private static void clocktower(Builder b) {
         for (int x = -5; x <= 5; x++) {
@@ -548,7 +470,6 @@ public enum Ruins implements Blueprint {
             }
         }
         b.box(-1, 0, 2, 1, 2, 2, Blocks.AIR);
-        // The face, stopped a few minutes short of midnight.
         for (int x = -4; x <= 4; x++) {
             for (int y = 21; y <= 29; y++) {
                 double r = Math.hypot(x, y - 25);
@@ -559,8 +480,8 @@ public enum Ruins implements Blueprint {
         }
         for (int i = 0; i <= 3; i++) {
             b.set(0, 25 + i, 1, Blocks.POLISHED_BLACKSTONE_BUTTON.defaultBlockState()
-                    .setValue(net.minecraft.world.level.block.ButtonBlock.FACE, AttachFace.WALL)
-                    .setValue(net.minecraft.world.level.block.ButtonBlock.FACING, b.front));
+                    .setValue(ButtonBlock.FACE, AttachFace.WALL)
+                    .setValue(ButtonBlock.FACING, b.front));
         }
         b.set(0, 25, 2, Blocks.COAL_BLOCK);
         b.set(0, 26, 2, Blocks.COAL_BLOCK);
@@ -577,7 +498,6 @@ public enum Ruins implements Blueprint {
             b.set(-4, y, 4, Blocks.SOUL_LANTERN);
             b.set(4, y, 10, Blocks.SOUL_LANTERN);
             b.chest(-4, y, 9, b.right, "clocktower");
-            // Snow that stopped falling.
             for (int i = 0; i < 9; i++) {
                 b.set(b.random.nextInt(7) - 3, y + 2 + b.random.nextInt(4), 4 + b.random.nextInt(6),
                         Blocks.END_ROD);
@@ -590,8 +510,6 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.CLOCKWORK_OWL, 2, 24, 7);
     }
 
-    // --- Mirage palace: only some of it is there ---------------------------------
-
     private static void palace(Builder b) {
         Block unreal = block("mirage_sandstone");
         for (int x = -10; x <= 10; x++) {
@@ -599,12 +517,11 @@ public enum Ruins implements Blueprint {
                 boolean edge = Math.abs(x) == 10 || z == 2 || z == 22;
                 b.set(x, -1, z, (x + z) % 2 == 0 ? Blocks.SMOOTH_SANDSTONE : Blocks.CUT_SANDSTONE);
                 if (edge) {
-                    // Stretches of wall you can walk straight through.
                     boolean ghost = (Math.floorMod(x + z, 7) < 2) && Math.abs(x) != Math.abs(z - 12);
                     for (int y = 0; y <= 7; y++) {
                         b.set(x, y, z, ghost && y <= 2 ? unreal : y == 5 ? Blocks.CHISELED_SANDSTONE
                                 : y >= 3 && y <= 4 && (x + z) % 3 == 0 ? Blocks.MAGENTA_STAINED_GLASS_PANE
-                                        : Blocks.CUT_SANDSTONE);
+                                : Blocks.CUT_SANDSTONE);
                     }
                     if ((x + z) % 2 == 0) {
                         b.set(x, 8, z, Blocks.SANDSTONE_WALL);
@@ -622,7 +539,6 @@ public enum Ruins implements Blueprint {
                 b.set(cx, 13, cz, Blocks.LIGHTNING_ROD);
             }
         }
-        // Columns, half of them imagined.
         for (int z = 6; z <= 18; z += 4) {
             for (int x = -6; x <= 6; x += 4) {
                 Block of = (x + z) % 8 == 0 ? unreal : Blocks.SMOOTH_QUARTZ;
@@ -633,14 +549,12 @@ public enum Ruins implements Blueprint {
         for (int z = 3; z <= 17; z++) {
             b.box(-1, 0, z, 1, 0, z, Blocks.PURPLE_CARPET);
         }
-        // Three thrones' worth of treasure. Only one dais is solid, and only its chest is honest.
         for (int x = -6; x <= 6; x += 6) {
             Block dais = x == 6 ? Blocks.CHISELED_SANDSTONE : unreal;
             b.box(x - 1, 0, 19, x + 1, 0, 21, dais);
             b.set(x, 1, 21, Blocks.GOLD_BLOCK);
         }
         b.chest(6, 1, 20, b.front, "mirage");
-        // A false floor of the same sand over the real hoard.
         b.box(-8, -5, 9, -6, -3, 11, Blocks.AIR);
         b.box(-9, -6, 8, -5, -6, 12, Blocks.CUT_SANDSTONE);
         b.box(-8, -2, 9, -6, -1, 11, unreal);
@@ -654,15 +568,13 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.MAGE_ECHO, 0, 0, 14);
     }
 
-    // --- Failed laboratory: what going wrong looks like --------------------------
-
     private static void laboratory(Builder b) {
         for (int x = -9; x <= 9; x++) {
             for (int z = 2; z <= 20; z++) {
                 double blast = Math.hypot(x - 2, z - 12);
                 b.set(x, -1, z, blast < 4 ? b.worn(Blocks.SCULK, Blocks.CRYING_OBSIDIAN, Blocks.BLACKSTONE)
                         : b.worn(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS,
-                                Blocks.SCULK));
+                        Blocks.SCULK));
                 if (Math.abs(x) == 9 || z == 2 || z == 20) {
                     for (int y = 0; y <= 6; y++) {
                         boolean breach = Math.hypot(x - 9, z - 13) + Math.abs(y - 3) * 0.8 < 5;
@@ -676,14 +588,12 @@ public enum Ruins implements Blueprint {
             }
         }
         b.box(-1, 0, 2, 1, 2, 2, Blocks.AIR);
-        // The experiment, still running.
         b.box(1, -1, 11, 3, -1, 13, Blocks.CRYING_OBSIDIAN);
         b.set(2, 0, 12, block("broken_reactor"));
-        for (int[] p : new int[][] {{-1, 9}, {5, 9}, {-1, 15}, {5, 15}}) {
+        for (int[] p : new int[][]{{-1, 9}, {5, 9}, {-1, 15}, {5, 15}}) {
             b.box(p[0], 0, p[1], p[0], b.random.nextInt(3) + 1, p[1], Blocks.POLISHED_BLACKSTONE_WALL);
             b.set(p[0], b.random.nextInt(2) + 3, p[1], Blocks.AMETHYST_BLOCK);
         }
-        // Benches along the wall, with whatever was on them.
         for (int z = 4; z <= 17; z++) {
             b.set(-8, 0, z, Blocks.DARK_OAK_PLANKS);
             Block on = switch (b.random.nextInt(7)) {
@@ -707,8 +617,6 @@ public enum Ruins implements Blueprint {
         b.spawn(CreatureType.SPELL_EATER, 2, 0, 17);
     }
 
-    // --- Standing stones: where ley lines cross ----------------------------------
-
     private static void stones(Builder b) {
         int c = 7;
         disc(c, 6.4, (x, z, r) -> {
@@ -725,8 +633,148 @@ public enum Ruins implements Blueprint {
         }
         b.set(0, -1, c, Blocks.CHISELED_STONE_BRICKS);
         b.set(0, 0, c, block("standing_stone"));
-        // What travellers leave: a small cache under the middle.
         b.chest(0, -3, c, b.front, "standing_stones");
         b.set(0, -2, c, Blocks.MOSS_BLOCK);
+    }
+
+    private static void chalk(Builder b, int y, int centre, int radius, IntPredicate kept) {
+        Block line = block("chalk_line");
+        List<BlockPos> marks = Circle.ring(new BlockPos(0, y, centre), radius);
+        List<BlockPos> drawn = new ArrayList<>();
+        for (int i = 0; i < marks.size(); i++) {
+            if (kept.test(i)) {
+                BlockPos at = b.at(marks.get(i).getX(), y, marks.get(i).getZ());
+                b.drawing.set(at, line.defaultBlockState());
+                drawn.add(at);
+            }
+        }
+        for (BlockPos at : drawn) {
+            BlockState state = b.drawing.get(at);
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                state = state.setValue(ChalkBlock.side(direction), b.drawing.get(at.relative(direction)).is(line));
+            }
+            b.drawing.set(at, state);
+        }
+    }
+
+    private static void brokenCircle(Builder b) {
+        int c = 4;
+        disc(c, 3.8, (x, z, r) -> b.set(x, -1, z, b.worn(Blocks.MOSS_BLOCK, Blocks.MOSSY_COBBLESTONE,
+                Blocks.COARSE_DIRT, Blocks.MOSSY_STONE_BRICKS)));
+        chalk(b, 0, c, 2, i -> i < 3 || i > 6 && i < 11 || i == 13);
+        b.set(0, 0, c, block("ritual_focus"));
+        b.set(-1, 0, c, block("pedestal"));
+        b.set(1, 0, c, block("pedestal"));
+        b.box(-3, 0, c + 2, -3, 1, c + 2, Blocks.MOSSY_STONE_BRICK_WALL);
+        b.set(3, 0, c - 2, Blocks.MOSSY_STONE_BRICK_WALL);
+        b.set(3, 0, c + 3, Blocks.MOSSY_STONE_BRICK_SLAB);
+        b.sign(0, 0, c + 3, b.front, "A clock and a", "torch, by night,", "bring on the", "morning.");
+        b.chest(-2, 0, c + 3, b.front, "broken_circle");
+    }
+
+    private static void moonAltar(Builder b) {
+        int c = 5;
+        disc(c, 4.6, (x, z, r) -> {
+            b.set(x, -1, z, Blocks.STONE_BRICKS);
+            b.set(x, 0, z, r > 3.8 ? b.worn(Blocks.STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS,
+                    Blocks.MOSSY_STONE_BRICKS) : Math.abs(r - 2) < 0.5 ? Blocks.CHISELED_DEEPSLATE
+                    : Blocks.POLISHED_DEEPSLATE);
+        });
+        for (int x = -1; x <= 1; x++) {
+            b.set(x, 0, 0, stairs(Blocks.STONE_BRICK_STAIRS, b.back));
+            b.set(x, -1, 0, Blocks.STONE_BRICKS);
+        }
+        chalk(b, 1, c, 3, i -> i % 5 != 2);
+        b.set(0, 1, c, block("ritual_focus"));
+        b.set(-2, 1, c, block("pedestal"));
+        b.set(2, 1, c, block("pedestal"));
+        b.set(0, 1, c + 2, block("pedestal"));
+        for (int[] at : new int[][]{{-3, -3}, {-3, 3}, {3, 3}}) {
+            b.box(at[0], 1, c + at[1], at[0], 2, c + at[1], block("ritual_pillar"));
+        }
+        b.set(3, 1, c - 3, block("ritual_pillar"));
+        b.set(5, 0, c - 3, block("ritual_pillar"));
+        b.sign(1, 1, c + 4, b.front, "Full moon.", "Glass, amethyst,", "phantom skin:", "keep the vigil.");
+        b.chest(-1, 1, c + 4, b.front, "moon_altar");
+        cobwebs(b, 4, c - 4, c + 4, 1, 3, 12);
+    }
+
+    private static void shrine(Builder b) {
+        int c = 4;
+        for (int x = -3; x <= 3; x++) {
+            for (int z = c - 3; z <= c + 3; z++) {
+                b.set(x, -1, z, Math.abs(x) < 3 && Math.abs(z - c) < 3 ? Blocks.SPRUCE_PLANKS : Blocks.COBBLESTONE);
+            }
+        }
+        for (int z = -1; z < c - 3; z++) {
+            b.set(0, -1, z, Blocks.DIRT_PATH);
+        }
+        for (int x = -2; x <= 2; x += 4) {
+            for (int z = c - 2; z <= c + 2; z += 4) {
+                b.box(x, 0, z, x, 2, z, Blocks.DARK_OAK_LOG);
+            }
+        }
+        for (int z = c - 3; z <= c + 3; z++) {
+            for (int x = 1; x <= 3; x++) {
+                b.set(-x, 5 - x, z, stairs(Blocks.DEEPSLATE_TILE_STAIRS, b.right));
+                b.set(x, 5 - x, z, stairs(Blocks.DEEPSLATE_TILE_STAIRS, b.left));
+            }
+            b.set(0, 5, z, Blocks.DEEPSLATE_TILE_SLAB);
+            b.set(0, 4, z, Blocks.DARK_OAK_PLANKS);
+        }
+        b.set(0, 3, c, hanging(Blocks.LANTERN));
+        b.set(0, 0, c, block("ritual_focus"));
+        chalk(b, 0, c, 2, i -> i % 4 != 1);
+        b.set(-1, 0, c, block("pedestal"));
+        b.set(1, 0, c, block("pedestal"));
+        b.set(-1, 0, c + 3, Blocks.BARREL);
+        b.set(1, 0, c + 3, Blocks.BARREL);
+        b.set(1, 1, c + 3, Blocks.CANDLE);
+        b.chest(0, 0, c + 3, b.front, "tithe_shrine");
+        b.sign(2, 0, c - 3, b.front, "Lay an emerald", "and gold. The", "Keeper will come", "to deal.");
+    }
+
+    @Override
+    public String id() {
+        return name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    public String title() {
+        return title;
+    }
+
+    @Override
+    public int halfWidth() {
+        return halfWidth;
+    }
+
+    @Override
+    public int depth() {
+        return depth;
+    }
+
+    @Override
+    public int height() {
+        return height;
+    }
+
+    @Override
+    public int below() {
+        return buried() ? 12 : 8;
+    }
+
+    @Override
+    public boolean buried() {
+        return this == SUNKEN_LIBRARY || this == CATACOMB;
+    }
+
+    @Override
+    public void draw(Builder b) {
+        plan.accept(b);
+    }
+
+    private interface Cell {
+        void at(int x, int z, double r);
     }
 }

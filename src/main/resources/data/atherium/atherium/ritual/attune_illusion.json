@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:fermented_spider_eye",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:illusion",
+  "needs": [],
+  "stage": "practice"
+}

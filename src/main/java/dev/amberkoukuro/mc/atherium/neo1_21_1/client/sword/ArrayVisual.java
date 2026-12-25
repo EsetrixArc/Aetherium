@@ -4,8 +4,6 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.sword.Swords;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,16 +11,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The Heavenly Array: eight swords climb overhead and wheel round a great circle while others pour
- * from its rim, then hang there point down until they are called back.
- */
+import java.util.ArrayList;
+import java.util.List;
+
 final class ArrayVisual implements Effect {
     private static final float RISE = 20, END = Swords.ARRAY_CAST + Swords.ARRAY_SPIN, RECALL_TICKS = 20;
     private static final Vec3 UP = new Vec3(0, 1, 0), DOWN = new Vec3(0, -1, 0);
-
-    private record Parked(Vec3 at, float since) {}
-
     final int owner;
     final Vec3 centre;
     final float start;
@@ -35,6 +29,16 @@ final class ArrayVisual implements Effect {
         this.centre = centre;
         this.start = start;
         this.from = from;
+    }
+
+    private static float angle(float age) {
+        float speed = 0.11F;
+        if (age < Swords.ARRAY_CAST) {
+            return speed * age * age / (2 * Swords.ARRAY_CAST);
+        }
+        float steady = speed * (Swords.ARRAY_CAST / 2F + Math.min(age, END) - Swords.ARRAY_CAST);
+        float coast = Mth.clamp(age - END, 0, 30);
+        return steady + speed * (coast - coast * coast / 60);
     }
 
     void recall(float time) {
@@ -52,20 +56,8 @@ final class ArrayVisual implements Effect {
         return recalled >= 0 && time - recalled >= RECALL_TICKS;
     }
 
-    /** A shot with nothing to chase waits at the rim with the rest. */
     void park(Vec3 at, float time) {
         parked.add(new Parked(at, time));
-    }
-
-    /** How far round the wheel has turned: winding up, steady, then coasting to rest. */
-    private static float angle(float age) {
-        float speed = 0.11F;
-        if (age < Swords.ARRAY_CAST) {
-            return speed * age * age / (2 * Swords.ARRAY_CAST);
-        }
-        float steady = speed * (Swords.ARRAY_CAST / 2F + Math.min(age, END) - Swords.ARRAY_CAST);
-        float coast = Mth.clamp(age - END, 0, 30);
-        return steady + speed * (coast - coast * coast / 60);
     }
 
     private Xform ring(int i, float age, float time) {
@@ -78,14 +70,12 @@ final class ArrayVisual implements Effect {
         if (rest <= 0) {
             return spinning;
         }
-        // At rest they turn point down and simply hang.
         double bob = 0.14 * Mth.sin(time * 0.07F + i * 1.9F);
         return spinning.mix(Xform.of(centre.add(out.scale(5.2)).add(0, -0.9 + bob, 0), DOWN, out, 2.6), rest);
     }
 
     @Override
     public void draw(Canvas canvas, float time, float partial) {
-        // Their hovering swords, or null when they have none drawn to fly back to.
         StrikeVisual.Home home = SwordClient.KIT.drawn(this.owner) ? SwordClient.KIT.home(this.owner, time, partial)
                 : null;
         Entity caster = Minecraft.getInstance().level.getEntity(this.owner);
@@ -123,7 +113,6 @@ final class ArrayVisual implements Effect {
         circles(canvas, age, back);
     }
 
-    /** The arc of light each wheeling sword leaves behind it. */
     private void wake(Canvas canvas, int i, float age, float time) {
         Xform last = ring(i, age, time);
         for (int step = 1; step <= 7; step++) {
@@ -153,7 +142,6 @@ final class ArrayVisual implements Effect {
         canvas.ring(centre, radius * 1.03F, 0.5F, Canvas.ICE, 0.4F * alpha);
         canvas.curtain(centre.add(0, -0.25, 0), radius, 0.5F, Canvas.ICE, 0.25F * alpha);
         canvas.sprite(centre, 2.4F, Canvas.colour(Canvas.PALE, 0.35F * alpha));
-        // The thread the swords climbed.
         float thread = Xform.ramp(age, 6, 16) * (1 - Xform.ramp(age, 28, 46));
         if (thread > 0.01F) {
             canvas.beam(centre.add(0, -6, 0), centre, 1.1F, Canvas.colour(Canvas.PALE, 0.5F * thread));
@@ -172,5 +160,8 @@ final class ArrayVisual implements Effect {
             level.addParticle(ParticleTypes.END_ROD, centre.x + Math.cos(a) * r, centre.y - 0.2,
                     centre.z + Math.sin(a) * r, 0, -0.04, 0);
         }
+    }
+
+    private record Parked(Vec3 at, float since) {
     }
 }

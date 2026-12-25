@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/root",
+  "display": {
+    "icon": {
+      "id": "atherium:deciphering_desk"
+    },
+    "title": {
+      "translate": "stage.atherium.study"
+    },
+    "description": {
+      "translate": "stage.atherium.study.unlocks"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

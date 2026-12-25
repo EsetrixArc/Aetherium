@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:symbiote_gear"
+    },
+    {
+      "item": "atherium:storm_antler"
+    },
+    {
+      "item": "minecraft:amethyst_block"
+    }
+  ],
+  "result": {
+    "id": "atherium:lodestar_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_mastery",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "milestone.atherium.practised"
+    },
+    "description": {
+      "translate": "milestone.atherium.practised.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

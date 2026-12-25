@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:moss_block",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:verdancy",
+  "needs": [],
+  "stage": "practice"
+}

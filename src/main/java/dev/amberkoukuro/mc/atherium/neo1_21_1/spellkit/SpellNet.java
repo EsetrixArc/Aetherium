@@ -9,47 +9,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** The three messages all kits share: buttons up, {@link Cue}s and {@link Status} down. */
 public final class SpellNet {
-    /** How far away a player can be and still be told what a caster does. */
     public static final double SIGHT = 128;
-
-    public record Input(ResourceLocation kit, int button) implements CustomPacketPayload {
-        public static final Type<Input> TYPE = new Type<>(Atherium.id("spell_input"));
-        public static final StreamCodec<FriendlyByteBuf, Input> CODEC = StreamCodec.of((b, p) -> {
-            b.writeResourceLocation(p.kit);
-            b.writeByte(p.button);
-        }, b -> new Input(b.readResourceLocation(), b.readByte()));
-
-        @Override
-        public Type<Input> type() {
-            return TYPE;
-        }
-    }
-
-    /** A player's own numbers: ticks left on each ability, and the kit's extras. */
-    public record Status(ResourceLocation kit, int[] cooldowns, int[] values) implements CustomPacketPayload {
-        public static final Type<Status> TYPE = new Type<>(Atherium.id("spell_status"));
-        public static final StreamCodec<FriendlyByteBuf, Status> CODEC = StreamCodec.of((b, p) -> {
-            b.writeResourceLocation(p.kit);
-            b.writeVarIntArray(p.cooldowns);
-            b.writeVarIntArray(p.values);
-        }, b -> new Status(b.readResourceLocation(), b.readVarIntArray(), b.readVarIntArray()));
-
-        @Override
-        public Type<Status> type() {
-            return TYPE;
-        }
-    }
-
-    /** Filled in by the client; a dedicated server never loads the classes behind it. */
-    public interface Receiver {
-        void cue(Cue cue);
-
-        void status(Status status);
-    }
-
     public static Receiver receiver;
+
+    private SpellNet() {
+    }
 
     public static void register(PayloadRegistrar registrar) {
         registrar.playToServer(Input.TYPE, Input.CODEC, (payload, context) -> {
@@ -63,7 +28,6 @@ public final class SpellNet {
         registrar.playToClient(Status.TYPE, Status.CODEC, (status, context) -> receiver.status(status));
     }
 
-    /** Test players and clients without the mod never agreed to the channel. */
     static void send(ServerPlayer to, CustomPacketPayload payload) {
         if (to.connection != null && to.connection.hasChannel(payload.type())) {
             PacketDistributor.sendToPlayer(to, payload);
@@ -78,5 +42,36 @@ public final class SpellNet {
         }
     }
 
-    private SpellNet() {}
+    public interface Receiver {
+        void cue(Cue cue);
+
+        void status(Status status);
+    }
+
+    public record Input(ResourceLocation kit, int button) implements CustomPacketPayload {
+        public static final Type<Input> TYPE = new Type<>(Atherium.id("spell_input"));
+        public static final StreamCodec<FriendlyByteBuf, Input> CODEC = StreamCodec.of((b, p) -> {
+            b.writeResourceLocation(p.kit);
+            b.writeByte(p.button);
+        }, b -> new Input(b.readResourceLocation(), b.readByte()));
+
+        @Override
+        public Type<Input> type() {
+            return TYPE;
+        }
+    }
+
+    public record Status(ResourceLocation kit, int[] cooldowns, int[] values) implements CustomPacketPayload {
+        public static final Type<Status> TYPE = new Type<>(Atherium.id("spell_status"));
+        public static final StreamCodec<FriendlyByteBuf, Status> CODEC = StreamCodec.of((b, p) -> {
+            b.writeResourceLocation(p.kit);
+            b.writeVarIntArray(p.cooldowns);
+            b.writeVarIntArray(p.values);
+        }, b -> new Status(b.readResourceLocation(), b.readVarIntArray(), b.readVarIntArray()));
+
+        @Override
+        public Type<Status> type() {
+            return TYPE;
+        }
+    }
 }

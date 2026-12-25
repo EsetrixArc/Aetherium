@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:lightning_rod",
+    "minecraft:copper_block",
+    "minecraft:feather"
+  ],
+  "tier": "greater",
+  "result": "summon:storm_stag",
+  "needs": [
+    "sky"
+  ],
+  "stage": "practice"
+}

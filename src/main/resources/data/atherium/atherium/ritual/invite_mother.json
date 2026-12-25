@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:echo_shard",
+    "minecraft:ghast_tear",
+    "minecraft:crying_obsidian"
+  ],
+  "tier": "grand",
+  "result": "summon:starless_mother",
+  "needs": [
+    "night"
+  ],
+  "stage": "beyond"
+}

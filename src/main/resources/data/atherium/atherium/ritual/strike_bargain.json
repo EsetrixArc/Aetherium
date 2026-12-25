@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:emerald",
+    "minecraft:gold_ingot"
+  ],
+  "tier": "lesser",
+  "result": "bargain",
+  "needs": [],
+  "stage": "study"
+}

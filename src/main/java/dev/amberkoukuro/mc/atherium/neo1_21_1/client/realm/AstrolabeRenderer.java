@@ -10,20 +10,22 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** The astrolabe in the hand, its two rings forever turning about the orb. */
 public final class AstrolabeRenderer extends BlockEntityWithoutLevelRenderer {
     public AstrolabeRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
     }
 
+    private static void emit(Mesh mesh, PoseStack pose, MultiBufferSource buffers) {
+        mesh.emit(buffers.getBuffer(RenderType.entityTranslucentEmissive(mesh.texture())), pose.last(), -1);
+    }
+
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
-            int light, int overlay) {
+                             int light, int overlay) {
         float turn = (System.currentTimeMillis() % 360_000) / 20F;
         pose.pushPose();
         pose.translate(0.5, 0.62, 0.5);
         emit(RealmMeshes.ASTROLABE_BODY, pose, buffers);
-        // Each ring turns about its own slanted axis, through the orb.
         pose.pushPose();
         pose.translate(0, 0.08, 0);
         pose.mulPose(Axis.YP.rotationDegrees(turn));
@@ -37,10 +39,5 @@ public final class AstrolabeRenderer extends BlockEntityWithoutLevelRenderer {
         pose.translate(0, -0.08, 0);
         emit(RealmMeshes.RING_VIOLET, pose, buffers);
         pose.popPose();
-    }
-
-    private static void emit(Mesh mesh, PoseStack pose, MultiBufferSource buffers) {
-        // Full bright: it is its own light.
-        mesh.emit(buffers.getBuffer(RenderType.entityTranslucentEmissive(mesh.texture())), pose.last(), -1);
     }
 }

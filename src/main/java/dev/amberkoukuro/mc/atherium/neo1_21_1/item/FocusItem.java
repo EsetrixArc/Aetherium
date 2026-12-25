@@ -4,13 +4,15 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusAttachment;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.FocusParts;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.Magic;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.mana.Mana;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Progress;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Stage;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModComponents;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.CastResult;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.Casting;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.Spell;
-import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,7 +26,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-/** A wand, staff or sceptre: casts the spell chosen on the radial wheel, shaped by its parts. */
+import java.util.List;
+import java.util.Locale;
+
 public class FocusItem extends Item {
     private final FocusParts defaults;
 
@@ -47,23 +51,39 @@ public class FocusItem extends Item {
         if (!(user instanceof ServerPlayer player)) {
             return InteractionResultHolder.consume(stack);
         }
+        if (stack.is(ModItems.stack("folding_staff").getItem()) && player.isShiftKeyDown()) {
+            if (player.getCooldowns().isOnCooldown(this)
+                    || !player.isCreative() && Mana.get(player).mana() < 10
+                    || !Casting.foldStep(player, 10)) {
+                return InteractionResultHolder.fail(stack);
+            }
+            Mana.tryConsume(player, 10);
+            player.getPersistentData().putLong(Casting.STEP_KEY, level.getGameTime() + 60);
+            player.getCooldowns().addCooldown(this, 60);
+            return InteractionResultHolder.success(stack);
+        }
+        if ((stack.is(ModItems.ARCANE_STAFF.get()) || stack.is(ModItems.NECROTIC_SCEPTRE.get()))
+                && !Progress.allows(player, Stage.PRACTICE)) {
+            return InteractionResultHolder.fail(stack);
+        }
+        if (Casting.waiting(player)) {
+            return InteractionResultHolder.fail(stack);
+        }
         Spell spell = Spell.byId(Magic.get(player).selected);
         CastResult result = spell == null ? CastResult.UNAVAILABLE : Casting.cast(player, spell, parts(stack));
         if (result != CastResult.SUCCESS) {
             player.displayClientMessage(Component.translatable(
-                    "message.atherium.cast." + result.name().toLowerCase(java.util.Locale.ROOT))
+                            "message.atherium.cast." + result.name().toLowerCase(Locale.ROOT))
                     .withStyle(ChatFormatting.RED), true);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     ModSounds.FIZZLE.get(), SoundSource.PLAYERS, 0.6F, 1);
             return InteractionResultHolder.fail(stack);
         }
-        // Drives the cast animation for everyone who can see the item.
         stack.set(ModComponents.LAST_CAST, level.getGameTime());
-        player.getCooldowns().addCooldown(this, spell.cooldownTicks());
+        Casting.startWait(player, spell.cooldownTicks());
         return InteractionResultHolder.success(stack);
     }
 
-    /** Side blade: melee hits carry the crystal's Residue, for a little mana. */
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         FocusParts parts = parts(stack);
@@ -74,7 +94,6 @@ public class FocusItem extends Item {
         return true;
     }
 
-    /** Animating the crystal must not make the item bob as if it had been swapped. */
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack from, ItemStack to, boolean slotChanged) {
         return slotChanged || from.getItem() != to.getItem();

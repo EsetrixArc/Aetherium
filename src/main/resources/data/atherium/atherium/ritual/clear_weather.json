@@ -3,5 +3,8 @@
     "minecraft:sunflower",
     "minecraft:feather"
   ],
-  "result": "clear_weather"
+  "tier": "lesser",
+  "result": "clear_weather",
+  "needs": [],
+  "stage": "study"
 }

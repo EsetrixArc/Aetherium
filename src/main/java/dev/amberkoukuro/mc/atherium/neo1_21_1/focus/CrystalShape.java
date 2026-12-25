@@ -1,17 +1,11 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.focus;
 
-import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
-/** Crystal shape decides how spells behave. Slots are for the spell matrix. */
+import java.util.Locale;
+
 public enum CrystalShape {
-    ORB(3), CLUSTER(3), CUBE(4), STAR(4), CRESCENT(3), SHARD(2);
-
-    public final int slots;
-
-    CrystalShape(int slots) {
-        this.slots = slots;
-    }
+    ORB, CLUSTER, CUBE, STAR, CRESCENT, SHARD;
 
     public int shots() {
         return this == CLUSTER ? 3 : 1;

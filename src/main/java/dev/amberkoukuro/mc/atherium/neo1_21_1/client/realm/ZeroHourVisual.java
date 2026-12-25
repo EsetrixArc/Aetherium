@@ -1,10 +1,6 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm;
 
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Canvas;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ClientKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.ScreenFx;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.*;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.realm.Realms;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -12,25 +8,18 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
-/**
- * Zero Hour. Time stops. The astrolabe's dial opens under the caster and a clock stands in the sky; a hand
- * as long as a street sweeps across everything ahead, leaving a mark on whatever it passes, and when the
- * hour strikes every mark goes off at once.
- */
 final class ZeroHourVisual implements Effect {
-    private static final int OPENS = Realms.ZERO_OPENS, CUT = Realms.ZERO_CUT;
-    /** The hand starts across, and has crossed. */
     static final int SWEEP = 96, SWEPT = 120;
-    private static final double REACH = Realms.ZERO_REACH, ARC = Math.toRadians(40);
-    /** Where the clock stands in the sky. */
     static final double CLOCK_AHEAD = 54, CLOCK_HIGH = 25;
+    private static final int OPENS = Realms.ZERO_OPENS, CUT = Realms.ZERO_CUT;
+    private static final double REACH = Realms.ZERO_REACH, ARC = Math.toRadians(40);
     private static final float CLOCK = 19;
     private static final Vec3 UP = new Vec3(0, 1, 0);
 
     private final Vec3 from, way, side, clock;
     private final int[] caught;
-    /** When the hand passed each of the caught, or 0, and where each was last seen. */
     private final float[] marked;
     private final Vec3[] where;
     private final float start;
@@ -47,17 +36,6 @@ final class ZeroHourVisual implements Effect {
         this.start = start;
     }
 
-    @Override
-    public boolean finished(float time) {
-        return time - start > Realms.ZERO_LENGTH + 20;
-    }
-
-    /** A level direction {@code angle} radians to the right of straight ahead. */
-    private Vec3 toward(double angle) {
-        return way.scale(Math.cos(angle)).add(side.scale(Math.sin(angle)));
-    }
-
-    /** Where the great hand points: wound back to the left, then drawn across to the right. */
     private static double hand(float age) {
         if (age < SWEEP) {
             return -ARC * Xform.ease((age - 68) / (SWEEP - 72F));
@@ -67,6 +45,15 @@ final class ZeroHourVisual implements Effect {
 
     private static float dusk(float age) {
         return Xform.ramp(age, 0, 14) * (1 - Xform.ramp(age, CUT + 26, CUT + 64));
+    }
+
+    @Override
+    public boolean finished(float time) {
+        return time - start > Realms.ZERO_LENGTH + 20;
+    }
+
+    private Vec3 toward(double angle) {
+        return way.scale(Math.cos(angle)).add(side.scale(Math.sin(angle)));
     }
 
     @Override
@@ -135,7 +122,6 @@ final class ZeroHourVisual implements Effect {
         }
     }
 
-    /** Dust hanging in the air where time left it. */
     private void frozen(Canvas canvas, float age) {
         float there = Xform.ramp(age, 6, 20) * (1 - Xform.ramp(age, CUT + 6, CUT + 30));
         if (there <= 0.01F) {
@@ -151,7 +137,6 @@ final class ZeroHourVisual implements Effect {
         }
     }
 
-    /** The dial on the ground, centred on the caster. */
     private void dial(Canvas canvas, float age) {
         float grow = Xform.out((age - 26) / 22), there = grow * (1 - Xform.ramp(age, CUT + 18, CUT + 48));
         if (there <= 0.01F) {
@@ -177,7 +162,6 @@ final class ZeroHourVisual implements Effect {
         }
     }
 
-    /** The clock in the sky, its hands running backwards until they are called to twelve. */
     private void face(Canvas canvas, float age) {
         float grow = Xform.out((age - OPENS) / 18), there = grow;
         float r = CLOCK * grow;
@@ -186,7 +170,7 @@ final class ZeroHourVisual implements Effect {
             Vec3 a = onFace(i * Math.PI / 20, r), b = onFace((i + 1) * Math.PI / 20, r);
             canvas.veil(clock, a, b, clock, ink, ink, ink, ink);
         }
-        Quaternionf stand = new Quaternionf().rotationTo(new org.joml.Vector3f(0, 1, 0), way.toVector3f());
+        Quaternionf stand = new Quaternionf().rotationTo(new Vector3f(0, 1, 0), way.toVector3f());
         canvas.solid(RealmMeshes.ARMILLARY,
                 new Xform(clock, new Quaternionf(stand).rotateY(age * 0.01F), r * 1.08F, there), 0xFFFFFF, 0.9F);
         canvas.solid(RealmMeshes.ARMILLARY,
@@ -198,7 +182,6 @@ final class ZeroHourVisual implements Effect {
             canvas.beam(onFace(i * Math.PI / 6, r * (i % 3 == 0 ? 0.74F : 0.82F)), onFace(i * Math.PI / 6, r * 0.93F),
                     wide, Canvas.colour(Fx.PALE_GOLD, there));
         }
-        // Spinning free, then wound home so that both point straight up as the hour strikes.
         float home = 1 - Xform.ease((age - (CUT - 30)) / 30);
         double minute = -(age - OPENS) * 0.24 * home, hour = -(age - OPENS) * 0.045 * home - home * 0.9;
         Vec3 towardsCaster = way.scale(-1);
@@ -212,7 +195,6 @@ final class ZeroHourVisual implements Effect {
                 Canvas.colour(Fx.PALE_GOLD, there * (0.5F + 0.5F * (1 - home))));
     }
 
-    /** A direction in the plane of the clock, {@code angle} clockwise from straight up as the caster sees it. */
     private Vec3 upright(double angle) {
         return UP.scale(Math.cos(angle)).add(side.scale(Math.sin(angle)));
     }
@@ -221,10 +203,8 @@ final class ZeroHourVisual implements Effect {
         return clock.add(upright(angle).scale(radius));
     }
 
-    /** The great hand, and the light it drags behind it. */
     private void sweep(Canvas canvas, float age) {
         float grow = Xform.out((age - 68) / 14);
-        // The hand is gone by the time it has crossed; what it lit stays until the strike.
         float there = grow * (1 - Xform.ramp(age, SWEPT - 3, SWEPT + 1));
         float lit = grow * (1 - Xform.ramp(age, CUT - 2, CUT + 6));
         double at = hand(age);
@@ -240,7 +220,6 @@ final class ZeroHourVisual implements Effect {
         if (age < SWEEP) {
             return;
         }
-        // What it has crossed stays lit, brightest just behind it.
         int steps = 24;
         float cooling = 1 - Xform.ramp(age, SWEPT, CUT);
         for (int i = 0; i < steps; i++) {
@@ -255,7 +234,6 @@ final class ZeroHourVisual implements Effect {
         canvas.curtain(end, 1.2F, 6, Fx.PALE_GOLD, lit * cooling * 0.6F);
     }
 
-    /** A cross on everything the hand has passed, waiting; then the strokes themselves. */
     private void marks(Canvas canvas, float age) {
         float since = age - CUT;
         for (int i = 0; i < caught.length; i++) {
@@ -268,7 +246,7 @@ final class ZeroHourVisual implements Effect {
                 float grow = Xform.out((age - marked[i]) / 4);
                 float beat = 0.8F + 0.2F * Mth.sin(age * 0.7F);
                 double half = 1.5 * grow;
-                for (Vec3 d : new Vec3[] {up, down}) {
+                for (Vec3 d : new Vec3[]{up, down}) {
                     canvas.beam(at.subtract(d.scale(half)), at.add(d.scale(half)), 0.24F,
                             Canvas.colour(Fx.WHITE, beat));
                     Fx.ribbon(canvas, at.subtract(d.scale(half)), at.add(d.scale(half)), 0.8F, Fx.DEEP_VIOLET, 0.8F,
@@ -279,7 +257,7 @@ final class ZeroHourVisual implements Effect {
                 float alpha = 1 - Xform.ramp(since, 6, 24);
                 double half = 3 + 9 * Xform.out(since / 6);
                 int n = 0;
-                for (Vec3 d : new Vec3[] {up, down}) {
+                for (Vec3 d : new Vec3[]{up, down}) {
                     Vec3 a = at.subtract(d.scale(half)), b = at.add(d.scale(half));
                     canvas.beam(a, b, 1.1F * (1 - since / 28), Canvas.colour(n++ == 0 ? Fx.GOLD : Fx.VIOLET, alpha));
                     canvas.beam(a, b, 0.35F * (1 - since / 28), Canvas.colour(Fx.WHITE, alpha));
@@ -290,7 +268,6 @@ final class ZeroHourVisual implements Effect {
         }
     }
 
-    /** The hour strikes: the ground ahead splits into light and the clock flies to pieces. */
     private void strike(Canvas canvas, float since) {
         float alpha = 1 - Xform.ramp(since, 4, 24);
         for (int i = 0; i < 15; i++) {

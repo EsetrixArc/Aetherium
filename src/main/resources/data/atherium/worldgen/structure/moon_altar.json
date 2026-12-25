@@ -1,0 +1,8 @@
+{
+  "type": "atherium:site",
+  "design": "moon_altar",
+  "biomes": "#atherium:has_structure/moon_altar",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

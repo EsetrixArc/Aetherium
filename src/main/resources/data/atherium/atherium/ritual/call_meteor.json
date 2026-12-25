@@ -2,7 +2,13 @@
   "offerings": [
     "minecraft:fire_charge",
     "minecraft:iron_block",
-    "atherium:dreamstone"
+    "minecraft:diamond"
   ],
-  "result": "meteor"
+  "tier": "grand",
+  "result": "meteor",
+  "needs": [
+    "night",
+    "sky"
+  ],
+  "stage": "mastery"
 }

@@ -1,9 +1,11 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.aether;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.deck.FoolsDeck;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.Magic;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.MagicData;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.School;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,9 +14,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
-/** Personal Entropy: tiers, wild surges, collapse and the Scars it leaves. */
 public final class Entropy {
-    public enum Tier { STABLE, FRAYED, UNRAVELLING, BREAKING, COLLAPSE }
+    private Entropy() {
+    }
 
     public static Tier tier(float value) {
         return value >= 100 ? Tier.COLLAPSE : Tier.values()[(int) Math.max(0, value) / 25];
@@ -30,8 +32,15 @@ public final class Entropy {
         Magic.sync(player);
     }
 
-    /** Mostly odd, occasionally helpful, rarely deadly. Never touches blocks. */
     public static void surge(ServerPlayer player) {
+        if (ModItems.has(player, "quiet_bell")
+                && player.getRandom().nextBoolean()) {
+            player.level().playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8F,
+                    1.6F);
+            player.displayClientMessage(Component.translatable("message.atherium.quiet_bell"), true);
+            return;
+        }
+        FoolsDeck.surged(player);
         switch (player.getRandom().nextInt(5)) {
             case 0 -> player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 60));
             case 1 -> player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
@@ -64,5 +73,5 @@ public final class Entropy {
         }
     }
 
-    private Entropy() {}
+    public enum Tier {STABLE, FRAYED, UNRAVELLING, BREAKING, COLLAPSE}
 }

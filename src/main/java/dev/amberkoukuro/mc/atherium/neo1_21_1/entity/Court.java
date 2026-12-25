@@ -26,12 +26,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-/** The Hollow King's retinue: the eight who kneel in his graveyard, four of them at a time. */
 @EventBusSubscriber(modid = Atherium.MODID)
 final class Court {
-    private record Enchant(ResourceKey<Enchantment> key, int level) {}
-
-    /** Raises the next four, in the order their graves are numbered. */
     static void summon(Creature king, ServerLevel level, int wave) {
         for (int i = 0; i < 4; i++) {
             raise(king, level, (wave % 2) * 4 + i);
@@ -93,7 +89,6 @@ final class Court {
                     armour(hawise, Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS,
                             Items.LEATHER_BOOTS, protection);
                     equip(hawise, EquipmentSlot.MAINHAND, Items.BOW, new Enchant(Enchantments.POWER, 2));
-                    // Her quills: a skeleton shoots whatever arrows it holds in the other hand.
                     ItemStack quills = PotionContents.createItemStack(Items.TIPPED_ARROW, Potions.SLOWNESS);
                     quills.setCount(64);
                     hawise.setItemSlot(EquipmentSlot.OFFHAND, quills);
@@ -112,7 +107,7 @@ final class Court {
             default -> {
                 Mob wren = member(king, level, EntityType.ZOMBIE, grave, 30);
                 if (wren != null) {
-                    ((Zombie) wren).setBaby(true);
+                    wren.setBaby(true);
                     armour(wren, Items.GOLDEN_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS,
                             Items.LEATHER_BOOTS, protection);
                     equip(wren, EquipmentSlot.MAINHAND, Items.GOLDEN_SWORD, new Enchant(Enchantments.SHARPNESS, 2));
@@ -123,12 +118,11 @@ final class Court {
     }
 
     private static <T extends Mob> T member(Creature king, ServerLevel level, EntityType<T> type, int grave,
-            double health) {
+                                            double health) {
         T mob = Moves.summon(king, level, type);
         if (mob == null) {
             return null;
         }
-        // Vanilla may roll a baby riding a chicken, which is no way to attend a king.
         if (mob instanceof Zombie zombie) {
             zombie.setBaby(false);
             zombie.stopRiding();
@@ -137,7 +131,6 @@ final class Court {
         mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.5);
         mob.setHealth(mob.getMaxHealth());
         mob.setCustomName(Component.translatable("entity.atherium.court." + Arena.COURT[grave].id()));
-        // At his seat they climb out of their own graves.
         if (king.stage() == KingEncounter.Stage.FIGHT) {
             Vec3 at = king.arena().grave(grave);
             mob.moveTo(at.x, at.y, at.z, mob.getYRot(), 0);
@@ -161,13 +154,11 @@ final class Court {
         for (Enchant enchant : enchants) {
             stack.enchant(registry.getOrThrow(enchant.key()), enchant.level());
         }
-        // Helmets would otherwise wear out in daylight, and none of it should be farmable.
         stack.set(DataComponents.UNBREAKABLE, new Unbreakable(false));
         mob.setItemSlot(slot, stack);
         mob.setDropChance(slot, 0);
     }
 
-    /** Stray arrows must not set the court on itself. */
     @SubscribeEvent
     static void noFriendlyFire(LivingIncomingDamageEvent event) {
         Entity attacker = event.getSource().getEntity();
@@ -179,5 +170,8 @@ final class Court {
                 event.setCanceled(true);
             }
         }
+    }
+
+    private record Enchant(ResourceKey<Enchantment> key, int level) {
     }
 }

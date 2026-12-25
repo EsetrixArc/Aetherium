@@ -1,9 +1,9 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.magic;
 
-import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
-/** The nine schools. Each is meant to change how you play, not just the damage colour. */
+import java.util.Locale;
+
 public enum School {
     ARCANA(0x5A8CE0, "Matrix editing: extra slots and modifiers"),
     ELEMENTALISM(0xE2663C, "Reactions between elements"),
@@ -16,7 +16,6 @@ public enum School {
     OCCULT(0x7A4AB8, "Pacts: power for a permanent condition");
 
     public final int color;
-    /** TODO stub: the school mechanics are described here but not yet simulated. */
     public final String mechanic;
 
     School(int color, String mechanic) {

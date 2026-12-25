@@ -6,6 +6,7 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spell.Servants;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,12 +14,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
 
 public class ArcaneBolt extends ThrowableItemProjectile {
     private static final int LIFETIME_TICKS = 40;
@@ -64,12 +68,21 @@ public class ArcaneBolt extends ThrowableItemProjectile {
         }
     }
 
-    /** Turns gently towards the nearest enemy. */
+    private boolean quarry(LivingEntity entity) {
+        var owner = getOwner();
+        if (entity == owner || !entity.isAlive()) {
+            return false;
+        }
+        if (owner instanceof Enemy) {
+            return entity instanceof Player player && !player.isCreative() && !player.isSpectator();
+        }
+        return entity instanceof Enemy && !(owner != null && Servants.serves(entity, owner.getUUID()));
+    }
+
     private void steer() {
-        level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5),
-                        e -> e instanceof Enemy && e.isAlive())
+        level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5), this::quarry)
                 .stream()
-                .min(java.util.Comparator.comparingDouble(this::distanceToSqr))
+                .min(Comparator.comparingDouble(this::distanceToSqr))
                 .ifPresent(target -> {
                     Vec3 motion = getDeltaMovement();
                     Vec3 wanted = target.getBoundingBox().getCenter().subtract(position()).normalize();
@@ -82,7 +95,6 @@ public class ArcaneBolt extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         float damage = Config.BOLT_DAMAGE.get().floatValue() * power;
-        // hurt() applies the server's PvP and team rules.
         boolean hurt = result.getEntity().hurt(damageSources().indirectMagic(this, getOwner()), damage);
         if (hurt && residue != null && result.getEntity() instanceof LivingEntity target
                 && getOwner() instanceof ServerPlayer owner) {

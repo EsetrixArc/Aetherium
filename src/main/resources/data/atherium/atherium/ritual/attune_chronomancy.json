@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:clock",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:chronomancy",
+  "needs": [],
+  "stage": "practice"
+}

@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:snow_block"
+  ],
+  "tier": "greater",
+  "result": "dream:snowy_plains",
+  "needs": [],
+  "stage": "practice"
+}

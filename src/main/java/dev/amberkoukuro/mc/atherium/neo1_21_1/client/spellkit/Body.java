@@ -4,7 +4,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-/** A player's own frame, for placing things round them: x to their right, y up, z ahead. */
 public record Body(Vec3 origin, Vec3 right, Vec3 ahead) {
     public static Body of(Player player, float partial) {
         float yaw = Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;

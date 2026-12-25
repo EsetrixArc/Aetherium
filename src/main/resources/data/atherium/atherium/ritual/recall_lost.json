@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:soul_lantern",
+    "minecraft:golden_apple",
+    "minecraft:bone"
+  ],
+  "tier": "greater",
+  "result": "recall",
+  "needs": [
+    "night"
+  ],
+  "stage": "practice"
+}

@@ -11,28 +11,30 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModComponents;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residues;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.minecraft.server.level.ServerLevel;
 
-/** Everything the world does to, or notices about, a magic user. */
 public final class WorldEvents {
+    private WorldEvents() {
+    }
+
     @SubscribeEvent
     static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0 || !player.isAlive()) {
@@ -48,10 +50,8 @@ public final class WorldEvents {
         overflow(player);
         scars(player, data);
         if (data.forbidden >= 10 && player.getRandom().nextInt(120) == 0) {
-            // TODO hidden doors, writing on walls, a fifth rune type. Config-gated scares.
             player.playNotifySound(SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 0.4F, 1.6F);
         }
-        // Experience-based affinity.
         long day = level.getDayTime() / 24000;
         if (level.isNight() && level.getMoonPhase() == 0 && player.getXRot() < -45 && level.canSeeSky(player.blockPosition())
                 && data.count("moonDay") != day + 1) {
@@ -63,6 +63,7 @@ public final class WorldEvents {
             Magic.experience(player, School.ILLUSION);
         }
         data.counters.put("awake", awake);
+        Mana.sync(player);
     }
 
     private static void debt(ServerPlayer player) {
@@ -77,9 +78,8 @@ public final class WorldEvents {
         player.getPersistentData().putFloat("atherium:debt", debt - due);
     }
 
-    /** Cracked mana cells fill from a full bar. */
     private static void overflow(ServerPlayer player) {
-        if (Mana.get(player).mana() < dev.amberkoukuro.mc.atherium.neo1_21_1.mana.ManaData.max()) {
+        if (Mana.get(player).mana() < Mana.get(player).cap()) {
             return;
         }
         for (ItemStack stack : player.getInventory().items) {
@@ -90,7 +90,6 @@ public final class WorldEvents {
         }
     }
 
-    /** Boons and flaws. TODO: Static pulse, Grave sight and the visible marks on the player model. */
     private static void scars(ServerPlayer player, MagicData data) {
         if (data.scars.contains(Scar.EMBER_VEINS.id())) {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, true, false));
@@ -132,21 +131,30 @@ public final class WorldEvents {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    static void locket(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && ModItems.has(player, "soul_locket")
+                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            player.getInventory().clearOrCountMatchingItems(
+                    s -> s.is(ModItems.stack("soul_locket").getItem()), 1, player.inventoryMenu.getCraftSlots());
+            player.setHealth(6);
+            event.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent
     static void death(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            if (ModItems.has(player, "soul_locket")) {
-                player.getInventory().clearOrCountMatchingItems(
-                        s -> s.is(ModItems.stack("soul_locket").getItem()), 1, player.inventoryMenu.getCraftSlots());
-                player.setHealth(6);
-                event.setCanceled(true);
-                return;
-            }
-            if (player.getBlockStateOn().is(Blocks.SOUL_SAND) || player.getBlockStateOn().is(Blocks.SOUL_SOIL)) {
-                Magic.experience(player, School.NECROMANCY);
-            }
+        if (event.getEntity() instanceof ServerPlayer player
+                && (player.getBlockStateOn().is(Blocks.SOUL_SAND) || player.getBlockStateOn().is(Blocks.SOUL_SOIL))) {
+            Magic.experience(player, School.NECROMANCY);
         }
         if (event.getSource().getEntity() instanceof ServerPlayer killer) {
+            for (ItemStack jar : killer.getInventory().items) {
+                if (jar.is(ModItems.stack("soul_jar").getItem())) {
+                    jar.set(ModComponents.SOULS, Math.min(40, jar.getOrDefault(ModComponents.SOULS, 0) + 1));
+                    break;
+                }
+            }
             ItemStack held = killer.getMainHandItem();
             if (held.getItem() instanceof FocusItem focus) {
                 var parts = focus.parts(held);
@@ -170,7 +178,6 @@ public final class WorldEvents {
         }
     }
 
-    /** Drained land cannot feed crops. */
     @SubscribeEvent
     static void crops(CropGrowEvent.Pre event) {
         if (event.getLevel() instanceof ServerLevel level
@@ -178,18 +185,4 @@ public final class WorldEvents {
             event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
         }
     }
-
-    /** Mirror ward sends projectiles back. TODO: the rune bulwark's stored spell. */
-    @SubscribeEvent
-    static void block(LivingShieldBlockEvent event) {
-        if (event.getBlocked() && event.getEntity() instanceof ServerPlayer player
-                && player.getUseItem().is(ModItems.stack("mirror_ward").getItem())
-                && event.getDamageSource().getDirectEntity() instanceof Projectile projectile) {
-            projectile.setDeltaMovement(player.getLookAngle().scale(1.5));
-            projectile.setOwner(player);
-            projectile.hurtMarked = true;
-        }
-    }
-
-    private WorldEvents() {}
 }

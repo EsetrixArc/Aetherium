@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:quartz_block",
+    "minecraft:compass",
+    "minecraft:calcite"
+  ],
+  "tier": "grand",
+  "result": "summon:pale_architect",
+  "needs": [
+    "night"
+  ],
+  "stage": "beyond"
+}

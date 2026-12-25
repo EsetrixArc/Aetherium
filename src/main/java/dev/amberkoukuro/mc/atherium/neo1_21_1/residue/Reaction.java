@@ -2,7 +2,6 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.residue;
 
 import static dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue.*;
 
-/** Applying a second Residue consumes both. See Debuffs/Reactions.md. */
 public enum Reaction {
     FRACTURE(BLAZE, FREEZE),
     OVERLOAD(BLAZE, CURRENT),

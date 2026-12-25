@@ -3,20 +3,7 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.sword;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModSounds;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Cue;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Flight;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellDamage;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.SpellKit;
-import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Targeting;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -34,90 +21,68 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-/** The Ninefold Blade on the server: who has their swords out, what they are doing and what that hits. */
+import java.util.*;
+import java.util.Random;
+
 public final class Swords extends SpellKit {
     public static final Swords KIT = new Swords();
-
-    /** In the order {@link SpellKit} sends them: attack first, then the ability keys. */
-    public enum Button { TAP, HOLD, SWORD_DANCE, HEAVENLY_ARRAY, HEAVENFALL, MYRIAD_RETURN }
-
-    /** The cues this kit sends. */
     public static final String POSE_CUE = "pose", STRIKE_CUE = "strike", ARRAY_CUE = "array", DOMAIN_CUE = "domain",
             HEAVENFALL_SCENE = "heavenfall", DOMAIN_SCENE = "domain_scene";
-    /** The value of an array or domain cue. */
     public static final int BEGIN = 0, RECALL = 1;
     public static final ResourceKey<DamageType> DAMAGE = SpellDamage.type("flying_blade");
-
     public static final byte NONE = 0, HOVER = 1, WINGS = 2;
     public static final float SUMMON_COST = 10;
     public static final int DANCE_TICKS = 300;
-
     public static final int ARRAY_CAST = 30, ARRAY_SPIN = 200, ARRAY_SHOT_EVERY = 4;
     public static final int ARRAY_SHOTS = ARRAY_SPIN / ARRAY_SHOT_EVERY;
     public static final double ARRAY_RADIUS = 8;
-
     public static final int FALL_SWORDS = 6, FALL_LENGTH = 180, FALL_IMPACT = 108, FALL_STAGGER = 3;
     public static final double FALL_RADIUS = 6;
     public static final float FALL_DAMAGE = 40;
-    /** How far the blade can be aimed. */
-    private static final double RANGE = 24;
-
     public static final int DOMAIN_INTRO = 48, DOMAIN_LANDS = 30, DOMAIN_CUTS_END = 236, DOMAIN_STRIKE = 248,
             DOMAIN_END = 296;
     public static final double DOMAIN_RADIUS = 14;
-
-    /** How close a player must be to be drawn into someone else's cutscene. */
+    private static final double RANGE = 24;
     private static final double AUDIENCE = 48;
     private static final ResourceLocation FLIGHT = Atherium.id("sword_flight");
-
-    private static final class Wield {
-        byte pose;
-        long poseSince;
-        ResourceKey<Level> dimension;
-        int combo;
-        long moveAt = -1000;
-        SwordStrike move = SwordStrike.SLASH;
-        Combo.Press buffered;
-        long danceUntil;
-        /** While casting or in a cutscene: no other moves. */
-        long busyUntil;
-        ArrayField array;
-        DomainField domain;
-    }
-
-    private static final class ArrayField {
-        final Vec3 centre;
-        final long start;
-        int shots;
-        boolean grounded, settled;
-        final Map<UUID, Integer> aimed = new HashMap<>();
-
-        ArrayField(Vec3 centre, long start) {
-            this.centre = centre;
-            this.start = start;
-        }
-    }
-
-    private static final class DomainField {
-        final Vec3 centre;
-        final long start;
-        boolean landed, struck;
-        /** Whoever has been inside: they stay inside. */
-        final Set<UUID> held = new HashSet<>();
-
-        DomainField(Vec3 centre, long start) {
-            this.centre = centre;
-            this.start = start;
-        }
-    }
-
     private final Map<UUID, Wield> wields = new HashMap<>();
 
     private Swords() {
         super("sword");
     }
 
-    // --- what the kit is --------------------------------------------------------
+    public static byte pose(ServerPlayer player) {
+        Wield w = KIT.wields.get(player.getUUID());
+        return w == null ? NONE : w.pose;
+    }
+
+    public static boolean arraySpinning(ServerPlayer player) {
+        Wield w = KIT.wields.get(player.getUUID());
+        return w != null && w.array != null && !w.array.settled;
+    }
+
+    public static boolean arrayWaiting(ServerPlayer player) {
+        Wield w = KIT.wields.get(player.getUUID());
+        return w != null && w.array != null && w.array.settled;
+    }
+
+    public static void use(ServerPlayer player) {
+        KIT.toggle(player);
+    }
+
+    public static boolean drawn(ServerPlayer player) {
+        Wield w = KIT.wields.get(player.getUUID());
+        return w != null && w.pose != NONE;
+    }
+
+    public static void press(ServerPlayer player, Button button) {
+        KIT.press(player, button.ordinal());
+    }
+
+    private static boolean carriesBlade(ServerPlayer player) {
+        return player.getInventory().contains(s -> s.getItem() instanceof NinefoldBladeItem)
+                || player.containerMenu.getCarried().getItem() instanceof NinefoldBladeItem;
+    }
 
     @Override
     public List<SwordAbility> abilities() {
@@ -152,30 +117,6 @@ public final class Swords extends SpellKit {
         }
     }
 
-    // --- what other code and the tests may ask ------------------------------
-
-    public static byte pose(ServerPlayer player) {
-        Wield w = KIT.wields.get(player.getUUID());
-        return w == null ? NONE : w.pose;
-    }
-
-    public static boolean arraySpinning(ServerPlayer player) {
-        Wield w = KIT.wields.get(player.getUUID());
-        return w != null && w.array != null && !w.array.settled;
-    }
-
-    public static boolean arrayWaiting(ServerPlayer player) {
-        Wield w = KIT.wields.get(player.getUUID());
-        return w != null && w.array != null && w.array.settled;
-    }
-
-    // --- input ----------------------------------------------------------------
-
-    /** Right click with the blade: draw the swords, or put them away. */
-    public static void use(ServerPlayer player) {
-        KIT.toggle(player);
-    }
-
     private void toggle(ServerPlayer player) {
         Wield w = wields.computeIfAbsent(player.getUUID(), id -> new Wield());
         long now = now(player);
@@ -191,10 +132,6 @@ public final class Swords extends SpellKit {
         } else {
             dismiss(player, w);
         }
-    }
-
-    public static void press(ServerPlayer player, Button button) {
-        KIT.press(player, button.ordinal());
     }
 
     @Override
@@ -222,14 +159,11 @@ public final class Swords extends SpellKit {
         }
     }
 
-    // --- drawing and sheathing ------------------------------------------------
-
     private void activate(ServerPlayer player, Wield w) {
         if (!spend(player, SUMMON_COST)) {
             return;
         }
         if (w.array != null) {
-            // The swords left hanging after the Heavenly Array come back.
             broadcast(player, Cue.of(ARRAY_CUE).value(RECALL).at(w.array.centre));
             w.array = null;
         }
@@ -262,8 +196,6 @@ public final class Swords extends SpellKit {
         broadcast(player, Cue.of(POSE_CUE).value(pose));
     }
 
-    // --- the normal attack ----------------------------------------------------
-
     private void attack(ServerPlayer player, Wield w, Combo.Press press) {
         long now = now(player);
         w.buffered = null;
@@ -271,7 +203,6 @@ public final class Swords extends SpellKit {
             w.combo = Combo.START;
         }
         Combo.Step step = Combo.next(w.combo, press);
-        // Inside your own domain the blades need no coaxing.
         boolean free = w.domain != null && player.position().distanceTo(w.domain.centre) < DOMAIN_RADIUS;
         if (!free && !spend(player, step.move().mana)) {
             return;
@@ -297,15 +228,14 @@ public final class Swords extends SpellKit {
                 owner -> land(owner, move, from, point, way, marked));
     }
 
-    /** Has the clients play a strike. The points are what it is aimed at and the level way there. */
     private void animate(ServerPlayer player, SwordStrike move, Vec3 from, Vec3 point, Vec3 way, int travel,
-            int... targets) {
+                         int... targets) {
         broadcast(player, Cue.of(STRIKE_CUE).value(move.ordinal()).at(from).points(point, way).entities(targets)
                 .duration(travel));
     }
 
     private void land(ServerPlayer owner, SwordStrike move, Vec3 from, Vec3 point, Vec3 way,
-            LivingEntity marked) {
+                      LivingEntity marked) {
         List<LivingEntity> hit = new ArrayList<>();
         switch (move) {
             case SLASH -> hit = Targeting.victims(owner, point, 3.2, marked);
@@ -331,7 +261,8 @@ public final class Swords extends SpellKit {
                     hit.add(target);
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
         boolean any = false;
         for (LivingEntity e : hit) {
@@ -350,15 +281,12 @@ public final class Swords extends SpellKit {
         }
     }
 
-    // --- skills and ultimates -------------------------------------------------
-
     private void cast(ServerPlayer player, Wield w, SwordAbility ability) {
         if (ability == SwordAbility.MYRIAD_RETURN && w.domain != null || !tryCast(player, ability)) {
             return;
         }
         w.combo = Combo.START;
         w.buffered = null;
-        // Any skill ends a dance already under way, and the dancers fly out.
         release(player, w);
         switch (ability) {
             case SWORD_DANCE -> dance(player, w);
@@ -376,7 +304,6 @@ public final class Swords extends SpellKit {
         sound(player, player.position(), ModSounds.ARRAY_CAST.get(), 0.8F);
     }
 
-    /** The six wing swords fly at whatever is near, carrying the dance's bonus with them. */
     private void release(ServerPlayer player, Wield w) {
         if (w.pose != WINGS) {
             return;
@@ -423,7 +350,6 @@ public final class Swords extends SpellKit {
         long age = now(player) - field.start;
         if (age >= ARRAY_CAST && !field.grounded) {
             field.grounded = true;
-            // Out of the sky and back to whatever they normally fight with.
             Flight.revoke(player, FLIGHT);
             Flight.ground(player);
         }
@@ -470,7 +396,6 @@ public final class Swords extends SpellKit {
                 Cue.of(HEAVENFALL_SCENE).at(player.position()).points(points).yaw(player.getYRot()));
         sound(player, player.position(), ModSounds.HEAVENFALL_CHARGE.get(), 2);
         for (LivingEntity enemy : enemies) {
-            // Held where they were counted, so the swords find them there.
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FALL_IMPACT + 12, 6, false, false));
             if (enemy instanceof Mob mob) {
                 mob.getNavigation().stop();
@@ -527,7 +452,7 @@ public final class Swords extends SpellKit {
         }
         if (age >= DOMAIN_INTRO && age <= DOMAIN_CUTS_END && (age - DOMAIN_INTRO) % 10 == 0) {
             List<LivingEntity> picked = new ArrayList<>(inside);
-            Collections.shuffle(picked, new java.util.Random(player.getRandom().nextLong()));
+            Collections.shuffle(picked, new Random(player.getRandom().nextLong()));
             picked.stream().limit(3).forEach(target -> cut(player, field, target));
         }
         if (age >= DOMAIN_STRIKE && !field.struck) {
@@ -541,7 +466,6 @@ public final class Swords extends SpellKit {
         }
     }
 
-    /** The ring of blades cannot be walked out of. */
     private void hold(ServerLevel level, DomainField field) {
         for (UUID id : field.held) {
             if (level.getEntity(id) instanceof LivingEntity e && e.isAlive()
@@ -577,15 +501,12 @@ public final class Swords extends SpellKit {
                 }
             }
             if (target.isAlive()) {
-                // The greater the foe, the harder it falls, up to a point.
                 hurt(owner, target,
                         SwordStrike.EXECUTE.damage + Math.min(150, target.getMaxHealth() * 0.25F), false);
             }
             sound(owner, at, ModSounds.HEAVENFALL_IMPACT.get(), 2);
         });
     }
-
-    // --- upkeep and housekeeping ----------------------------------------------
 
     @Override
     public void tick(ServerPlayer player) {
@@ -625,12 +546,6 @@ public final class Swords extends SpellKit {
         }
     }
 
-    private static boolean carriesBlade(ServerPlayer player) {
-        return player.getInventory().contains(s -> s.getItem() instanceof NinefoldBladeItem)
-                || player.containerMenu.getCarried().getItem() instanceof NinefoldBladeItem;
-    }
-
-    /** Cooldowns are the kit's and outlast this; everything else goes. */
     @Override
     public void end(ServerPlayer player) {
         Wield w = wields.get(player.getUUID());
@@ -647,6 +562,7 @@ public final class Swords extends SpellKit {
         }
         w.busyUntil = 0;
         dismiss(player, w);
+        Flight.revoke(player, FLIGHT);
         w.dimension = null;
     }
 
@@ -685,5 +601,46 @@ public final class Swords extends SpellKit {
         long now = now(player);
         int window = (int) Math.max(0, w.moveAt + w.move.lockout + Combo.WINDOW - now);
         status(player, (int) Math.max(0, w.danceUntil - now), window > 0 ? w.combo : Combo.START, window);
+    }
+
+    public enum Button {TAP, HOLD, SWORD_DANCE, HEAVENLY_ARRAY, HEAVENFALL, MYRIAD_RETURN}
+
+    private static final class Wield {
+        byte pose;
+        long poseSince;
+        ResourceKey<Level> dimension;
+        int combo;
+        long moveAt = -1000;
+        SwordStrike move = SwordStrike.SLASH;
+        Combo.Press buffered;
+        long danceUntil;
+        long busyUntil;
+        ArrayField array;
+        DomainField domain;
+    }
+
+    private static final class ArrayField {
+        final Vec3 centre;
+        final long start;
+        final Map<UUID, Integer> aimed = new HashMap<>();
+        int shots;
+        boolean grounded, settled;
+
+        ArrayField(Vec3 centre, long start) {
+            this.centre = centre;
+            this.start = start;
+        }
+    }
+
+    private static final class DomainField {
+        final Vec3 centre;
+        final long start;
+        final Set<UUID> held = new HashSet<>();
+        boolean landed, struck;
+
+        DomainField(Vec3 centre, long start) {
+            this.centre = centre;
+            this.start = start;
+        }
     }
 }

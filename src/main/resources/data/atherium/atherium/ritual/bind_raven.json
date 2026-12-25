@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:wheat_seeds",
+    "minecraft:gold_ingot"
+  ],
+  "tier": "lesser",
+  "result": "familiar:raven",
+  "needs": [],
+  "stage": "practice"
+}

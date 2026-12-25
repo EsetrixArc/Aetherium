@@ -8,9 +8,11 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 public final class ResidueEvents {
+    private ResidueEvents() {
+    }
+
     @SubscribeEvent
     static void damage(LivingIncomingDamageEvent event) {
-        // The first hit ends a Suspend.
         if (event.getEntity() instanceof Mob mob && mob.getPersistentData().contains("atherium:suspendedUntil")) {
             wake(mob);
         }
@@ -45,6 +47,4 @@ public final class ResidueEvents {
         mob.setNoAi(false);
         mob.getPersistentData().remove("atherium:suspendedUntil");
     }
-
-    private ResidueEvents() {}
 }

@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_mastery",
+  "display": {
+    "icon": {
+      "id": "atherium:hollow_crown_core"
+    },
+    "title": {
+      "translate": "milestone.atherium.hollow_king"
+    },
+    "description": {
+      "translate": "milestone.atherium.hollow_king.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

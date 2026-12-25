@@ -3,5 +3,8 @@
     "minecraft:copper_ingot",
     "minecraft:water_bucket"
   ],
-  "result": "storm"
+  "tier": "lesser",
+  "result": "storm",
+  "needs": [],
+  "stage": "study"
 }

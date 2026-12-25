@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:red_mushroom_block"
+  ],
+  "tier": "greater",
+  "result": "dream:mushroom_fields",
+  "needs": [],
+  "stage": "mastery"
+}

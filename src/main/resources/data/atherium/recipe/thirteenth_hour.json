@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "KCK",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "K": {
+      "item": "minecraft:clock"
+    },
+    "C": {
+      "item": "atherium:thirteenth_cog"
+    }
+  },
+  "result": {
+    "id": "atherium:thirteenth_hour",
+    "count": 1
+  }
+}

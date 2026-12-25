@@ -1,9 +1,9 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.sword;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Ability;
+
 import java.util.Locale;
 
-/** The two skills and two ultimates, in the order the HUD shows them. */
 public enum SwordAbility implements Ability {
     SWORD_DANCE(20, 20 * 20, 0),
     HEAVENLY_ARRAY(35, 30 * 20, 3),

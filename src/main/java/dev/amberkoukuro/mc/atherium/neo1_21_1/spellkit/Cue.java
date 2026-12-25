@@ -1,22 +1,16 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
-import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * "Something happens": the one message a kit's server half sends its client half, so that a new spell needs
- * no networking of its own. {@code name} says what; the kit decides what the other fields mean to it.
- *
- * @param caster entity id of whoever it belongs to
- * @param camera set by {@link SpellKit#film}: this player is to be pulled into the cutscene
- */
+import java.util.List;
+
 public record Cue(ResourceLocation kit, String name, int caster, Vec3 origin, List<Vec3> points, int[] entities,
-        int value, int age, int duration, float yaw, boolean camera) implements CustomPacketPayload {
+                  int value, int age, int duration, float yaw, boolean camera) implements CustomPacketPayload {
     public static final Type<Cue> TYPE = new Type<>(Atherium.id("spell_cue"));
     public static final StreamCodec<FriendlyByteBuf, Cue> CODEC = StreamCodec.of((b, c) -> {
         b.writeResourceLocation(c.kit);
@@ -34,23 +28,21 @@ public record Cue(ResourceLocation kit, String name, int caster, Vec3 origin, Li
             b.readList(FriendlyByteBuf::readVec3), b.readVarIntArray(), b.readVarInt(), b.readVarInt(), b.readVarInt(),
             b.readFloat(), b.readBoolean()));
 
+    public static Builder of(String name) {
+        return new Builder(name);
+    }
+
     @Override
     public Type<Cue> type() {
         return TYPE;
     }
 
-    /** The i-th point, or the origin if there is none. */
     public Vec3 point(int i) {
         return i < points.size() ? points.get(i) : origin;
     }
 
-    /** The i-th entity id, or -1. */
     public int entity(int i) {
         return i < entities.length ? entities[i] : -1;
-    }
-
-    public static Builder of(String name) {
-        return new Builder(name);
     }
 
     public static final class Builder {
@@ -89,7 +81,6 @@ public record Cue(ResourceLocation kit, String name, int caster, Vec3 origin, Li
             return this;
         }
 
-        /** Ticks since it began, for someone who is only now being told. */
         public Builder age(long ticks) {
             this.age = (int) ticks;
             return this;

@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/root",
+  "display": {
+    "icon": {
+      "id": "atherium:apprentice_wand"
+    },
+    "title": {
+      "translate": "milestone.atherium.first_focus"
+    },
+    "description": {
+      "translate": "milestone.atherium.first_focus.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

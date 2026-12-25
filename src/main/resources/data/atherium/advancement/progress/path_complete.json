@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_beyond",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.atherium.path_complete"
+    },
+    "description": {
+      "translate": "advancement.atherium.path_complete.text"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

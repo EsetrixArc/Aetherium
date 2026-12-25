@@ -1,0 +1,11 @@
+{
+  "offerings": [
+    "minecraft:lantern",
+    "minecraft:iron_block",
+    "minecraft:gold_ingot"
+  ],
+  "tier": "greater",
+  "result": "ward",
+  "needs": [],
+  "stage": "practice"
+}

@@ -6,7 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Overcasting is deliberate: the client says when the key is held. */
 public record OvercastPayload(boolean held) implements CustomPacketPayload {
     public static final Type<OvercastPayload> TYPE = new Type<>(Atherium.id("overcast"));
     public static final StreamCodec<ByteBuf, OvercastPayload> STREAM_CODEC =

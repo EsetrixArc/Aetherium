@@ -3,16 +3,16 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 
-/** The client's side of {@code spellkit.Flight}: hops the player into the air once they may fly. */
 public final class ClientFlight {
     private static int waiting;
 
-    /** Take off, as soon as the server's grant arrives. */
+    private ClientFlight() {
+    }
+
     public static void takeOff() {
         waiting = 40;
     }
 
-    /** Changed their mind before it did. */
     public static void stayDown() {
         waiting = 0;
     }
@@ -33,6 +33,4 @@ public final class ClientFlight {
             }
         }
     }
-
-    private ClientFlight() {}
 }

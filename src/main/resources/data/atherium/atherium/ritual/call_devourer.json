@@ -1,0 +1,11 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:ender_pearl",
+    "minecraft:glowstone_dust"
+  ],
+  "tier": "greater",
+  "result": "summon:ley_devourer",
+  "needs": [],
+  "stage": "practice"
+}

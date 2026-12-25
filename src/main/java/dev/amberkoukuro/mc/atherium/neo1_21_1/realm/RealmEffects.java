@@ -10,9 +10,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class RealmEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(Registries.MOB_EFFECT, Atherium.MODID);
-    /** Dual Ascension: every move echoed, nothing to pay for them. */
     public static final DeferredHolder<MobEffect, MobEffect> ASCENSION =
-            EFFECTS.register("dual_ascension", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFFD27A) {});
+            EFFECTS.register("dual_ascension", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xFFD27A) {
+            });
 
-    private RealmEffects() {}
+    private RealmEffects() {
+    }
 }

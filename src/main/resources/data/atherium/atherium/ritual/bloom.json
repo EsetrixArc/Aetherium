@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:bone_meal",
+    "minecraft:moss_block"
+  ],
+  "tier": "lesser",
+  "result": "bloom",
+  "needs": [],
+  "stage": "study"
+}

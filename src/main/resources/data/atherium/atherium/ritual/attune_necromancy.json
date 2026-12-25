@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:bone_block",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:necromancy",
+  "needs": [],
+  "stage": "practice"
+}

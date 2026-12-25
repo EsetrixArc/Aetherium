@@ -12,7 +12,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
-/** One generated blueprint. Each chunk it covers draws the whole thing and keeps its own share. */
 public class SitePiece extends StructurePiece {
     private final Blueprint design;
     private final BlockPos origin;
@@ -54,7 +53,7 @@ public class SitePiece extends StructurePiece {
 
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
-            RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
+                            RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot) {
         synchronized (this) {
             if (drawing == null) {
                 drawing = Builder.draw(design, origin, back, seed);

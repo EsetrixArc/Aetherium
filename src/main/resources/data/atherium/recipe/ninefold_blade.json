@@ -3,7 +3,7 @@
   "pattern": [
     "APA",
     "PSP",
-    "AMA"
+    "ACA"
   ],
   "key": {
     "A": {
@@ -15,8 +15,8 @@
     "S": {
       "item": "minecraft:diamond_sword"
     },
-    "M": {
-      "item": "atherium:manuscript_page"
+    "C": {
+      "item": "atherium:crowned_tang"
     }
   },
   "result": {

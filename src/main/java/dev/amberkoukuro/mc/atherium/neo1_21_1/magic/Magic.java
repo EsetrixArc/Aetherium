@@ -9,8 +9,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Server-side access to a player's knowledge. */
 public final class Magic {
+    private Magic() {
+    }
+
     public static MagicData get(ServerPlayer player) {
         return player.getData(ModAttachments.MAGIC);
     }
@@ -31,7 +33,6 @@ public final class Magic {
         }
     }
 
-    /** Affinity from experience, with diminishing returns so nobody farms lightning strikes. */
     public static void experience(ServerPlayer player, School school) {
         MagicData data = get(player);
         int times = data.increment("affinity." + school.id());
@@ -45,6 +46,4 @@ public final class Magic {
             PacketDistributor.sendToPlayer(player, new MagicSyncPayload(tag));
         }
     }
-
-    private Magic() {}
 }

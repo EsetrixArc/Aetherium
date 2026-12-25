@@ -3,5 +3,8 @@
     "minecraft:milk_bucket",
     "atherium:manuscript_page"
   ],
-  "result": "forget"
+  "tier": "lesser",
+  "result": "forget",
+  "needs": [],
+  "stage": "study"
 }

@@ -7,18 +7,14 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-/**
- * A chalk stroke. It joins chalk and ritual blocks on any of its four sides; a stroke with nothing
- * to join runs the way its drawer was facing.
- */
 public class ChalkBlock extends CarpetBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final BooleanProperty[] SIDES = {BlockStateProperties.NORTH, BlockStateProperties.EAST,
@@ -38,7 +34,6 @@ public class ChalkBlock extends CarpetBlock {
         return SIDES[(direction.get2DDataValue() + 2) % 4];
     }
 
-    /** The stroke as it would be drawn at pos by someone facing this way. */
     public BlockState drawnAt(BlockGetter level, BlockPos pos, Direction facing) {
         BlockState state = defaultBlockState().setValue(FACING, facing);
         for (Direction direction : DIRECTIONS) {
@@ -59,7 +54,7 @@ public class ChalkBlock extends CarpetBlock {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+                                     BlockPos pos, BlockPos neighborPos) {
         BlockState kept = super.updateShape(state, direction, neighbor, level, pos, neighborPos);
         if (!kept.is(this) || !direction.getAxis().isHorizontal()) {
             return kept;

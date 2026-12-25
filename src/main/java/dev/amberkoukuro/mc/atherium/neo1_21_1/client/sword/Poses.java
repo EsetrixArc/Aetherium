@@ -7,12 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Where a player's own nine swords hang. Slot 0 is underfoot; 1 to 4 climb from the left of it into
- * the start of a spiral; 5 to 8 sit off the right shoulder, pointing at the feet.
- */
 final class Poses {
-    /** Hilt end and point of each hovering sword: x, y, z. */
     private static final double[][] HILT = {null,
             {-1.70, 0.42, -0.45}, {-1.82, 1.46, -0.55}, {-1.52, 2.46, -0.65}, {-0.86, 3.22, -0.70},
             {0.55, 2.98, -0.55}, {1.16, 2.78, -0.60}, {1.68, 2.38, -0.65}, {2.04, 1.86, -0.70}};
@@ -20,12 +15,14 @@ final class Poses {
             {-0.45, 0.04, -0.25}, {-0.66, 0.56, -0.35}, {-0.72, 1.20, -0.45}, {-0.52, 1.84, -0.50},
             {0.46, 1.56, -0.40}, {0.70, 1.40, -0.45}, {0.90, 1.20, -0.50}, {1.06, 0.95, -0.55}};
 
+    private Poses() {
+    }
+
     static Xform slot(Body body, Wielder w, byte pose, int i, float time, float partial) {
         Vec3 drag = w.dragOld.lerp(w.drag, partial);
         if (i == 0) {
             return under(body, w, pose, drag, time, partial);
         }
-        // The outer swords lag further behind than the inner ones.
         Vec3 lag = drag.scale(-(0.7 + (i - 1) % 4 * 0.3));
         if (lag.lengthSqr() > 0.6) {
             lag = lag.normalize().scale(0.775);
@@ -39,7 +36,6 @@ final class Poses {
         Vec3 along = body.dir(t[0] - h[0], t[1] - h[1], t[2] - h[2]);
         double length = along.length();
         if (pose == Swords.NONE) {
-            // Gathered and unlit, low behind the player: where swords come from and go to.
             return Xform.of(body.point((h[0] + t[0]) * 0.2, (h[1] + t[1]) * 0.5 - 1.0, -0.5), along,
                     body.dir(0, 0, -1), length * 0.35).fade(0);
         }
@@ -47,7 +43,6 @@ final class Poses {
         return Xform.of(middle, along, body.dir(0, 0, -1), length);
     }
 
-    /** Six of the eight become two fans of three; the other two keep watch at the hips. */
     private static Xform wing(Body body, int i, boolean left, float time) {
         int side = left ? -1 : 1;
         if (i == 4 || i == 8) {
@@ -63,7 +58,6 @@ final class Poses {
         return Xform.of(root.add(along.scale(0.32 + length / 2)), along, body.dir(0, 0, -1), length);
     }
 
-    /** The sword that carries them: flat beneath the feet aloft, slung behind the calves on foot. */
     private static Xform under(Body body, Wielder w, byte pose, Vec3 drag, float time, float partial) {
         float air = Mth.lerp(partial, w.airOld, w.air);
         double pitch = Mth.clamp(drag.y * 0.9, -0.4, 0.4);
@@ -75,7 +69,6 @@ final class Poses {
         return pose == Swords.NONE ? new Xform(x.pos(), x.rot(), x.length() * 0.3F, 0) : x;
     }
 
-    /** The sword in a slot right now, part way through any change of pose. */
     static Xform current(Player player, Wielder w, int i, float time, float partial) {
         Body body = Body.of(player, partial);
         boolean wings = w.pose == Swords.WINGS || w.previous == Swords.WINGS;
@@ -84,6 +77,4 @@ final class Poses {
         Xform to = slot(body, w, w.pose, i, time, partial);
         return k >= 1 ? to : slot(body, w, w.previous, i, time, partial).mix(to, k);
     }
-
-    private Poses() {}
 }

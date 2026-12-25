@@ -2,8 +2,6 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.aether;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Config;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.magic.School;
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -12,27 +10,35 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/**
- * Per-region Aether, local Entropy, Land Imprint and drain ledger.
- * A region is 4x4 chunks. Regeneration and fading are worked out lazily when a region is read.
- */
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
 public final class RegionData extends SavedData {
     public static final int REGION_CHUNKS = 4;
-
-    public static final class Region {
-        private float aether = -1;
-        private float entropy;
-        private long updated;
-        private final float[] imprint = new float[School.values().length];
-        /** Who drained this region and how much: for server admins tracing griefing. */
-        public final Map<String, Float> ledger = new HashMap<>();
-    }
-
     private final Map<Long, Region> regions = new HashMap<>();
 
     public static RegionData of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(RegionData::new, RegionData::load, null), "atherium_regions");
+    }
+
+    private static RegionData load(CompoundTag tag, HolderLookup.Provider registries) {
+        RegionData data = new RegionData();
+        for (String key : tag.getAllKeys()) {
+            CompoundTag entry = tag.getCompound(key);
+            Region region = new Region();
+            region.aether = entry.getFloat("aether");
+            region.entropy = entry.getFloat("entropy");
+            region.updated = entry.getLong("updated");
+            for (School school : School.values()) {
+                region.imprint[school.ordinal()] = entry.getFloat("imprint_" + school.id());
+            }
+            CompoundTag ledger = entry.getCompound("ledger");
+            ledger.getAllKeys().forEach(name -> region.ledger.put(name, ledger.getFloat(name)));
+            data.regions.put(Long.parseLong(key), region);
+        }
+        return data;
     }
 
     private Region region(ServerLevel level, BlockPos pos) {
@@ -66,7 +72,6 @@ public final class RegionData extends SavedData {
         return aether(level, pos) / Config.AETHER_CAPACITY.get().floatValue();
     }
 
-    /** Positive drains, negative restores. Returns how much actually moved. */
     public float drain(ServerLevel level, BlockPos pos, float amount, String who) {
         if (amount > 0 && !Config.AETHER_DEPLETION.get()) {
             return amount;
@@ -96,7 +101,6 @@ public final class RegionData extends SavedData {
         setDirty();
     }
 
-    /** The school the land remembers most, once it passes the threshold. */
     public School imprint(ServerLevel level, BlockPos pos) {
         if (!Config.LAND_IMPRINT.get()) {
             return null;
@@ -114,7 +118,7 @@ public final class RegionData extends SavedData {
     }
 
     public void clearImprint(ServerLevel level, BlockPos pos) {
-        java.util.Arrays.fill(region(level, pos).imprint, 0);
+        Arrays.fill(region(level, pos).imprint, 0);
         setDirty();
     }
 
@@ -136,21 +140,11 @@ public final class RegionData extends SavedData {
         return tag;
     }
 
-    private static RegionData load(CompoundTag tag, HolderLookup.Provider registries) {
-        RegionData data = new RegionData();
-        for (String key : tag.getAllKeys()) {
-            CompoundTag entry = tag.getCompound(key);
-            Region region = new Region();
-            region.aether = entry.getFloat("aether");
-            region.entropy = entry.getFloat("entropy");
-            region.updated = entry.getLong("updated");
-            for (School school : School.values()) {
-                region.imprint[school.ordinal()] = entry.getFloat("imprint_" + school.id());
-            }
-            CompoundTag ledger = entry.getCompound("ledger");
-            ledger.getAllKeys().forEach(name -> region.ledger.put(name, ledger.getFloat(name)));
-            data.regions.put(Long.parseLong(key), region);
-        }
-        return data;
+    public static final class Region {
+        public final Map<String, Float> ledger = new HashMap<>();
+        private final float[] imprint = new float[School.values().length];
+        private float aether = -1;
+        private float entropy;
+        private long updated;
     }
 }

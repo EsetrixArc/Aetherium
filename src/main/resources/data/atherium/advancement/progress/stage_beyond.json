@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_mastery",
+  "display": {
+    "icon": {
+      "id": "atherium:twin_astrolabe"
+    },
+    "title": {
+      "translate": "stage.atherium.beyond"
+    },
+    "description": {
+      "translate": "stage.atherium.beyond.unlocks"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

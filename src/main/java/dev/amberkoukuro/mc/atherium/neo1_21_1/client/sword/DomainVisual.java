@@ -5,9 +5,6 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Effect;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.SpellClock;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.spellkit.Xform;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.sword.Swords;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,14 +13,12 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Myriad Return: a field of planted swords inside a ring of light. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 final class DomainVisual implements Effect {
-    /** @param lean the way the hilt tips, from tip to pommel */
-    private record Planted(Vec3 tip, Vec3 lean, float length, float lands) {}
-
     private static final float RADIUS = (float) Swords.DOMAIN_RADIUS;
-
-    final int owner;
     final Vec3 centre;
     final float start;
     private final List<Planted> swords = new ArrayList<>();
@@ -32,8 +27,7 @@ final class DomainVisual implements Effect {
     private Vec3 mark = Vec3.ZERO;
     private int landed;
 
-    DomainVisual(int owner, Vec3 centre, float start) {
-        this.owner = owner;
+    DomainVisual(Vec3 centre, float start) {
         this.centre = centre;
         this.start = start;
         Random random = new Random(Double.hashCode(centre.x * 31 + centre.z));
@@ -41,6 +35,16 @@ final class DomainVisual implements Effect {
         scatter(random, 20, 8, 10.5, 2.1F, 3.0F);
         scatter(random, 10, 3.5, 6, 1.6F, 2.3F);
         busy = new float[swords.size()];
+    }
+
+    private static Vec3 ground(Vec3 at) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            return at;
+        }
+        var hit = mc.level.clip(new ClipContext(at.add(0, 5, 0), at.add(0, -9, 0), ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.ANY, mc.player));
+        return hit.getType() == HitResult.Type.MISS ? at : hit.getLocation();
     }
 
     private void scatter(Random random, int count, double from, double to, float shortest, float longest) {
@@ -57,16 +61,6 @@ final class DomainVisual implements Effect {
         }
     }
 
-    private static Vec3 ground(Vec3 at) {
-        var mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) {
-            return at;
-        }
-        var hit = mc.level.clip(new ClipContext(at.add(0, 5, 0), at.add(0, -9, 0), ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.ANY, mc.player));
-        return hit.getType() == HitResult.Type.MISS ? at : hit.getLocation();
-    }
-
     void recall(float time) {
         if (recalled < 0) {
             recalled = time;
@@ -78,7 +72,6 @@ final class DomainVisual implements Effect {
         return recalled >= 0 && time - recalled > 16 || time - start > Swords.DOMAIN_END + 100;
     }
 
-    /** Lends out the nearest idle sword to {@code point} until a time; -1 if there is none. */
     int take(Vec3 point, float until) {
         if (gathered >= 0) {
             return -1;
@@ -99,7 +92,6 @@ final class DomainVisual implements Effect {
         return best;
     }
 
-    /** Every sword leaves the ground for one point. */
     void gather(Vec3 above, float time) {
         gathered = time;
         mark = above;
@@ -150,7 +142,6 @@ final class DomainVisual implements Effect {
         ribbons(canvas, age, alpha);
     }
 
-    /** Three streamers of light circling through the field. */
     private void ribbons(Canvas canvas, float age, float alpha) {
         for (int r = 0; r < 3; r++) {
             Vec3 last = null;
@@ -176,7 +167,6 @@ final class DomainVisual implements Effect {
     public void tick(ClientLevel level, float time) {
         float age = time - start;
         while (landed < swords.size()) {
-            // Sparks where each lands; they are listed roughly, not exactly, in order.
             Planted p = swords.get(landed);
             if (age < p.lands) {
                 break;
@@ -193,5 +183,8 @@ final class DomainVisual implements Effect {
             level.addParticle(ParticleTypes.END_ROD, centre.x + Math.cos(a) * r, centre.y + 0.1,
                     centre.z + Math.sin(a) * r, 0, 0.06, 0);
         }
+    }
+
+    private record Planted(Vec3 tip, Vec3 lean, float length, float lands) {
     }
 }

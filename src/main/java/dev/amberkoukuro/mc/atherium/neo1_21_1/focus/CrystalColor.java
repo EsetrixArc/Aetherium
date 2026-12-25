@@ -1,10 +1,10 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.focus;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.residue.Residue;
-import java.util.Locale;
 import net.minecraft.network.chat.Component;
 
-/** Crystal colour decides what the spell leaves behind, plus a passive. */
+import java.util.Locale;
+
 public enum CrystalColor {
     AZURE(0x3E7CCF, Residue.CURRENT),
     FROST(0xA8DCF5, Residue.FREEZE),

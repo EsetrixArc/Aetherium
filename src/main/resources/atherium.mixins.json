@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.amberkoukuro.mc.atherium.neo1_21_1.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OverworldBiomeBuilderMixin", "BiomeListBootstrapMixin"],
+  "mixins": ["OverworldBiomeBuilderMixin", "BiomeListBootstrapMixin", "TickRateManagerMixin"],
   "client": ["CameraMixin", "GameRendererMixin", "LevelRendererMixin"],
   "injectors": { "defaultRequire": 1 }
 }

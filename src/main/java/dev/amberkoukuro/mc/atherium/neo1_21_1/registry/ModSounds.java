@@ -41,12 +41,20 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> STAR_IMPACT = sound("star_impact");
     public static final DeferredHolder<SoundEvent, SoundEvent> STAR_FRAGMENT = sound("star_fragment");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> RITE_BEGIN = sound("rite_begin");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RITE_PULSE = sound("rite_pulse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RITE_WAVE = sound("rite_wave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RITE_SUCCESS = sound("rite_success");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RITE_FAIL = sound("rite_fail");
+    public static final DeferredHolder<SoundEvent, SoundEvent> STAGE_UP = sound("stage_up");
+
     public static final DeferredHolder<SoundEvent, SoundEvent> NEXUS_AMBIENT = sound("nexus_ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> BOSS_THEME = sound("boss_theme");
+
+    private ModSounds() {
+    }
 
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Atherium.id(name)));
     }
-
-    private ModSounds() {}
 }

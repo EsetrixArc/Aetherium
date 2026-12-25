@@ -2,6 +2,7 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.entity;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModEntities;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +15,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** The Hollow King's sword, left standing where he fell until someone draws it. */
 public class RelicSword extends Entity {
     public RelicSword(EntityType<? extends RelicSword> type, Level level) {
         super(type, level);
@@ -48,17 +48,20 @@ public class RelicSword extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide && tickCount % 6 == 0) {
-            level().addParticle(net.minecraft.core.particles.ParticleTypes.SOUL, getX() + random.nextGaussian() * 0.2,
+            level().addParticle(ParticleTypes.SOUL, getX() + random.nextGaussian() * 0.2,
                     getY() + random.nextDouble(), getZ() + random.nextGaussian() * 0.2, 0, 0.02, 0);
         }
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {}
+    protected void readAdditionalSaveData(CompoundTag tag) {
+    }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {}
+    protected void addAdditionalSaveData(CompoundTag tag) {
+    }
 }

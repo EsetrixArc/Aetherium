@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:spyglass",
+    "minecraft:amethyst_shard"
+  ],
+  "tier": "lesser",
+  "result": "attune:astral",
+  "needs": [],
+  "stage": "practice"
+}

@@ -1,15 +1,12 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.block;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.aether.RegionData;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
@@ -19,14 +16,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
 
-/**
- * A rune drawn on the ground. Touching runes form an array, which only works while it contains a
- * Source and its region has Aether. Redstone into any rune switches the array off.
- * TODO: glowing connection lines, blueprint scrolls, Logic gates and leaks from bad layouts.
- */
-public class RuneBlock extends TickingBlock {
-    public enum Type { SOURCE, SENSOR, LOGIC, EFFECT, SINK }
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
+public class RuneBlock extends TickingBlock {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private final Type type;
 
@@ -34,21 +29,6 @@ public class RuneBlock extends TickingBlock {
         super(properties, Block.box(0, 0, 0, 16, 1, 16), RuneBlock::run);
         this.type = type;
         registerDefaultState(stateDefinition.any().setValue(POWERED, false));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(POWERED);
-    }
-
-    @Override
-    protected boolean isSignalSource(BlockState state) {
-        return type == Type.SENSOR;
-    }
-
-    @Override
-    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
-        return type == Type.SENSOR && state.getValue(POWERED) ? 15 : 0;
     }
 
     public static Map<BlockPos, Type> array(ServerLevel level, BlockPos start) {
@@ -72,8 +52,8 @@ public class RuneBlock extends TickingBlock {
         Type type = ((RuneBlock) state.getBlock()).type;
         var array = array(level, pos);
         boolean powered = array.containsValue(Type.SOURCE) && array.keySet().stream()
-                .noneMatch(p -> level.hasNeighborSignal(p)
-                        && !(level.getBlockState(p).getValue(POWERED) && array.get(p) == Type.SENSOR));
+                .noneMatch(p -> Arrays.stream(Direction.values()).anyMatch(side ->
+                        !array.containsKey(p.relative(side)) && level.getSignal(p.relative(side), side) > 0));
         var regions = RegionData.of(level);
         if (!powered || regions.aether(level, pos) < 1) {
             if (type == Type.SENSOR && state.getValue(POWERED)) {
@@ -90,7 +70,6 @@ public class RuneBlock extends TickingBlock {
                 level.setBlock(pos, state.setValue(POWERED, sees), Block.UPDATE_ALL);
             }
             case EFFECT -> {
-                // The growth effect from the farm example: feeds crops beside the rune.
                 for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
                     BlockState crop = level.getBlockState(near);
                     if (crop.getBlock() instanceof BonemealableBlock plant && level.random.nextInt(4) == 0
@@ -105,4 +84,21 @@ public class RuneBlock extends TickingBlock {
             }
         }
     }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(POWERED);
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return type == Type.SENSOR;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return type == Type.SENSOR && state.getValue(POWERED) ? 15 : 0;
+    }
+
+    public enum Type {SOURCE, SENSOR, LOGIC, EFFECT, SINK}
 }

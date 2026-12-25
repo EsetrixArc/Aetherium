@@ -2,6 +2,9 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.Atherium;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.cataclysm.CataclysmClient;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.glass.MirrorImageRenderer;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm.AstrolabeRenderer;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.client.sword.SwordClient;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.CreatureType;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.focus.CrystalShape;
@@ -13,23 +16,20 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.network.OvercastPayload;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModEntities;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModItems;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -37,12 +37,18 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class ClientEvents {
     static final KeyMapping WHEEL = key("spell_wheel", GLFW.GLFW_KEY_R);
-    private static final KeyMapping JOURNAL = key("journal", GLFW.GLFW_KEY_J);
     static final KeyMapping OVERCAST = key("overcast", GLFW.GLFW_KEY_V);
+    private static final KeyMapping JOURNAL = key("journal", GLFW.GLFW_KEY_J);
     private static final KeyMapping COMPENDIUM = key("compendium", GLFW.GLFW_KEY_K);
     private static boolean overcasting;
+
+    private ClientEvents() {
+    }
 
     private static KeyMapping key(String name, int code) {
         return new KeyMapping("key.atherium." + name, InputConstants.Type.KEYSYM, code, "key.categories.atherium");
@@ -62,15 +68,19 @@ public final class ClientEvents {
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.RELIC_SWORD.get(), RelicSwordRenderer::new);
+        event.registerEntityRenderer(ModEntities.MIRROR_IMAGE.get(),
+                MirrorImageRenderer::new);
         event.registerEntityRenderer(ModEntities.ARCANE_BOLT.get(),
                 context -> new ThrownItemRenderer<>(context, 1, true));
         for (CreatureType creature : CreatureType.values()) {
-            event.registerEntityRenderer(ModEntities.creature(creature), CreatureRenderer::new);
+            event.registerEntityRenderer(ModEntities.creature(creature),
+                    creature == CreatureType.ASTRAL_LEVIATHAN ? LeviathanRenderer::new : CreatureRenderer::new);
         }
+        event.registerEntityRenderer(ModEntities.LEVIATHAN_SEGMENT.get(),
+                NoopRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.PEDESTAL_ENTITY.get(), context -> new PedestalRenderer());
     }
 
-    /** Every part model, named exactly as assets-src/generate.py writes them. */
     static List<String> partNames() {
         List<String> names = new ArrayList<>();
         for (FocusFrame.Kind kind : FocusFrame.Kind.values()) {
@@ -96,7 +106,18 @@ public final class ClientEvents {
         return names;
     }
 
-    public static void registerReloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+    public static void setUp(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (String shield : new String[]{"mirror_ward", "rune_bulwark", "living_bark_shield"}) {
+                ItemProperties.register(ModItems.stack(shield).getItem(),
+                        ResourceLocation.withDefaultNamespace("blocking"),
+                        (stack, level, holder, seed) -> holder != null && holder.isUsingItem()
+                                && holder.getUseItem() == stack ? 1 : 0);
+            }
+        });
+    }
+
+    public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(CreatureRig.RELOAD);
     }
 
@@ -106,17 +127,18 @@ public final class ClientEvents {
 
     public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
         event.registerItem(new IClientItemExtensions() {
-            private FocusRenderer renderer;
+                               private FocusRenderer renderer;
 
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if (renderer == null) {
-                    renderer = new FocusRenderer();
-                }
-                return renderer;
-            }
-        }, ModItems.APPRENTICE_WAND.get(), ModItems.ARCANE_STAFF.get(), ModItems.NECROTIC_SCEPTRE.get(),
-                ModItems.FOCUS_CRYSTAL.get(), ModItems.FOCUS_ATTACHMENT.get(), ModItems.FOCUS_FRAME.get());
+                               @Override
+                               public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                   if (renderer == null) {
+                                       renderer = new FocusRenderer();
+                                   }
+                                   return renderer;
+                               }
+                           }, ModItems.APPRENTICE_WAND.get(), ModItems.ARCANE_STAFF.get(), ModItems.NECROTIC_SCEPTRE.get(),
+                ModItems.FOCUS_CRYSTAL.get(), ModItems.FOCUS_ATTACHMENT.get(), ModItems.FOCUS_FRAME.get(),
+                ModItems.stack("folding_staff").getItem());
         event.registerItem(new IClientItemExtensions() {
             private BladeRenderer renderer;
 
@@ -145,12 +167,12 @@ public final class ClientEvents {
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 if (renderer == null) {
-                    renderer = new dev.amberkoukuro.mc.atherium.neo1_21_1.client.realm.AstrolabeRenderer();
+                    renderer = new AstrolabeRenderer();
                 }
                 return renderer;
             }
         }, ModItems.stack("twin_astrolabe").getItem());
-        event.registerItem(dev.amberkoukuro.mc.atherium.neo1_21_1.client.cataclysm.CataclysmClient.staffExtensions(),
+        event.registerItem(CataclysmClient.staffExtensions(),
                 ModItems.stack("starfall_staff").getItem());
     }
 
@@ -177,7 +199,11 @@ public final class ClientEvents {
         }
         while (COMPENDIUM.consumeClick()) {
             if (minecraft.screen == null) {
-                minecraft.setScreen(new CompendiumScreen(null));
+                if (CompendiumScreen.unlocked()) {
+                    minecraft.setScreen(new CompendiumScreen(null));
+                } else {
+                    CompendiumScreen.refuse();
+                }
             }
         }
         if (OVERCAST.isDown() != overcasting) {
@@ -186,7 +212,6 @@ public final class ClientEvents {
         }
     }
 
-    /** Using the journal item opens the same screen as the key. */
     public static void useJournal(PlayerInteractEvent.RightClickItem event) {
         if (event.getLevel().isClientSide
                 && event.getItemStack().is(ModItems.stack("research_journal").getItem())) {
@@ -194,7 +219,6 @@ public final class ClientEvents {
         }
     }
 
-    /** The compendium key over an Atherium item in any inventory opens that item's page. */
     public static void guideFromInventory(ScreenEvent.KeyPressed.Pre event) {
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)
                 || !COMPENDIUM.matches(event.getKeyCode(), event.getScanCode())
@@ -203,13 +227,17 @@ public final class ClientEvents {
         }
         ItemStack stack = screen.getSlotUnderMouse().getItem();
         if (CompendiumScreen.hasPage(stack)) {
-            Minecraft.getInstance().pushGuiLayer(new CompendiumScreen(stack));
+            if (CompendiumScreen.unlocked()) {
+                Minecraft.getInstance().pushGuiLayer(new CompendiumScreen(stack));
+            } else {
+                CompendiumScreen.refuse();
+            }
             event.setCanceled(true);
         }
     }
 
     public static void guideTooltip(ItemTooltipEvent event) {
-        if (event.getEntity() != null && CompendiumScreen.hasPage(event.getItemStack())) {
+        if (event.getEntity() != null && CompendiumScreen.unlocked() && CompendiumScreen.hasPage(event.getItemStack())) {
             event.getToolTip().add(Component.translatable("tooltip.atherium.guide",
                     COMPENDIUM.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_AQUA));
         }
@@ -218,6 +246,4 @@ public final class ClientEvents {
     public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientMana.clear();
     }
-
-    private ClientEvents() {}
 }

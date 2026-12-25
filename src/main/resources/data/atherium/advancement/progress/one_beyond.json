@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_beyond",
+  "display": {
+    "icon": {
+      "id": "atherium:rewind_core"
+    },
+    "title": {
+      "translate": "milestone.atherium.one_beyond"
+    },
+    "description": {
+      "translate": "milestone.atherium.one_beyond.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

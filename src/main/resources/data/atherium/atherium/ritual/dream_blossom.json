@@ -1,0 +1,10 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:cherry_sapling"
+  ],
+  "tier": "greater",
+  "result": "dream:cherry_grove",
+  "needs": [],
+  "stage": "practice"
+}

@@ -5,21 +5,21 @@ import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.Creature;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.CreatureType;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.entity.KingEncounter;
 import dev.amberkoukuro.mc.atherium.neo1_21_1.registry.ModBlocks;
-import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BellBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.AABB;
 
-/** Candidate seats for the Hollow King. */
+import java.util.Locale;
+import java.util.function.Consumer;
+
 public enum HollowStructures implements Blueprint {
     A("Court of Graves", 17, 33, 16, HollowStructures::courtOfGraves),
     B("The Barrow", 16, 31, 20, HollowStructures::barrow),
@@ -27,6 +27,12 @@ public enum HollowStructures implements Blueprint {
     D("The Hollow Tree", 17, 33, 38, HollowStructures::hollowTree),
     E("The King's Seat", 17, 63, 42, HollowStructures::kingsSeat);
 
+    private static final int SPACING = 40;
+    private static final int GRAVEYARD = 17;
+    private static final String[][] COURT = {
+            {"Sir Aldric", "the Shield"}, {"Maud Vey", "the Arrow"}, {"Old Tomas", "the Axe"},
+            {"Lady Ysolde", "the Candle"}, {"Perrin", "the Bell"}, {"Hawise", "the Quill"},
+            {"Brother Odo", "the Keys"}, {"Little Wren", "the Cup"}};
     private final String title;
     private final int halfWidth, depth, height;
     private final Consumer<Builder> plan;
@@ -39,57 +45,13 @@ public enum HollowStructures implements Blueprint {
         this.plan = plan;
     }
 
-    @Override
-    public String id() {
-        return this == E ? "kings_seat" : "hollow_" + name().toLowerCase(java.util.Locale.ROOT);
-    }
-
-    @Override
-    public String title() {
-        return title;
-    }
-
-    @Override
-    public int halfWidth() {
-        return halfWidth;
-    }
-
-    @Override
-    public int depth() {
-        return depth;
-    }
-
-    @Override
-    public int height() {
-        return height;
-    }
-
-    @Override
-    public void draw(Builder b) {
-        plan.accept(b);
-    }
-
-    private static final int SPACING = 40;
-
-    /** Builds with its entrance at origin, running away from the viewer. */
-    public void build(ServerLevel level, BlockPos origin, Direction away) {
-        if (this == E) {
-            replaceKing(level, new Arena(origin.relative(away, GRAVEYARD), away));
-        }
-        Builder.draw(this, origin, away, 0x4011077L + ordinal()).place(level, null);
-    }
-
-    private static final int GRAVEYARD = 17;
-
-    /** Building again on the same spot must not leave two Kings, or a respawn still waiting. */
     private static void replaceKing(ServerLevel level, Arena arena) {
-        level.getEntitiesOfClass(Creature.class, new net.minecraft.world.phys.AABB(arena.centre()).inflate(48),
+        level.getEntitiesOfClass(Creature.class, new AABB(arena.centre()).inflate(48),
                 c -> c.creature() == CreatureType.HOLLOW_KING && c.stage() != KingEncounter.Stage.NONE
-                        && c.arena().centre().equals(arena.centre())).forEach(net.minecraft.world.entity.Entity::discard);
+                        && c.arena().centre().equals(arena.centre())).forEach(Entity::discard);
         KingSeats.of(level).forget(arena.centre());
     }
 
-    /** All four side by side, each with a sign saying which it is. */
     public static void buildAll(ServerLevel level, BlockPos origin, Direction away) {
         for (HollowStructures design : values()) {
             BlockPos at = origin.relative(away.getClockWise(), design.ordinal() * SPACING - SPACING * 2);
@@ -99,8 +61,6 @@ public enum HollowStructures implements Blueprint {
             b.drawing.place(level, null);
         }
     }
-
-    // --- shared pieces ---------------------------------------------------------
 
     private static BlockState stairs(Block block, Direction ascending, boolean upsideDown) {
         return block.defaultBlockState().setValue(StairBlock.FACING, ascending)
@@ -122,7 +82,6 @@ public enum HollowStructures implements Blueprint {
         b.set(x, ceiling - length, z, hanging(Blocks.SOUL_LANTERN));
     }
 
-    /** A crowned seat facing the entrance; (x, y, z) is the floor it stands on. */
     private static void throne(Builder b, int x, int y, int z) {
         b.set(x, y, z, stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, b.back, false));
         for (int side = -1; side <= 1; side += 2) {
@@ -136,7 +95,6 @@ public enum HollowStructures implements Blueprint {
         b.set(x, y + 5, z + 1, Blocks.GOLD_BLOCK);
     }
 
-    /** A headstone with a name on it: the notes have the player collect his court's names. */
     private static void grave(Builder b, int x, int z, Direction facing, String name, String role) {
         b.set(x, 0, z + 1, Blocks.POLISHED_BLACKSTONE_WALL);
         b.set(x, 1, z + 1, slab(Blocks.POLISHED_BLACKSTONE_SLAB, false));
@@ -144,17 +102,9 @@ public enum HollowStructures implements Blueprint {
         b.sign(x, 0, z, facing, "Here kneels", name, role);
     }
 
-    private static final String[][] COURT = {
-            {"Sir Aldric", "the Shield"}, {"Maud Vey", "the Arrow"}, {"Old Tomas", "the Axe"},
-            {"Lady Ysolde", "the Candle"}, {"Perrin", "the Bell"}, {"Hawise", "the Quill"},
-            {"Brother Odo", "the Keys"}, {"Little Wren", "the Cup"}};
-
-    // --- A: an open-air ring of broken pillars and named graves -----------------
-
     private static void courtOfGraves(Builder b) {
         courtyard(b);
         aisle(b, 22);
-        // Dais in three steps, then the throne.
         for (int step = 0; step < 3; step++) {
             int half = 7 - step * 2;
             int z0 = 23 + step;
@@ -168,12 +118,11 @@ public enum HollowStructures implements Blueprint {
             b.set(side * 3, 3, 28, Blocks.POLISHED_BLACKSTONE_WALL);
             b.set(side * 3, 4, 28, Blocks.SOUL_LANTERN);
         }
-        // The court, buried facing the aisle.
         for (int i = 0; i < 8; i++) {
             int side = i % 2 == 0 ? -1 : 1;
             grave(b, side * 6, 7 + i / 2 * 4, side < 0 ? b.right : b.left, COURT[i][0], COURT[i][1]);
         }
-        deadTrees(b, new int[][] {{-10, 9}, {10, 22}, {-9, 24}, {11, 10}});
+        deadTrees(b, new int[][]{{-10, 9}, {10, 22}, {-9, 24}, {11, 10}});
     }
 
     private static void aisle(Builder b, int end) {
@@ -194,7 +143,6 @@ public enum HollowStructures implements Blueprint {
         }
     }
 
-    /** The paving and ring of pillars that models A and E share. */
     private static void courtyard(Builder b) {
         int centre = GRAVEYARD;
         for (int x = -16; x <= 16; x++) {
@@ -209,7 +157,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Twelve pillars around the rim, most of them broken.
         for (int i = 0; i < 12; i++) {
             double a = Math.PI * 2 * (i + 0.5) / 12;
             int x = (int) Math.round(Math.sin(a) * 13);
@@ -227,12 +174,9 @@ public enum HollowStructures implements Blueprint {
         }
     }
 
-    // --- E: the graveyard of A leading up into the tree of D ---------------------
-
     private static void kingsSeat(Builder b) {
         courtyard(b);
         aisle(b, 31);
-        // A grave each for the court around the edge of the ward, markers turned to the middle.
         for (Arena.Grave grave : Arena.COURT) {
             boolean sideways = Math.abs(grave.x()) > Math.abs(grave.z());
             int dx = sideways ? Integer.signum(grave.x()) : 0, dz = sideways ? 0 : Integer.signum(grave.z());
@@ -243,13 +187,10 @@ public enum HollowStructures implements Blueprint {
             b.set(x + dx, 1, z + dz, slab(Blocks.POLISHED_BLACKSTONE_SLAB, false));
             b.set(x, -1, z, Blocks.SOUL_SOIL);
             b.sign(x, 0, z, inward, "Here kneels", grave.name(), grave.role());
-            // What they were buried with, under the marker.
             b.chest(x, -2, z, inward, "grave/" + grave.id());
             b.set(x, -3, z, Blocks.COBBLED_DEEPSLATE);
         }
-        // Outside the ward, so no branch breaks up its wall.
-        deadTrees(b, new int[][] {{-13, 10}, {13, 20}, {-13, 22}, {13, 9}});
-        // The tree stands on a bank four blocks high.
+        deadTrees(b, new int[][]{{-13, 10}, {13, 20}, {-13, 22}, {13, 9}});
         int tree = GRAVEYARD + Arena.TREE_Z;
         for (int x = -16; x <= 16; x++) {
             for (int z = GRAVEYARD + 19; z <= tree + 16; z++) {
@@ -261,8 +202,6 @@ public enum HollowStructures implements Blueprint {
             }
         }
         hollowTree(b.shifted(4, tree - 17));
-        // Stairs up into the doorway, where model A had its throne. First shave off whatever of the
-        // tree's ground and roots hangs out over them.
         b.box(-4, 0, GRAVEYARD + 14, 4, 8, GRAVEYARD + 18, Blocks.AIR);
         for (int x = -16; x <= 16; x++) {
             b.box(x, 3, GRAVEYARD + 12, x, 3, GRAVEYARD + 18, Blocks.AIR);
@@ -282,12 +221,9 @@ public enum HollowStructures implements Blueprint {
             b.box(side * 5, 0, GRAVEYARD + 15, side * 5, 4, GRAVEYARD + 15, Blocks.POLISHED_DEEPSLATE);
             b.set(side * 5, 5, GRAVEYARD + 15, Blocks.SOUL_LANTERN);
         }
-        // The tree's floor patch stops short of the bank's front edge.
         b.box(-4, 3, GRAVEYARD + 19, 4, 3, GRAVEYARD + 21, Blocks.DEEPSLATE_TILES);
         b.throne(0, GRAVEYARD, new Arena(b.at(0, 0, GRAVEYARD), b.back).at(0, Arena.THRONE_Y + 0.5, Arena.THRONE_Z));
     }
-
-    // --- B: a burial mound with the throne room inside ---------------------------
 
     private static void barrow(Builder b) {
         int centre = 16;
@@ -312,7 +248,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Passage in, lined with stone, under a doorway of standing stones.
         for (int z = 0; z <= 8; z++) {
             b.box(-2, 0, z, 2, 4, z, Blocks.COBBLED_DEEPSLATE);
             b.box(-1, 0, z, 1, 3, z, Blocks.AIR);
@@ -327,7 +262,6 @@ public enum HollowStructures implements Blueprint {
         }
         b.box(-4, 4, 0, 4, 4, 1, Blocks.DEEPSLATE_TILES);
         b.set(0, 4, 0, Blocks.CHISELED_DEEPSLATE);
-        // Eight sarcophagi around the walls, one for each of the court.
         for (int i = 0; i < 8; i++) {
             int side = i < 4 ? -1 : 1;
             int z = 10 + i % 4 * 4;
@@ -357,12 +291,9 @@ public enum HollowStructures implements Blueprint {
                 b.set(x, y, z, Blocks.COBWEB);
             }
         }
-        // The one tree that grew on top.
         b.set(0, 11, centre, Blocks.DIRT);
         DecrepitTreeFeature.plant(b.drawing, b.at(0, 12, centre), b.random);
     }
-
-    // --- C: a ruined cathedral with a bell tower ---------------------------------
 
     private static void cathedral(Builder b) {
         Block brick = Blocks.DEEPSLATE_BRICKS;
@@ -375,7 +306,6 @@ public enum HollowStructures implements Blueprint {
                     continue;
                 }
                 for (int y = 0; y <= 10; y++) {
-                    // The far half has lost the top of its walls.
                     if (z > 18 && z < 33 && y > 7 && b.random.nextInt(3) == 0) {
                         continue;
                     }
@@ -383,7 +313,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Tall pointed windows and the buttresses between them.
         for (int z = 7; z <= 29; z += 5) {
             for (int side = -1; side <= 1; side += 2) {
                 for (int dz = 0; dz <= 1; dz++) {
@@ -397,7 +326,6 @@ public enum HollowStructures implements Blueprint {
                 b.set(side * 9, 8, z - 2, stairs(Blocks.DEEPSLATE_BRICK_STAIRS, side < 0 ? b.right : b.left, false));
             }
         }
-        // Arched doorway and a round window above it.
         b.box(-2, 0, 3, 2, 4, 3, Blocks.AIR);
         b.box(-1, 5, 3, 1, 5, 3, Blocks.AIR);
         for (int x = -2; x <= 2; x++) {
@@ -407,7 +335,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Pitched roof: whole over the entrance, ribs only further in.
         for (int z = 3; z <= 33; z++) {
             boolean rib = z % 5 == 2 || z == 33 || z == 3;
             for (int i = 0; i <= 8; i++) {
@@ -420,8 +347,7 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Fill the gable ends.
-        for (int z : new int[] {3, 33}) {
+        for (int z : new int[]{3, 33}) {
             for (int y = 11; y <= 18; y++) {
                 for (int x = -(18 - y); x <= 18 - y; x++) {
                     if (b.get(x, y, z).isAir()) {
@@ -430,7 +356,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // Bell tower at the front left.
         for (int x = -12; x <= -8; x++) {
             for (int z = 1; z <= 5; z++) {
                 boolean edge = x == -12 || x == -8 || z == 1 || z == 5;
@@ -453,10 +378,9 @@ public enum HollowStructures implements Blueprint {
         b.set(-10, 27, 3, Blocks.DEEPSLATE_TILE_WALL);
         b.set(-10, 28, 3, Blocks.SOUL_LANTERN);
         b.set(-10, 22, 3, Blocks.DARK_OAK_PLANKS);
-        b.set(-10, 21, 3, Blocks.BELL.defaultBlockState().setValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT,
-                net.minecraft.world.level.block.state.properties.BellAttachType.CEILING));
+        b.set(-10, 21, 3, Blocks.BELL.defaultBlockState().setValue(BellBlock.ATTACHMENT,
+                BellAttachType.CEILING));
         b.box(-8, 0, 3, -8, 2, 3, Blocks.AIR);
-        // Pews, broken here and there.
         for (int z = 8; z <= 22; z += 2) {
             for (int x = 3; x <= 6; x++) {
                 for (int side = -1; side <= 1; side += 2) {
@@ -485,8 +409,6 @@ public enum HollowStructures implements Blueprint {
         }
     }
 
-    // --- D: a dead tree large enough to hold court in ------------------------------
-
     private static void hollowTree(Builder b) {
         Block wood = ModBlocks.get("withered_wood");
         int centre = 17;
@@ -497,7 +419,6 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // The shell of the trunk: ridged, and narrowing as it rises.
         for (int y = 0; y <= 22; y++) {
             double radius = 10.5 - y * 0.17 + (y < 3 ? (3 - y) * 0.6 : 0);
             for (int x = -13; x <= 13; x++) {
@@ -512,12 +433,10 @@ public enum HollowStructures implements Blueprint {
                 }
             }
         }
-        // A split in the front for a doorway, coming to a point.
         for (int y = 0; y <= 9; y++) {
             int half = y < 5 ? 3 : Math.max(0, 8 - y);
             b.box(-half, y, 4, half, y, 10, Blocks.AIR);
         }
-        // Roots snaking outwards.
         for (int i = 0; i < 9; i++) {
             double a = Math.PI * 2 * (i + 0.5) / 9;
             for (double r = 9; r < 16; r += 0.5) {
@@ -531,7 +450,6 @@ public enum HollowStructures implements Blueprint {
                 b.box(x, -1, z, x, top, z, wood);
             }
         }
-        // A crown of seven great limbs, each curving up and tipped with gold.
         for (int i = 0; i < 7; i++) {
             double a = Math.PI * 2 * i / 7 + Math.PI / 7;
             BlockPos last = null;
@@ -543,7 +461,6 @@ public enum HollowStructures implements Blueprint {
                 int z = centre + (int) Math.round(Math.cos(a) * r);
                 int thick = t < 0.5 ? 1 : 0;
                 b.box(x - thick, y, z - thick, x + thick, y + thick, z + thick, wood);
-                // Fill the corner of each diagonal step, or the thin upper limb breaks apart.
                 if (last != null) {
                     b.set(last.getX(), y, last.getZ(), wood);
                     b.set(x, y, last.getZ(), wood);
@@ -558,7 +475,6 @@ public enum HollowStructures implements Blueprint {
             }
             b.set(last.getX(), last.getY() + 1, last.getZ(), Blocks.GOLD_BLOCK);
         }
-        // Inside: a floor of bone and roots, the throne grown out of the far wall.
         for (int x = -8; x <= 8; x++) {
             for (int z = centre - 8; z <= centre + 8; z++) {
                 double r = Math.hypot(x, z - centre);
@@ -574,7 +490,6 @@ public enum HollowStructures implements Blueprint {
         throne(b, 0, 1, 22);
         chandelier(b, 0, 20, centre, 13);
         b.box(-8, 21, centre, 8, 21, centre, wood);
-        // The court's skulls, set into the walls.
         for (int i = 0; i < 8; i++) {
             int side = i < 4 ? -1 : 1;
             int z = 13 + i % 4 * 2;
@@ -590,5 +505,42 @@ public enum HollowStructures implements Blueprint {
                 b.set(x, y, z, Blocks.COBWEB);
             }
         }
+    }
+
+    @Override
+    public String id() {
+        return this == E ? "kings_seat" : "hollow_" + name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    public String title() {
+        return title;
+    }
+
+    @Override
+    public int halfWidth() {
+        return halfWidth;
+    }
+
+    @Override
+    public int depth() {
+        return depth;
+    }
+
+    @Override
+    public int height() {
+        return height;
+    }
+
+    @Override
+    public void draw(Builder b) {
+        plan.accept(b);
+    }
+
+    public void build(ServerLevel level, BlockPos origin, Direction away) {
+        if (this == E) {
+            replaceKing(level, new Arena(origin.relative(away, GRAVEYARD), away));
+        }
+        Builder.draw(this, origin, away, 0x4011077L + ordinal()).place(level, null);
     }
 }

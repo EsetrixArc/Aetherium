@@ -1,0 +1,15 @@
+{
+  "offerings": [
+    "minecraft:amethyst_block",
+    "minecraft:phantom_membrane",
+    "minecraft:glass_bottle"
+  ],
+  "tier": "greater",
+  "result": "vigil",
+  "needs": [
+    "night",
+    "sky",
+    "full_moon"
+  ],
+  "stage": "practice"
+}

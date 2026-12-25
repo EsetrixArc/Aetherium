@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_beyond",
+  "display": {
+    "icon": {
+      "id": "atherium:symbiote_gear"
+    },
+    "title": {
+      "translate": "milestone.atherium.starless_mother"
+    },
+    "description": {
+      "translate": "milestone.atherium.starless_mother.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

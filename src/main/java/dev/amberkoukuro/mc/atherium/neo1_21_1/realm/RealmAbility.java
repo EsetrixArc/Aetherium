@@ -1,9 +1,9 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.realm;
 
 import dev.amberkoukuro.mc.atherium.neo1_21_1.spellkit.Ability;
+
 import java.util.Locale;
 
-/** Three skills and two ultimates, in the order of the ability keys. */
 public enum RealmAbility implements Ability {
     INVERSION(20, 20 * 20, 3),
     HEAVENS_GATE(25, 30 * 20, 4),

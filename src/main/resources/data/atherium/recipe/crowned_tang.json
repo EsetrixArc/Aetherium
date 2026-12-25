@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:hollow_crown_core"
+    },
+    {
+      "item": "atherium:storm_antler"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "id": "atherium:crowned_tang",
+    "count": 1
+  }
+}

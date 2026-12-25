@@ -1,0 +1,22 @@
+{
+  "type": "atherium:astral_wastes",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "atherium:astral_wastes",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "atherium:astral_stone",
+          "height": 68
+        }
+      ]
+    }
+  }
+}

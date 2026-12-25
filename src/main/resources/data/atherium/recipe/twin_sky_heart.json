@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:dreamstone"
+    },
+    {
+      "item": "atherium:rewind_core"
+    },
+    {
+      "item": "atherium:folding_staff_part"
+    },
+    {
+      "item": "atherium:symbiote_gear"
+    }
+  ],
+  "result": {
+    "id": "atherium:twin_sky_heart",
+    "count": 1
+  }
+}

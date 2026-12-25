@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "GSG",
+    "AMA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "M": {
+      "item": "atherium:manuscript_page"
+    }
+  },
+  "result": {
+    "id": "atherium:overlap_lens",
+    "count": 1
+  }
+}

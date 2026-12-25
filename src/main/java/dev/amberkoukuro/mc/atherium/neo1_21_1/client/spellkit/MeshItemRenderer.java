@@ -8,15 +8,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** An item that is a {@link Mesh}, so that what is held matches what flies. */
 public final class MeshItemRenderer extends BlockEntityWithoutLevelRenderer {
     private final Mesh mesh;
     private final float length, grip;
 
-    /**
-     * @param length in blocks, before the item model's own display transforms
-     * @param grip   how far below the mesh's middle it is held, as a share of its length
-     */
     public MeshItemRenderer(Mesh mesh, float length, float grip) {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
         this.mesh = mesh;
@@ -26,7 +21,7 @@ public final class MeshItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
-            int light, int overlay) {
+                             int light, int overlay) {
         pose.pushPose();
         pose.translate(0.5, 0.5 + grip * length, 0.5);
         pose.scale(length, length, length);

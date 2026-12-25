@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "atherium:rewind_core"
+    },
+    {
+      "item": "atherium:caravan_bell"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ],
+  "result": {
+    "id": "atherium:stilled_instant",
+    "count": 1
+  }
+}

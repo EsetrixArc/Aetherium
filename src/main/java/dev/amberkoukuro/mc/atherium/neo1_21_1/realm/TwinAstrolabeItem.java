@@ -1,6 +1,8 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.realm;
 
-import java.util.List;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Milestone;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Progress;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Stage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +15,8 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-/** The hinge between the two realms. Use it to take the form, and again to set it down. */
+import java.util.List;
+
 public class TwinAstrolabeItem extends Item {
     public TwinAstrolabeItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
@@ -26,9 +29,12 @@ public class TwinAstrolabeItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
         if (user instanceof ServerPlayer player) {
+            if (!Realms.formed(player) && !Progress.allows(player, Stage.BEYOND)) {
+                return InteractionResultHolder.fail(stack);
+            }
             Realms.use(player);
+            Progress.complete(player, Milestone.GRAND_ARCANA);
         }
-        // Holding the button must not take and drop it over and over.
         user.getCooldowns().addCooldown(this, 12);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

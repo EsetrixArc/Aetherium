@@ -1,20 +1,19 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.sword;
 
-import java.util.List;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Milestone;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Progress;
+import dev.amberkoukuro.mc.atherium.neo1_21_1.progression.Stage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
-/** The hilt the other nine swords answer to. An ordinary blade until they are called. */
+import java.util.List;
+
 public class NinefoldBladeItem extends SwordItem {
     public NinefoldBladeItem() {
         super(Tiers.DIAMOND, new Properties().rarity(Rarity.RARE)
@@ -28,9 +27,12 @@ public class NinefoldBladeItem extends SwordItem {
             return InteractionResultHolder.pass(stack);
         }
         if (user instanceof ServerPlayer player) {
+            if (!Swords.drawn(player) && !Progress.allows(player, Stage.MASTERY)) {
+                return InteractionResultHolder.fail(stack);
+            }
             Swords.use(player);
+            Progress.complete(player, Milestone.GRAND_ARCANA);
         }
-        // Holding the button must not draw and sheathe over and over.
         user.getCooldowns().addCooldown(this, 12);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

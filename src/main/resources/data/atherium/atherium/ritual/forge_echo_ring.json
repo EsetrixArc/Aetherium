@@ -3,5 +3,8 @@
     "minecraft:gold_ingot",
     "minecraft:echo_shard"
   ],
-  "result": "item:atherium:echo_ring"
+  "tier": "lesser",
+  "result": "item:atherium:echo_ring",
+  "needs": [],
+  "stage": "study"
 }

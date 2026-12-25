@@ -3,19 +3,14 @@ package dev.amberkoukuro.mc.atherium.neo1_21_1.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.level.BlockGetter;
 
-/** A block that does its work every couple of seconds. */
 public class TickingBlock extends Block {
-    public interface Work {
-        void run(ServerLevel level, BlockPos pos, BlockState state);
-    }
-
     private static final int PERIOD = 40;
     private final Work work;
     private final VoxelShape shape;
@@ -36,7 +31,6 @@ public class TickingBlock extends Block {
         level.scheduleTick(pos, this, PERIOD);
     }
 
-    /** World generation places blocks without {@link #onPlace}; a random tick starts those off. */
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.getBlockTicks().hasScheduledTick(pos, this)) {
@@ -48,5 +42,9 @@ public class TickingBlock extends Block {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         work.run(level, pos, state);
         level.scheduleTick(pos, this, PERIOD);
+    }
+
+    public interface Work {
+        void run(ServerLevel level, BlockPos pos, BlockState state);
     }
 }

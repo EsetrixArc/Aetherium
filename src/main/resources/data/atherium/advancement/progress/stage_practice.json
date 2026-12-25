@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_study",
+  "display": {
+    "icon": {
+      "id": "atherium:arcane_staff"
+    },
+    "title": {
+      "translate": "stage.atherium.practice"
+    },
+    "description": {
+      "translate": "stage.atherium.practice.unlocks"
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

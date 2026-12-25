@@ -1,6 +1,5 @@
 package dev.amberkoukuro.mc.atherium.neo1_21_1.block;
 
-import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -13,7 +12,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A block that does something when right-clicked. */
+import java.util.function.BiFunction;
+
 public class InteractiveBlock extends Block {
     private final BiFunction<ServerPlayer, BlockPos, Boolean> use;
     private final VoxelShape shape;
@@ -31,7 +31,7 @@ public class InteractiveBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-            BlockHitResult hit) {
+                                               BlockHitResult hit) {
         if (player instanceof ServerPlayer server) {
             use.apply(server, pos);
         }

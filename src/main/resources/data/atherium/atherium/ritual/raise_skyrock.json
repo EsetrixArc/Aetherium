@@ -1,0 +1,13 @@
+{
+  "offerings": [
+    "minecraft:grass_block",
+    "minecraft:phantom_membrane",
+    "minecraft:oak_sapling"
+  ],
+  "tier": "grand",
+  "result": "skyrock",
+  "needs": [
+    "sky"
+  ],
+  "stage": "mastery"
+}

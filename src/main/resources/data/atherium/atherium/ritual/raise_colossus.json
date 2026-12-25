@@ -1,0 +1,11 @@
+{
+  "offerings": [
+    "minecraft:iron_block",
+    "minecraft:iron_block",
+    "minecraft:amethyst_block"
+  ],
+  "tier": "greater",
+  "result": "summon:rune_colossus",
+  "needs": [],
+  "stage": "practice"
+}

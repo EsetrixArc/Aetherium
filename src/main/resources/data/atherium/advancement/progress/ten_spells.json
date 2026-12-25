@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_practice",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "milestone.atherium.ten_spells"
+    },
+    "description": {
+      "translate": "milestone.atherium.ten_spells.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

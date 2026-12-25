@@ -6,12 +6,7 @@ import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/**
- * Where one model is: its middle, which way it points (the mesh's +Y) and faces (+Z), how long it is in
- * blocks and how solid. With the easing functions that animations are written in.
- */
 public record Xform(Vec3 pos, Quaternionf rot, float length, float alpha) {
-    /** Pointing along {@code along}, its flat turned towards {@code face} as nearly as that allows. */
     public static Xform of(Vec3 pos, Vec3 along, Vec3 face, double length) {
         Vector3f y = along.toVector3f();
         if (y.lengthSquared() < 1e-8F) {
@@ -30,9 +25,27 @@ public record Xform(Vec3 pos, Quaternionf rot, float length, float alpha) {
         return new Xform(pos, rot, (float) length, 1);
     }
 
-    /** By the far end rather than the middle. */
     public static Xform tip(Vec3 tip, Vec3 along, Vec3 face, double length) {
         return of(tip.subtract(along.normalize().scale(length / 2)), along, face, length);
+    }
+
+    public static float ease(float t) {
+        t = Mth.clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
+    }
+
+    public static float out(float t) {
+        t = 1 - Mth.clamp(t, 0, 1);
+        return 1 - t * t * t;
+    }
+
+    public static float in(float t) {
+        t = Mth.clamp(t, 0, 1);
+        return t * t;
+    }
+
+    public static float ramp(float t, float from, float to) {
+        return ease((t - from) / (to - from));
     }
 
     public Xform mix(Xform to, float k) {
@@ -49,36 +62,12 @@ public record Xform(Vec3 pos, Quaternionf rot, float length, float alpha) {
         return new Xform(pos, rot, length, alpha * Mth.clamp(by, 0, 1));
     }
 
-    /** A point along the model's axis: -0.5 is one end, 0.5 the other. */
     public Vec3 at(float along) {
         Vector3f v = rot.transform(new Vector3f(0, along * length, 0));
         return pos.add(v.x, v.y, v.z);
     }
 
-    /** The model's own sideways axis. */
     public Vec3 across() {
         return new Vec3(rot.transform(new Vector3f(1, 0, 0)));
-    }
-
-    public static float ease(float t) {
-        t = Mth.clamp(t, 0, 1);
-        return t * t * (3 - 2 * t);
-    }
-
-    /** Fast away, gentle arrival. */
-    public static float out(float t) {
-        t = 1 - Mth.clamp(t, 0, 1);
-        return 1 - t * t * t;
-    }
-
-    /** Gathering speed. */
-    public static float in(float t) {
-        t = Mth.clamp(t, 0, 1);
-        return t * t;
-    }
-
-    /** 0 before {@code from}, 1 after {@code to}, smooth between. */
-    public static float ramp(float t, float from, float to) {
-        return ease((t - from) / (to - from));
     }
 }

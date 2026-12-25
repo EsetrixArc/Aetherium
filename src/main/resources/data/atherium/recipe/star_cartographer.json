@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "KCK",
+    "K K"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "K": {
+      "item": "minecraft:copper_ingot"
+    },
+    "C": {
+      "item": "atherium:lodestar_core"
+    }
+  },
+  "result": {
+    "id": "atherium:star_cartographer",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "atherium:progress/stage_practice",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_block"
+    },
+    "title": {
+      "translate": "milestone.atherium.attune"
+    },
+    "description": {
+      "translate": "milestone.atherium.attune.how"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  P",
+    " A ",
+    "S  "
+  ],
+  "key": {
+    "P": {
+      "item": "atherium:folding_staff_part"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "atherium:folding_staff",
+    "count": 1
+  }
+}

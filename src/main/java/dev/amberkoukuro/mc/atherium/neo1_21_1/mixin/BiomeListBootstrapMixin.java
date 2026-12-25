@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Marks vanilla's own registry bootstrap, which must not mention modded biomes. */
 @Mixin(MultiNoiseBiomeSourceParameterLists.class)
 public abstract class BiomeListBootstrapMixin {
     @Inject(method = "bootstrap", at = @At("HEAD"))
